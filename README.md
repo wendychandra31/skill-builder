@@ -393,8 +393,6 @@ The project uses the following repository as an architectural and quality refere
 
 - [Matt Pocock — Skills](https://github.com/mattpocock/skills)
 
-Its contents were analyzed at commit `0cf239c` (2026-12-16): all 39 skills, the plugin manifests, the invocation rules, scripts, and CI. The findings, including what this project adopts, improves, and does differently, are in [docs/reference-analysis/matt-pocock-skills-analysis.md](docs/reference-analysis/matt-pocock-skills-analysis.md).
-
 Agent Skills Factory develops its own original skills, architecture, workflows, and documentation, and does not copy the reference's skill contents, names, or branding. The reference is MIT-licensed; any reused source material will keep its copyright notice.
 
 ---
