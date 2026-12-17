@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "name": "skill-validator",
+  "version": "1.0.0",
+  "description": "Validate an agent skill and report honestly: frontmatter, references, manifest, security, dependencies, evaluation-suite consistency, description drift and the quality rubric, plus behavioural evaluation through a stub or the Claude Code CLI, and distribution checks for a factory repository. Use when the user or another skill asks whether a skill is valid, ready, safe, or still matches its description, or asks to run its evaluation scenarios.",
+  "category": {
+    "taxonomy": "developer-productivity-and-agent-engineering",
+    "discipline": "Agent Evaluation",
+    "technologies": []
+  },
+  "classification": {
+    "invocation": "model-invoked",
+    "responsibility": "specialist",
+    "justification": "Model-invoked so that skill-creator, skill-maintenance and skill-factory can call it, and so an agent can check a skill whenever asked. It is a specialist: its one output is validation and evaluation results."
+  },
+  "expertise": {
+    "level": "senior",
+    "summary": "Separates deterministic checks, reviewer judgement and real-agent behaviour, and never reports more than was run.",
+    "targetUsers": [
+      "skill authors",
+      "skill-creator",
+      "skill-maintenance",
+      "skill-factory"
+    ],
+    "activationConditions": [
+      "The user asks whether a skill is valid, safe or ready",
+      "Another skill needs validation or evaluation results",
+      "The user asks to run a skill's evaluation scenarios"
+    ]
+  },
+  "dependencies": [],
+  "platforms": [
+    {
+      "platform": "agent-skills-generic",
+      "status": "designed-not-tested",
+      "notes": "Frontmatter passes this repository's Agent Skills checks; no agent has loaded the skill yet."
+    },
+    {
+      "platform": "claude-code",
+      "status": "designed-not-tested",
+      "notes": "Listed in the agent-skills-factory plugin manifest. The bundled evaluation adapter targets the Claude Code CLI, which was not installed where this skill was built."
+    },
+    {
+      "platform": "codex",
+      "status": "designed-not-tested",
+      "notes": "agents/openai.yaml follows the documented keys; not loaded in Codex."
+    },
+    {
+      "platform": "cursor",
+      "status": "designed-not-tested",
+      "notes": "Cursor's skill locations come from search results only."
+    }
+  ],
+  "context": {
+    "required": [
+      {
+        "name": "Skill directory",
+        "description": "The skill to validate",
+        "whenMissing": "Ask for it"
+      }
+    ],
+    "optional": [
+      {
+        "name": "Claude Code CLI",
+        "description": "Real behavioural evaluation",
+        "whenMissing": "Report scenarios as blocked"
+      },
+      {
+        "name": "Review file",
+        "description": "A reviewer's technical-correctness score",
+        "whenMissing": "The verdict stays needs-review"
+      },
+      {
+        "name": "Node.js 22 or later",
+        "description": "Runs the checks",
+        "whenMissing": "Use skill-creator's manual checklist and label the results manual"
+      }
+    ]
+  },
+  "research": {
+    "required": true,
+    "sources": [
+      {
+        "title": "Claude Code CLI reference",
+        "url": "https://code.claude.com/docs/en/cli-reference",
+        "accessed": "2026-12-17",
+        "usedFor": "Print mode, --output-format, --allowedTools, --max-turns, --setting-sources and --model options used by the Claude Code evaluation adapter"
+      }
+    ]
+  },
+  "validation": {
+    "status": "passed-with-warnings",
+    "lastRun": "2026-12-17T06:27:47Z",
+    "validatorVersion": "skill-validator / shared-lib 1.0.0",
+    "verdict": "needs-review"
+  },
+  "evaluation": {
+    "status": "defined",
+    "scenarios": 3
+  },
+  "generation": {
+    "generator": "hand-written",
+    "generatorVersion": "2.0.0",
+    "createdAt": "2026-12-17T00:00:00Z",
+    "sourceRequest": "Agent Skills Factory 2.0 upgrade, Phase 6"
+  }
+}

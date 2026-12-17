@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0",
+  "name": "skill-maintenance",
+  "version": "1.0.0",
+  "description": "Keep an existing agent skill current without silently changing it: detect stale research sources, technology guidance that no longer matches a project, description drift, changes since the last release, and validation or evaluation regressions, then propose fixes and a version bump for the owner to approve. Use when the user asks whether a skill is outdated, what changed since its last release, or how to update or extend an existing skill.",
+  "category": {
+    "taxonomy": "developer-productivity-and-agent-engineering",
+    "discipline": "Agent Skills Engineering",
+    "technologies": []
+  },
+  "classification": {
+    "invocation": "model-invoked",
+    "responsibility": "specialist",
+    "justification": "Model-invoked so that skill-factory and skill-creator can hand it extend-existing recommendations, and so an agent can check a skill's freshness when asked. It is a specialist: its one output is a maintenance report of proposals."
+  },
+  "expertise": {
+    "level": "senior",
+    "summary": "Finds what has gone stale or regressed in an existing skill and proposes versioned fixes without editing it.",
+    "targetUsers": [
+      "skill owners",
+      "skill-factory",
+      "skill-creator"
+    ],
+    "activationConditions": [
+      "The user asks whether a skill is outdated or what changed since its release",
+      "skill-discovery recommends extending an existing skill",
+      "A regression check is needed after a change to a skill"
+    ]
+  },
+  "dependencies": [
+    {
+      "name": "skill-validator",
+      "kind": "optional",
+      "reason": "Fresh validation and evaluation results to compare against the baseline",
+      "fallback": "Run the bundled scripts/validate_skill.mjs, which the report already does"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "agent-skills-generic",
+      "status": "designed-not-tested",
+      "notes": "Frontmatter passes this repository's Agent Skills checks; no agent has loaded the skill yet."
+    },
+    {
+      "platform": "claude-code",
+      "status": "designed-not-tested",
+      "notes": "Listed in the agent-skills-factory plugin manifest; not loaded in Claude Code."
+    },
+    {
+      "platform": "codex",
+      "status": "designed-not-tested",
+      "notes": "agents/openai.yaml follows the documented keys; not loaded in Codex."
+    },
+    {
+      "platform": "cursor",
+      "status": "designed-not-tested",
+      "notes": "Cursor's skill locations come from search results only."
+    }
+  ],
+  "context": {
+    "required": [
+      {
+        "name": "Skill directory",
+        "description": "The existing skill to examine",
+        "whenMissing": "Ask which skill"
+      },
+      {
+        "name": "Output directory",
+        "description": "Where the report goes, outside the skill",
+        "whenMissing": "Ask for one; never write inside the skill"
+      }
+    ],
+    "optional": [
+      {
+        "name": "Package audit",
+        "description": "dist/<name>-<version>.audit.json from the last release",
+        "whenMissing": "Report changes and version as not compared"
+      },
+      {
+        "name": "Validation history",
+        "description": "History lines from validate_skill.mjs --history",
+        "whenMissing": "Report validation regression as not compared"
+      },
+      {
+        "name": "Project profile",
+        "description": "project-profile.json for a project-specific skill",
+        "whenMissing": "Skip technology alignment"
+      }
+    ]
+  },
+  "research": {
+    "required": false,
+    "sources": []
+  },
+  "validation": {
+    "status": "passed-with-warnings",
+    "lastRun": "2026-12-17T06:27:46Z",
+    "validatorVersion": "skill-validator / shared-lib 1.0.0",
+    "verdict": "needs-review"
+  },
+  "evaluation": {
+    "status": "defined",
+    "scenarios": 3
+  },
+  "generation": {
+    "generator": "hand-written",
+    "generatorVersion": "2.0.0",
+    "createdAt": "2026-12-17T00:00:00Z",
+    "sourceRequest": "Agent Skills Factory 2.0 upgrade, Phase 6"
+  }
+}

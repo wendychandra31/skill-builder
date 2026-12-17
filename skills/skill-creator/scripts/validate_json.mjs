@@ -5,12 +5,22 @@ import { pathToFileURL } from "node:url";
 import { parseArgs, runCli } from "./lib/findings.mjs";
 import { validateAgainst } from "./lib/skill.mjs";
 
-const SCHEMAS = {
+export const SCHEMAS = {
   requirement: "skill-requirement.schema.json",
   plan: "generation-plan.schema.json",
   manifest: "skill-manifest.schema.json",
+  finding: "evidence.schema.json",
+  profile: "project-profile.schema.json",
+  architecture: "architecture-report.schema.json",
+  inventory: "skill-inventory.schema.json",
+  coverage: "coverage-report.schema.json",
+  recommendations: "recommendation-set.schema.json",
+  run: "factory-run.schema.json",
+  "evaluation-suite": "evaluation-suite.schema.json",
+  "evaluation-result": "evaluation-result.schema.json",
+  registry: "registry.schema.json",
 };
-const USAGE = "usage: node validate_json.mjs <requirement|plan|manifest> <file.json> [--json]";
+const USAGE = `usage: node validate_json.mjs <${Object.keys(SCHEMAS).join("|")}> <file.json> [--json]`;
 
 async function main(argv) {
   const args = parseArgs(argv, { flags: ["json"] });

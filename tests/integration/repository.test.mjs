@@ -49,7 +49,8 @@ test("skill-creator packages into a verified archive", () => {
   const out = tempDir();
   const res = cli("package_skill.mjs", ["skills/skill-creator", "--out", out]);
   assert.equal(res.status, 0, res.stdout + res.stderr);
-  const zip = readFileSync(join(out, "skill-creator-1.0.0.zip"));
+  const { version } = JSON.parse(readFileSync(join(REPO, "skills/skill-creator/skill-manifest.json"), "utf8"));
+  const zip = readFileSync(join(out, `skill-creator-${version}.zip`));
   const names = readZip(zip).map((e) => e.name);
   for (const required of ["skill-creator/SKILL.md", "skill-creator/scripts/validate_skill.mjs", "skill-creator/schemas/skill-manifest.schema.json", "skill-creator/templates/SKILL.md.template"]) {
     assert.ok(names.includes(required), required);

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-skills-factory.local/schemas/registry.schema.json",
+  "title": "Skill registry",
+  "description": "registry.json, generated from the skill manifests, the plugin manifests and the validation history by scripts/build-registry.mjs. It holds no timestamps of its own, so the same inputs always produce the same file. Never edit it by hand.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "factory", "sharedLib", "skills", "plugins"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "skill-registry" },
+    "factory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "version": { "type": "string", "minLength": 1 } }
+    },
+    "sharedLib": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "version": { "type": "string", "minLength": 1 } }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version", "description", "path", "distribution", "invocation", "responsibility", "taxonomy", "discipline", "dependencies", "platforms", "validation", "evaluation", "history"],
+        "properties": {
+          "name": { "$ref": "skill-manifest.schema.json#/$defs/skillName" },
+          "version": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "distribution": { "enum": ["plugin", "standalone"] },
+          "invocation": { "enum": ["user-invoked", "model-invoked"] },
+          "responsibility": { "enum": ["orchestrator", "specialist"] },
+          "taxonomy": { "$ref": "skill-manifest.schema.json#/$defs/taxonomy" },
+          "discipline": { "type": "string" },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "kind"],
+              "properties": { "name": { "type": "string" }, "kind": { "enum": ["required", "optional"] } }
+            }
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["platform", "status"],
+              "properties": { "platform": { "type": "string" }, "status": { "type": "string" } }
+            }
+          },
+          "validation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status"],
+            "properties": {
+              "status": { "type": "string" },
+              "verdict": { "type": "string" },
+              "score": { "type": "number" },
+              "lastRun": { "type": "string" },
+              "validatorVersion": { "type": "string" }
+            }
+          },
+          "evaluation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "scenarios", "machineCheckable"],
+            "properties": {
+              "status": { "type": "string" },
+              "scenarios": { "type": "integer", "minimum": 0 },
+              "machineCheckable": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["date", "status"],
+              "properties": {
+                "date": { "type": "string" },
+                "version": { "type": "string" },
+                "status": { "type": "string" },
+                "verdict": { "type": "string" },
+                "errors": { "type": "integer" },
+                "warnings": { "type": "integer" },
+                "validatorVersion": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version", "manifest", "skills"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "manifest": { "type": "string", "minLength": 1 },
+          "skills": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Skill Validator"
+  short_description: "Validate a skill and run its evaluations, reporting only what ran"

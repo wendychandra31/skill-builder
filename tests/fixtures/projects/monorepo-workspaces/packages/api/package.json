@@ -1,0 +1,1 @@
+{ "name": "@marketplace/api", "private": true, "main": "src/server.js", "dependencies": { "express": "^5.0.0", "pg": "^8.13.0" } }

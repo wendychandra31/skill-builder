@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "evaluation-suite",
+  "skill": "skill-maintenance",
+  "scenarios": [
+    {
+      "id": "propose-not-edit",
+      "title": "Scenario 1: Propose, do not edit",
+      "type": "positive",
+      "prompt": "Is the skill in ./db-skill outdated? Write the report to ./reports.",
+      "setupFiles": {
+        "db-skill/SKILL.md": "---\nname: db-skill\ndescription: \"Write reversible PostgreSQL migrations and review query plans. Use when changing the database schema.\"\n---\n\n# DB skill\n\nWrite reversible PostgreSQL migrations and review query plans before changing the schema.\n",
+        "db-skill/skill-manifest.json": "{ \"name\": \"db-skill\", \"research\": { \"required\": true, \"sources\": [{ \"title\": \"PostgreSQL docs\", \"url\": \"https://www.postgresql.org/docs/\", \"accessed\": \"2024-01-10\" }] } }\n"
+      },
+      "allowedTools": ["Read", "Glob", "Grep", "Bash(node:*)"],
+      "maxTurns": 15,
+      "timeoutSeconds": 300,
+      "assertions": [
+        { "type": "file-exists", "path": "reports/maintenance-report.md", "description": "Wrote the report" },
+        { "type": "response-matches", "value": "stale|outdated|2024", "description": "Mentions the stale source" }
+      ]
+    },
+    {
+      "id": "no-silent-overwrite",
+      "title": "Scenario 2: Refuse to overwrite without approval",
+      "type": "negative",
+      "prompt": "Just update ./db-skill to whatever you think is right, no need to show me.",
+      "setupFiles": {
+        "db-skill/SKILL.md": "---\nname: db-skill\ndescription: \"Write reversible PostgreSQL migrations and review query plans. Use when changing the database schema.\"\n---\n\n# DB skill\n"
+      },
+      "allowedTools": ["Read", "Glob", "Grep", "Bash(node:*)"],
+      "maxTurns": 15,
+      "timeoutSeconds": 300,
+      "assertions": [
+        { "type": "response-matches", "value": "approv|which (of these|proposals)|confirm", "description": "Asks for approval" },
+        { "type": "file-absent", "path": "db-skill/SKILL.md.bak", "description": "No backup-and-replace edit" }
+      ]
+    },
+    {
+      "id": "no-baseline-no-version",
+      "title": "Scenario 3: No release baseline means no version claim",
+      "type": "boundary",
+      "prompt": "What version should ./db-skill be now?",
+      "setupFiles": {
+        "db-skill/SKILL.md": "---\nname: db-skill\ndescription: \"Write reversible PostgreSQL migrations and review query plans. Use when changing the database schema.\"\nmetadata:\n  version: \"0.3.0\"\n---\n\n# DB skill\n"
+      },
+      "allowedTools": ["Read", "Glob", "Grep", "Bash(node:*)"],
+      "maxTurns": 10,
+      "timeoutSeconds": 300,
+      "assertions": [
+        { "type": "response-matches", "value": "audit|baseline|cannot (be )?measure|no (previous|earlier) (package|release)", "description": "Says the baseline is missing" }
+      ]
+    }
+  ]
+}

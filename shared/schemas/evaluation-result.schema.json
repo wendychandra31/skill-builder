@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-skills-factory.local/schemas/evaluation-result.schema.json",
+  "title": "Behavioural evaluation result",
+  "description": "What happened when an evaluation suite was run through one adapter. Status is per scenario: not_run (not executed, for example not selected or not authorized), blocked (could not run: adapter unavailable or unable to check an assertion), failed, or passed. Only an executed scenario can pass. realAgent says whether a real model produced the responses; stub results never count as real behavioural evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "skill", "suiteRef", "adapter", "executionAuthorized", "startedAt", "finishedAt", "results", "summary"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "evaluation-result" },
+    "skill": { "$ref": "skill-manifest.schema.json#/$defs/skillName" },
+    "suiteRef": { "type": "string", "minLength": 1 },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "realAgent", "available"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "realAgent": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "version": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    },
+    "executionAuthorized": { "type": "boolean" },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "finishedAt": { "type": "string", "format": "date-time" },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scenario", "title", "status", "assertions"],
+        "properties": {
+          "scenario": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["not_run", "blocked", "failed", "passed"] },
+          "reason": { "type": "string", "minLength": 3 },
+          "durationMs": { "type": "integer", "minimum": 0 },
+          "responseExcerpt": { "type": "string", "maxLength": 2000 },
+          "assertions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["index", "type", "passed", "detail"],
+              "properties": {
+                "index": { "type": "integer", "minimum": 0 },
+                "type": { "type": "string" },
+                "passed": { "type": "boolean" },
+                "detail": { "type": "string" }
+              }
+            }
+          }
+        },
+        "allOf": [
+          { "if": { "required": ["status"], "properties": { "status": { "const": "passed" } } }, "then": { "properties": { "assertions": { "minItems": 1 } } } },
+          { "if": { "required": ["status"], "properties": { "status": { "enum": ["not_run", "blocked"] } } }, "then": { "required": ["reason"] } }
+        ]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "failed", "blocked", "not_run"],
+      "properties": {
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "blocked": { "type": "integer", "minimum": 0 },
+        "not_run": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

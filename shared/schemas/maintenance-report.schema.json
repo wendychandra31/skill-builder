@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-skills-factory.local/schemas/maintenance-report.schema.json",
+  "title": "Skill maintenance report",
+  "description": "What skill-maintenance found about an existing skill and what it proposes. Every proposal is a suggestion for the skill's owner; the report never changes the skill.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "skill", "generatedAt", "status", "sources", "technology", "description", "changes", "versionProposal", "regression", "proposals"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "maintenance-report" },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "path"],
+      "properties": { "name": { "type": "string" }, "version": { "type": ["string", "null"] }, "path": { "type": "string" } }
+    },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["current", "needs-attention", "regressed"] },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url", "status"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string" },
+          "accessed": { "type": "string" },
+          "ageDays": { "type": "integer" },
+          "version": { "type": "string" },
+          "status": { "enum": ["current", "stale", "undated"] }
+        }
+      }
+    },
+    "technology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checked"],
+      "properties": {
+        "checked": { "type": "boolean" },
+        "profile": { "type": "string" },
+        "skillTechnologies": { "type": "array", "items": { "type": "string" } },
+        "notUsedByProject": { "type": "array", "items": { "type": "string" } },
+        "missingFromSkill": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "description": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coverage", "missingTerms", "drift"],
+      "properties": { "coverage": { "type": "number" }, "missingTerms": { "type": "array", "items": { "type": "string" } }, "drift": { "type": "boolean" } }
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compared"],
+      "properties": {
+        "compared": { "type": "boolean" },
+        "baselineVersion": { "type": "string" },
+        "added": { "type": "array", "items": { "type": "string" } },
+        "changed": { "type": "array", "items": { "type": "string" } },
+        "removed": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "versionProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bump", "reason"],
+      "properties": {
+        "bump": { "enum": ["none", "patch", "minor", "major", "already-bumped", "unknown"] },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "reason": { "type": "string", "minLength": 5 }
+      }
+    },
+    "regression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validation", "evaluation"],
+      "properties": {
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["compared", "regressions"],
+          "properties": {
+            "compared": { "type": "boolean" },
+            "previous": { "type": "object" },
+            "current": { "type": "object" },
+            "regressions": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "evaluation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["compared", "regressions", "improvements"],
+          "properties": {
+            "compared": { "type": "boolean" },
+            "regressions": { "type": "array", "items": { "type": "string" } },
+            "improvements": { "type": "array", "items": { "type": "string" } },
+            "note": { "type": "string" }
+          }
+        }
+      }
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "summary", "status"],
+        "properties": {
+          "kind": { "enum": ["refresh-source", "update-technology-guidance", "fix-description-drift", "bump-version", "fix-regression", "add-evaluations"] },
+          "summary": { "type": "string", "minLength": 10 },
+          "files": { "type": "array", "items": { "type": "string" } },
+          "status": { "const": "proposed" }
+        }
+      }
+    }
+  }
+}

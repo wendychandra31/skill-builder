@@ -133,8 +133,8 @@
   },
   "validation": {
     "status": "passed",
-    "lastRun": "2026-12-17T02:28:20Z",
-    "validatorVersion": "skill-creator 1.0.0",
+    "lastRun": "2026-12-17T06:27:47Z",
+    "validatorVersion": "skill-validator / shared-lib 1.0.0",
     "verdict": "needs-review"
   },
   "evaluation": {

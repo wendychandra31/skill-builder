@@ -8,8 +8,8 @@
     {
       "name": "agent-skills-factory",
       "source": "./",
-      "version": "0.1.0",
-      "description": "Create, validate and package IT and software-engineering agent skills."
+      "version": "2.0.0",
+      "description": "Create, discover, validate and maintain IT and software-engineering agent skills."
     }
   ]
 }

@@ -1,0 +1,14 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm run lint
+      - run: npx playwright install --with-deps && npm run test:e2e
+      - run: docker build -t ghcr.io/acme/saas-app:${{ github.sha }} .
+      - run: kubectl apply -f k8s/

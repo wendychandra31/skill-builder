@@ -3,7 +3,7 @@ name: skill-creator
 description: "Create a new Agent Skill (SKILL.md with references, workflows, templates, evaluation scenarios and a manifest) for an IT or software-engineering discipline from a natural-language request. Checks for existing and overlapping skills, designs skill boundaries, researches authoritative sources, writes files only after the user approves a plan, then validates and packages the result. Use when the user asks to create, generate, design or scaffold a new agent skill."
 compatibility: "The bundled validation, scaffolding and packaging scripts need Node.js 22 or later. Without Node, use the manual checklist in workflows/validate-generated-skill.md."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   factory-role: "skill-generator"
 ---
 
@@ -28,6 +28,7 @@ Nothing is written until the user approves a generation plan, and nothing is rep
 | Output directory | no | `generated/skills/` in the repository root |
 | Skill locations to scan for overlap | no | the default locations scanned by `scripts/find_existing_skills.mjs` |
 | Project the skill is for | no | a project-neutral skill |
+| Approved skill-discovery recommendations (from skill-factory) | no | none: work from the request |
 
 ## Outputs
 
@@ -59,6 +60,14 @@ Work the phases in order. A phase starts only when the previous phase's "Done wh
 9. **Evaluate behaviour.** Write at least three scenarios in `tests/evaluation-scenarios.md`, including one negative or boundary scenario, each with input prompt, expected behavior, failure conditions, pass criteria and evaluation notes. Run a scenario only in a fresh agent session that has the new skill installed. Done when the scenarios exist, and every run that happened is recorded in the manifest's `evaluation.runs`. With no runs, the status stays `defined`.
 10. **Package.** Follow [workflows/package-and-distribute.md](workflows/package-and-distribute.md): run `node scripts/package_skill.mjs <skill-dir> --out dist`. Done when the ZIP has been read back and verified, and the audit file and install guide exist.
 11. **Report.** Use the final report template. Done when every validation and evaluation statement in the report quotes or summarises output from this session.
+
+### When skill-factory hands you recommendations
+
+skill-factory passes a recommendation set (`recommendation-set.schema.json`) and the ids the user chose. Phases 1 to 5 are then already grounded in project evidence:
+
+1. Run `node scripts/plan_from_recommendations.mjs --recommendations <file> --ids <R-ids> --out <run-dir>`. It writes one requirement record and one unapproved plan per recommendation, refuses to overwrite, and skips `extend-existing` recommendations (those go to skill-maintenance). Done when every chosen id is either planned or reported as skipped with its reason.
+2. Review each plan against the cited findings, and open the files they point at before writing project-specific rules. Done when every rule you will write can name a finding or a file.
+3. Generation waits for approval exactly as in phase 6. skill-factory records the user's approval in the plan. Then run `node scripts/scaffold_skill.mjs --plans <run-dir>/plans`, which refuses each unapproved plan on its own and records the plan and recommendation in the audit log. Continue with phases 7 to 11 for every scaffolded skill.
 
 ## Decision rules
 
@@ -137,6 +146,6 @@ Before reporting, run `node scripts/validate_skill.mjs <skill-dir> --record` and
 | [references/factory-interfaces.md](references/factory-interfaces.md) | Working with skill-factory or the other factory skills |
 | [workflows/create-skill.md](workflows/create-skill.md) | The worked phase-by-phase procedure and the final report template |
 | `templates/` | Scaffolding: `templates/SKILL.md.template`, `templates/skill-manifest.json.template`, `templates/evaluation-scenarios.md.template`, `templates/openai.yaml.template` |
-| `schemas/` | Validating records: `schemas/skill-requirement.schema.json`, `schemas/generation-plan.schema.json`, `schemas/skill-manifest.schema.json`, `schemas/quality-rubric.json` |
-| `scripts/` | `scripts/find_existing_skills.mjs`, `scripts/scaffold_skill.mjs`, `scripts/validate_skill.mjs` (runs `scripts/validate_frontmatter.mjs`, `scripts/check_skill_references.mjs`, `scripts/validate_manifest.mjs`, `scripts/check_skill_dependencies.mjs`, `scripts/check_skill_quality.mjs`), `scripts/validate_json.mjs`, `scripts/package_skill.mjs` |
+| [schemas/](schemas/) | Validating records: `schemas/skill-requirement.schema.json`, `schemas/generation-plan.schema.json`, `schemas/skill-manifest.schema.json`, `schemas/quality-rubric.json`, and the factory contract schemas every factory skill shares (project profile, architecture report, skill inventory, coverage, recommendations, factory run, evaluation suite and result, registry) |
+| `scripts/` | `scripts/plan_from_recommendations.mjs` (recommendations to requirement records and unapproved plans), `scripts/find_existing_skills.mjs`, `scripts/scaffold_skill.mjs` (one plan, or a batch with `--plans`), `scripts/validate_skill.mjs` (runs `scripts/validate_frontmatter.mjs`, `scripts/check_skill_references.mjs`, `scripts/validate_manifest.mjs`, `scripts/check_skill_dependencies.mjs`, `scripts/check_skill_quality.mjs`), `scripts/validate_json.mjs`, `scripts/package_skill.mjs` |
 | [tests/evaluation-scenarios.md](tests/evaluation-scenarios.md) | Evaluating this skill's own behaviour; [tests/expected-behavior.md](tests/expected-behavior.md) for the trace-level checks |

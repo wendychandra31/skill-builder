@@ -9,10 +9,10 @@ The README must:
 - [ ] Explain the project's purpose and its two primary operating modes:
   1. Create Agent Skills from natural language.
   2. Analyze projects and discover missing skills (Analyze Only, Analyze and Propose, Analyze and Create).
-- [ ] Describe the IT-only scope, the IT discipline taxonomy, and the excluded disciplines, as defined in [docs/requirements/reference-and-it-scope.md](docs/requirements/reference-and-it-scope.md) sections 2 and 3.
+- [ ] Describe the IT-only scope, the IT discipline taxonomy, and the excluded disciplines, as defined in sections 2 and 3 of the owner's IT scope requirements (kept outside the published repository).
 - [ ] Explain the two skill classification dimensions (invocation and responsibility) from section 5 of that document.
-- [ ] Link to the reference analysis in `docs/reference-analysis/`, and keep it in step with the reference commit it describes.
-- [ ] Explain the six core factory skills: `skill-factory`, `project-analyzer`, `skill-discovery`, `skill-generator`, `skill-validator`, `skill-maintenance`.
+- [ ] Name the reference repository and summarise what the factory adopts from it. Do not link to the owner's analysis document, which is not published.
+- [ ] Explain the six core factory skills: `skill-factory`, `project-analyzer`, `skill-discovery`, `skill-creator` (the skill-generator role, ADR 0001), `skill-validator`, `skill-maintenance`.
 - [ ] Explain the multi-agent architecture (user-invoked and model-invoked skills, orchestration, composability).
 - [ ] Document supported platforms and their actual, tested compatibility limitations.
 - [ ] Include architecture, security principles, installation instructions, examples, development setup, contribution guidelines, and roadmap.

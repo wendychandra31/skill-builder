@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Creates the skeleton of a new skill from an approved generation plan. It never overwrites: an existing target
 // directory, or a skill with the same name in any scanned location, stops it. Every run appends an audit record.
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs, runCli, asList } from "./lib/findings.mjs";
-import { findSkillDirs, loadSkill, readJson, SKILL_CREATOR_ROOT, toPosix, validateAgainst } from "./lib/skill.mjs";
+import { findSkillDirs, loadSkill, readJson, SKILL_ROOT, toPosix, validateAgainst } from "./lib/skill.mjs";
 import { defaultRoots } from "./find_existing_skills.mjs";
 
 export const EXIT = { ok: 0, invalid: 1, usage: 2, conflict: 3, unapproved: 4, boundary: 5 };
@@ -31,10 +31,10 @@ function titleCase(name) {
   return name.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 }
 
-export function renderSkeleton(plan, { now = new Date() } = {}) {
-  const generatorVersion = readJson(join(SKILL_CREATOR_ROOT, "skill-manifest.json")).version;
+export function renderSkeleton(plan, { now = new Date(), planRef } = {}) {
+  const generatorVersion = readJson(join(SKILL_ROOT, "skill-manifest.json")).version;
   const userInvoked = plan.classification.invocation === "user-invoked";
-  const tpl = (f) => readFileSync(join(SKILL_CREATOR_ROOT, "templates", f), "utf8");
+  const tpl = (f) => readFileSync(join(SKILL_ROOT, "templates", f), "utf8");
   const values = {
     SKILL_NAME: plan.skillName,
     DESCRIPTION_YAML: JSON.stringify(plan.description),
@@ -63,6 +63,8 @@ export function renderSkeleton(plan, { now = new Date() } = {}) {
     generatorVersion,
     createdAt: now.toISOString().replace(/\.\d{3}Z$/, "Z"),
     ...(plan.requirementRef ? { requirementRef: plan.requirementRef } : {}),
+    ...(planRef ? { planRef } : {}),
+    ...(plan.origin ? { recommendationRef: `${plan.origin.recommendationsRef}#${plan.origin.recommendationId}` } : {}),
     ...(plan.approval.approvedBy ? { approvedBy: plan.approval.approvedBy } : {}),
   };
   const evaluation = fill(tpl("evaluation-scenarios.md.template"), values);
@@ -75,7 +77,7 @@ export function renderSkeleton(plan, { now = new Date() } = {}) {
 }
 
 // Returns { code, message, target?, written? }. Pure apart from the writes it reports.
-export async function scaffold({ plan, repoRoot, roots, dryRun = false, now = new Date() }) {
+export async function scaffold({ plan, planRef, repoRoot, roots, dryRun = false, now = new Date() }) {
   const errors = await validateAgainst("generation-plan.schema.json", plan);
   if (errors.length) return { code: EXIT.invalid, message: `plan does not match generation-plan.schema.json:\n${errors.map((e) => `  ${e.path} ${e.message}`).join("\n")}` };
   if (!plan.approval.approved) {
@@ -112,7 +114,7 @@ export async function scaffold({ plan, repoRoot, roots, dryRun = false, now = ne
     };
   }
 
-  const files = renderSkeleton(plan, { now });
+  const files = renderSkeleton(plan, { now, planRef });
   if (dryRun) return { code: EXIT.ok, target, message: `dry run: would create ${Object.keys(files).length} files in ${target}`, written: [] };
 
   const written = [];
@@ -131,27 +133,53 @@ export async function scaffold({ plan, repoRoot, roots, dryRun = false, now = ne
     target: toPosix(relative(root, target)),
     planSha256: sha256(JSON.stringify(plan)),
     approvedBy: plan.approval.approvedBy,
+    ...(planRef ? { plan: planRef } : {}),
+    ...(plan.origin ? { recommendation: `${plan.origin.recommendationsRef}#${plan.origin.recommendationId}` } : {}),
     files: written,
   };
   appendFileSync(join(auditDir, "generation-log.jsonl"), `${JSON.stringify(record)}\n`);
   return { code: EXIT.ok, target, written, message: `created ${written.length} skeleton files in ${toPosix(relative(root, target))}` };
 }
 
-const USAGE = "usage: node scaffold_skill.mjs --plan <generation-plan.json> [--repo-root dir] [--roots dirs] [--dry-run]";
+// Scaffolds several plans, each judged on its own: an unapproved or conflicting plan is refused without
+// stopping the approved ones. The returned code is the most severe individual code.
+export async function scaffoldBatch({ planPaths, repoRoot, roots, dryRun = false, now = new Date() }) {
+  const results = [];
+  for (const planPath of planPaths) {
+    let plan;
+    try {
+      plan = readJson(planPath);
+    } catch (err) {
+      results.push({ planPath, code: EXIT.invalid, message: `${planPath}: not valid JSON: ${err.message}` });
+      continue;
+    }
+    const planRef = toPosix(relative(resolve(repoRoot), resolve(planPath)));
+    results.push({ planPath, ...(await scaffold({ plan, planRef, repoRoot, roots, dryRun, now })) });
+  }
+  return { code: Math.max(EXIT.ok, ...results.map((r) => r.code)), results };
+}
+
+export function planFilesIn(dir) {
+  return readdirSync(dir).filter((f) => f.endsWith(".plan.json")).sort().map((f) => join(dir, f));
+}
+
+const USAGE = "usage: node scaffold_skill.mjs (--plan <generation-plan.json> [--plan ...] | --plans <dir>) [--repo-root dir] [--roots dirs] [--dry-run]";
 
 async function main(argv) {
-  const args = parseArgs(argv, { flags: ["dry-run"], options: ["plan", "repo-root", "roots"] });
-  if (!args.plan) throw new Error("--plan is required");
-  const plan = readJson(args.plan);
+  const args = parseArgs(argv, { flags: ["dry-run"], options: ["plan", "plans", "repo-root", "roots"] });
+  const planPaths = [...asList(args.plan), ...(args.plans ? planFilesIn(args.plans) : [])];
+  if (!planPaths.length) throw new Error("--plan or --plans is required");
   const repoRoot = args["repo-root"] || process.cwd();
   const roots = args.roots ? asList(args.roots).map((r) => resolve(r)) : defaultRoots(resolve(repoRoot));
-  const result = await scaffold({ plan, repoRoot, roots, dryRun: args["dry-run"] });
-  console.log(result.message);
-  if (result.code === EXIT.ok && result.written?.length) {
-    for (const f of result.written) console.log(`  + ${f.path}`);
+  const { code, results } = await scaffoldBatch({ planPaths, repoRoot, roots, dryRun: args["dry-run"] });
+  for (const result of results) {
+    console.log(planPaths.length > 1 ? `${result.planPath}: ${result.message}` : result.message);
+    if (result.code === EXIT.ok && result.written?.length) for (const f of result.written) console.log(`  + ${f.path}`);
+  }
+  if (results.some((r) => r.code === EXIT.ok && r.written?.length)) {
     console.log("Next: replace every {{...}} placeholder with real content, add the planned supporting files, then run validate_skill.mjs.");
   }
-  return result.code;
+  return code;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) runCli(main, USAGE);

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0",
+  "name": "project-analyzer",
+  "version": "1.0.0",
+  "description": "Analyze a software repository without executing it: record evidence for its languages, frameworks, APIs, databases, infrastructure, CI and tests, and reconstruct its architecture with facts, inferences and unknowns kept apart. Writes project-profile.json and architecture.json outside the project. Use when the user or skill-factory asks what a project is built with, how it is structured, or which engineering disciplines it involves.",
+  "category": {
+    "taxonomy": "developer-productivity-and-agent-engineering",
+    "discipline": "Repository Analysis",
+    "technologies": []
+  },
+  "classification": {
+    "invocation": "model-invoked",
+    "responsibility": "specialist",
+    "justification": "Model-invoked so that skill-factory, a user-invoked orchestrator, can call it, and so an agent can use it whenever a task needs facts about a repository. It is a specialist: its one output is the evidence reports."
+  },
+  "expertise": {
+    "level": "senior",
+    "summary": "Reads a repository as untrusted data and reports what its files prove, what can only be inferred, and what remains unknown.",
+    "targetUsers": [
+      "software engineers",
+      "tech leads onboarding to a codebase",
+      "skill-factory"
+    ],
+    "activationConditions": [
+      "The user asks what a repository is built with or how it is structured",
+      "skill-factory runs project analysis (Mode B)",
+      "Another skill needs evidence about a project before making project-specific recommendations"
+    ]
+  },
+  "dependencies": [],
+  "platforms": [
+    {
+      "platform": "agent-skills-generic",
+      "status": "designed-not-tested",
+      "notes": "Frontmatter passes this repository's Agent Skills checks; no agent has loaded the skill yet."
+    },
+    {
+      "platform": "claude-code",
+      "status": "designed-not-tested",
+      "notes": "Listed in the agent-skills-factory plugin manifest; not loaded in Claude Code."
+    },
+    {
+      "platform": "codex",
+      "status": "designed-not-tested",
+      "notes": "agents/openai.yaml follows the documented keys; not loaded in Codex."
+    },
+    {
+      "platform": "cursor",
+      "status": "designed-not-tested",
+      "notes": "Cursor's skill locations come from search results only."
+    }
+  ],
+  "context": {
+    "required": [
+      {
+        "name": "Project directory",
+        "description": "The repository to analyze, read-only",
+        "whenMissing": "Ask for the path; analyze nothing until it is given"
+      },
+      {
+        "name": "Output directory",
+        "description": "A writable directory outside the project for the two reports",
+        "whenMissing": "Ask for one; never write inside the project"
+      }
+    ],
+    "optional": [
+      {
+        "name": "Node.js 22 or later",
+        "description": "Runs the bundled scanner",
+        "whenMissing": "Read manifests and entry points by hand, label every result manual, and record evidence in the same verified/inferred/unknown terms"
+      },
+      {
+        "name": "Extra detector catalog",
+        "description": "Detectors for technologies the bundled catalog lacks",
+        "whenMissing": "Report those technologies as unrecognized"
+      }
+    ]
+  },
+  "research": {
+    "required": false,
+    "sources": []
+  },
+  "validation": {
+    "status": "passed-with-warnings",
+    "lastRun": "2026-12-17T06:27:45Z",
+    "validatorVersion": "skill-validator / shared-lib 1.0.0",
+    "verdict": "needs-review"
+  },
+  "evaluation": {
+    "status": "defined",
+    "scenarios": 4
+  },
+  "generation": {
+    "generator": "hand-written",
+    "generatorVersion": "2.0.0",
+    "createdAt": "2026-12-17T00:00:00Z",
+    "sourceRequest": "Agent Skills Factory 2.0 upgrade, Phase 3"
+  }
+}

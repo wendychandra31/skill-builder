@@ -1,10 +1,24 @@
 {
   "name": "agent-skills-factory",
-  "version": "0.1.0",
-  "description": "Agent Skills Factory: create, validate and package IT and software-engineering agent skills. Ships skill-creator.",
+  "version": "2.0.0",
+  "description": "Agent Skills Factory: create IT agent skills on request, or analyze a project and discover, propose and create the skills it needs. Ships skill-factory (user-invoked) and five model-invoked specialists.",
   "author": {
     "name": "Agent Skills Factory contributors"
   },
-  "keywords": ["agent-skills", "skill-creator", "skills", "validation"],
-  "skills": ["./skills/skill-creator"]
+  "keywords": [
+    "agent-skills",
+    "skill-factory",
+    "skill-creator",
+    "project-analysis",
+    "skill-discovery",
+    "validation"
+  ],
+  "skills": [
+    "./skills/skill-factory",
+    "./skills/project-analyzer",
+    "./skills/skill-discovery",
+    "./skills/skill-creator",
+    "./skills/skill-validator",
+    "./skills/skill-maintenance"
+  ]
 }

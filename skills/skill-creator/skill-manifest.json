@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "name": "skill-creator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Create a new Agent Skill (SKILL.md with references, workflows, templates, evaluation scenarios and a manifest) for an IT or software-engineering discipline from a natural-language request. Checks for existing and overlapping skills, designs skill boundaries, researches authoritative sources, writes files only after the user approves a plan, then validates and packages the result. Use when the user asks to create, generate, design or scaffold a new agent skill.",
   "category": {
     "taxonomy": "developer-productivity-and-agent-engineering",
@@ -138,19 +138,19 @@
         "title": "mattpocock/skills at 0cf239c",
         "url": "https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
         "accessed": "2026-12-17",
-        "usedFor": "Invocation and composition patterns, skill writing discipline (see docs/reference-analysis)"
+        "usedFor": "Invocation and composition patterns, skill writing discipline"
       }
     ]
   },
   "validation": {
     "status": "passed-with-warnings",
-    "lastRun": "2026-12-17T02:28:19Z",
-    "validatorVersion": "skill-creator 1.0.0",
+    "lastRun": "2026-12-17T06:27:45Z",
+    "validatorVersion": "skill-validator / shared-lib 1.0.0",
     "verdict": "needs-review"
   },
   "evaluation": {
     "status": "defined",
-    "scenarios": 8
+    "scenarios": 9
   },
   "generation": {
     "generator": "hand-written",

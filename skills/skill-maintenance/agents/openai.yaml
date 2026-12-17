@@ -1,0 +1,3 @@
+interface:
+  display_name: "Skill Maintenance"
+  short_description: "Find what is stale or regressed in a skill and propose fixes"

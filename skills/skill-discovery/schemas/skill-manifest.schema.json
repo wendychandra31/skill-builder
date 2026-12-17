@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-skills-factory.local/schemas/skill-manifest.schema.json",
+  "title": "Agent Skills Factory skill manifest",
+  "description": "Factory metadata for one skill, stored as skill-manifest.json beside SKILL.md. SKILL.md frontmatter stays the platform-facing source; this file records what the factory needs to classify, validate and distribute the skill.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "name", "version", "description", "category", "classification", "expertise", "dependencies", "platforms", "context", "validation", "evaluation", "generation"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "name": { "$ref": "#/$defs/skillName" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["taxonomy", "discipline"],
+      "properties": {
+        "taxonomy": { "$ref": "#/$defs/taxonomy" },
+        "discipline": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "technologies": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["invocation", "responsibility"],
+      "properties": {
+        "invocation": { "enum": ["user-invoked", "model-invoked"] },
+        "responsibility": { "enum": ["orchestrator", "specialist"] },
+        "justification": { "type": "string", "minLength": 20 }
+      },
+      "if": {
+        "properties": { "invocation": { "const": "model-invoked" }, "responsibility": { "const": "orchestrator" } },
+        "required": ["invocation", "responsibility"]
+      },
+      "then": { "required": ["justification"] }
+    },
+    "expertise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "summary", "activationConditions"],
+      "properties": {
+        "level": { "enum": ["foundation", "practitioner", "senior", "expert"] },
+        "summary": { "type": "string", "minLength": 10 },
+        "targetUsers": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "activationConditions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5 } }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "kind", "reason"],
+        "properties": {
+          "name": { "$ref": "#/$defs/skillName" },
+          "kind": { "enum": ["required", "optional"] },
+          "reason": { "type": "string", "minLength": 5 },
+          "fallback": { "type": "string", "minLength": 5 }
+        },
+        "if": { "properties": { "kind": { "const": "optional" } } },
+        "then": { "required": ["fallback"] }
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "status"],
+        "properties": {
+          "platform": { "enum": ["claude-code", "codex", "cursor", "agent-skills-generic"] },
+          "status": { "enum": ["verified", "partially-verified", "designed-not-tested", "unsupported"] },
+          "verifiedOn": { "type": "string", "format": "date" },
+          "evidence": { "type": "string", "minLength": 10 },
+          "notes": { "type": "string" }
+        },
+        "if": { "properties": { "status": { "enum": ["verified", "partially-verified"] } } },
+        "then": { "required": ["verifiedOn", "evidence"] }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "optional"],
+      "properties": {
+        "required": { "type": "array", "items": { "$ref": "#/$defs/contextItem" } },
+        "optional": { "type": "array", "items": { "$ref": "#/$defs/contextItem" } }
+      }
+    },
+    "research": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "sources"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "url", "accessed"],
+            "properties": {
+              "title": { "type": "string", "minLength": 3 },
+              "url": { "type": "string", "format": "uri" },
+              "accessed": { "type": "string", "format": "date" },
+              "version": { "type": "string" },
+              "usedFor": { "type": "string" }
+            }
+          }
+        }
+      },
+      "if": { "properties": { "required": { "const": true } } },
+      "then": { "properties": { "sources": { "minItems": 1 } } }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["not-run", "passed", "passed-with-warnings", "failed"] },
+        "lastRun": { "type": "string", "format": "date-time" },
+        "validatorVersion": { "type": "string" },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "verdict": { "enum": ["ready", "acceptable", "needs-improvement", "rejected", "needs-review"] }
+      },
+      "if": { "properties": { "status": { "enum": ["passed", "passed-with-warnings", "failed"] } } },
+      "then": { "required": ["lastRun", "validatorVersion"] }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "scenarios"],
+      "properties": {
+        "status": { "enum": ["not-defined", "defined", "partial", "passed", "failed"] },
+        "scenarios": { "type": "integer", "minimum": 0 },
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "runner", "result"],
+            "properties": {
+              "date": { "type": "string", "format": "date" },
+              "runner": { "type": "string", "minLength": 3 },
+              "model": { "type": "string" },
+              "result": { "enum": ["passed", "failed", "partial"] },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      },
+      "if": { "properties": { "status": { "enum": ["partial", "passed", "failed"] } } },
+      "then": { "required": ["runs"], "properties": { "runs": { "minItems": 1 } } }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generator", "generatorVersion", "createdAt"],
+      "properties": {
+        "generator": { "type": "string", "minLength": 1 },
+        "generatorVersion": { "type": "string", "minLength": 1 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "sourceRequest": { "type": "string" },
+        "requirementRef": { "type": "string" },
+        "planRef": { "type": "string" },
+        "recommendationRef": { "type": "string", "description": "<recommendations file>#<R-id> when the skill came from a skill-discovery recommendation" },
+        "approvedBy": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "skillName": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "taxonomy": {
+      "enum": [
+        "software-development",
+        "programming-languages-and-frameworks",
+        "database-and-data-engineering",
+        "ai-and-machine-learning",
+        "cloud-infrastructure-and-devops",
+        "cybersecurity",
+        "software-quality-and-testing",
+        "engineering-management",
+        "it-operations-and-support",
+        "developer-productivity-and-agent-engineering"
+      ]
+    },
+    "contextItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": { "type": "string", "minLength": 2 },
+        "description": { "type": "string", "minLength": 5 },
+        "whenMissing": { "type": "string" }
+      }
+    }
+  }
+}

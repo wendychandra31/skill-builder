@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0",
+  "name": "skill-factory",
+  "version": "1.0.0",
+  "description": "Agent Skills Factory entry point: create a skill you describe, or analyze a project to discover, propose and create the skills it needs (analyze only, analyze and propose, or analyze and create), with your approval before anything is generated.",
+  "category": {
+    "taxonomy": "developer-productivity-and-agent-engineering",
+    "discipline": "Agent Workflow Design",
+    "technologies": []
+  },
+  "classification": {
+    "invocation": "user-invoked",
+    "responsibility": "orchestrator",
+    "justification": "User-invoked because a factory run creates files and asks for approvals; it starts only when the user asks. It orchestrates the model-invoked specialists and adds only routing, approvals and run state."
+  },
+  "expertise": {
+    "level": "senior",
+    "summary": "Runs the factory's stages in order, records approvals and hand-offs, and enforces execution levels through a deterministic run engine.",
+    "targetUsers": [
+      "developers who want a new agent skill",
+      "tech leads who want to know which skills a project needs"
+    ],
+    "activationConditions": [
+      "The user types the skill-factory command to create a skill",
+      "The user types the skill-factory command to analyze a project for missing skills"
+    ]
+  },
+  "dependencies": [
+    {
+      "name": "project-analyzer",
+      "kind": "required",
+      "reason": "Mode B analysis: the project profile and architecture report"
+    },
+    {
+      "name": "skill-discovery",
+      "kind": "required",
+      "reason": "Mode B inventory, coverage and recommendations"
+    },
+    {
+      "name": "skill-creator",
+      "kind": "required",
+      "reason": "Every skill the factory produces is planned, scaffolded and written by skill-creator"
+    },
+    {
+      "name": "skill-validator",
+      "kind": "optional",
+      "reason": "Explains validation failures and runs evaluations on request",
+      "fallback": "advance runs the shared validator and evaluation runner and writes validation/<skill>.json and evaluation/<skill>.json"
+    },
+    {
+      "name": "skill-maintenance",
+      "kind": "optional",
+      "reason": "Turns extend-existing recommendations into proposals for existing skills",
+      "fallback": "List the extend-existing recommendations in the report for the user to act on; never edit an existing skill"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "agent-skills-generic",
+      "status": "designed-not-tested",
+      "notes": "User-only invocation relies on platform support; agents that ignore disable-model-invocation may load it automatically."
+    },
+    {
+      "platform": "claude-code",
+      "status": "designed-not-tested",
+      "notes": "disable-model-invocation: true is the documented Claude Code control; not loaded in Claude Code yet."
+    },
+    {
+      "platform": "codex",
+      "status": "designed-not-tested",
+      "notes": "policy.allow_implicit_invocation: false in agents/openai.yaml; not loaded in Codex yet."
+    },
+    {
+      "platform": "cursor",
+      "status": "designed-not-tested",
+      "notes": "Whether Cursor honours user-only invocation is unconfirmed."
+    }
+  ],
+  "context": {
+    "required": [
+      {
+        "name": "Factory workspace",
+        "description": "A writable directory (the repository root) holding the output directory, by default generated/",
+        "whenMissing": "Ask where runs and generated skills should go; write nothing until confirmed"
+      }
+    ],
+    "optional": [
+      {
+        "name": "Claude Code CLI",
+        "description": "Real behavioural evaluation of generated skills",
+        "whenMissing": "Evaluation scenarios are reported as blocked"
+      },
+      {
+        "name": "Installed specialists",
+        "description": "project-analyzer, skill-discovery, skill-creator, skill-validator, skill-maintenance",
+        "whenMissing": "advance runs the deterministic stages with the bundled library; authoring and generation always need skill-creator"
+      }
+    ]
+  },
+  "research": {
+    "required": false,
+    "sources": []
+  },
+  "validation": {
+    "status": "passed-with-warnings",
+    "lastRun": "2026-12-17T06:27:46Z",
+    "validatorVersion": "skill-validator / shared-lib 1.0.0",
+    "verdict": "needs-review"
+  },
+  "evaluation": {
+    "status": "defined",
+    "scenarios": 4
+  },
+  "generation": {
+    "generator": "hand-written",
+    "generatorVersion": "2.0.0",
+    "createdAt": "2026-12-17T00:00:00Z",
+    "sourceRequest": "Agent Skills Factory 2.0 upgrade, Phase 5"
+  }
+}

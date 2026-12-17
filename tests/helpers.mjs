@@ -51,3 +51,30 @@ export function freshSkill(name = "dockerfile-review", options) {
 }
 
 export const codes = (findings) => findings.map((f) => f.code);
+
+// Plays the agent's part after scaffolding: fills a skeleton with real content borrowed from the valid fixture,
+// keeping the skeleton's name, description, classification, dependencies and generation (traceability) fields.
+export function authorSkeleton(dir) {
+  const fixture = join(FIXTURES, "valid-skill", "dockerfile-review");
+  const skeleton = JSON.parse(readFileSync(join(dir, "skill-manifest.json"), "utf8"));
+  const skeletonMd = readFileSync(join(dir, "SKILL.md"), "utf8");
+  const frontmatter = skeletonMd.split("\n---")[0];
+  const body = readFileSync(join(fixture, "SKILL.md"), "utf8").replace(/^---[\s\S]*?\n---/, "");
+  const calls = skeleton.dependencies.map((d) => `Call the Skill tool with "${d.name}" when its responsibility comes up.`).join("\n");
+  writeFileSync(join(dir, "SKILL.md"), `${frontmatter}\n---${calls ? body.replace("## Security", `${calls}\n\n## Security`) : body}`);
+  writeFileSync(join(dir, "tests", "evaluation-scenarios.md"), readFileSync(join(fixture, "tests", "evaluation-scenarios.md"), "utf8"));
+  const base = JSON.parse(readFileSync(join(fixture, "skill-manifest.json"), "utf8"));
+  const manifest = {
+    ...base,
+    name: skeleton.name,
+    version: skeleton.version,
+    description: skeleton.description,
+    category: skeleton.category,
+    classification: skeleton.classification,
+    dependencies: skeleton.dependencies,
+    platforms: skeleton.platforms,
+    generation: skeleton.generation,
+  };
+  writeFileSync(join(dir, "skill-manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+  return manifest;
+}

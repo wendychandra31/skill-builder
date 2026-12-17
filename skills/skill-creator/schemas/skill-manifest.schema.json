@@ -166,6 +166,7 @@
         "sourceRequest": { "type": "string" },
         "requirementRef": { "type": "string" },
         "planRef": { "type": "string" },
+        "recommendationRef": { "type": "string", "description": "<recommendations file>#<R-id> when the skill came from a skill-discovery recommendation" },
         "approvedBy": { "type": "string" }
       }
     }

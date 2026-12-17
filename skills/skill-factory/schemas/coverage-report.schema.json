@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-skills-factory.local/schemas/coverage-report.schema.json",
+  "title": "Capability coverage report",
+  "description": "Each engineering capability in the catalog, placed in exactly one of six coverage states, with the findings and skills behind the decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "project", "profileRef", "inventoryRef", "capabilities", "summary"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "coverage-report" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": { "name": { "type": "string", "minLength": 1 } }
+    },
+    "profileRef": { "type": "string", "minLength": 1 },
+    "inventoryRef": { "type": "string", "minLength": 1 },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "taxonomy", "discipline", "group", "state", "evidence", "coveredBy", "externalTools", "explanation"],
+        "properties": {
+          "id": { "$ref": "evidence.schema.json#/$defs/capabilityId" },
+          "name": { "type": "string", "minLength": 2 },
+          "taxonomy": { "$ref": "skill-manifest.schema.json#/$defs/taxonomy" },
+          "discipline": { "type": "string", "minLength": 2 },
+          "group": { "$ref": "evidence.schema.json#/$defs/capabilityId" },
+          "state": { "$ref": "#/$defs/state" },
+          "evidence": { "$ref": "evidence.schema.json#/$defs/evidenceList" },
+          "coveredBy": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["skill", "strength"],
+              "properties": { "skill": { "type": "string", "minLength": 1 }, "strength": { "enum": ["strong", "weak"] } }
+            }
+          },
+          "externalTools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "evidence"],
+              "properties": { "name": { "type": "string", "minLength": 1 }, "evidence": { "$ref": "evidence.schema.json#/$defs/evidenceList" } }
+            }
+          },
+          "explanation": { "type": "string", "minLength": 10 }
+        },
+        "allOf": [
+          {
+            "if": { "required": ["state"], "properties": { "state": { "const": "fully-covered" } } },
+            "then": { "properties": { "coveredBy": { "minItems": 1 } } }
+          },
+          {
+            "if": { "required": ["state"], "properties": { "state": { "const": "partially-covered" } } },
+            "then": { "properties": { "coveredBy": { "minItems": 1 } } }
+          },
+          {
+            "if": { "required": ["state"], "properties": { "state": { "const": "covered-by-external-tool" } } },
+            "then": { "properties": { "externalTools": { "minItems": 1 } } }
+          }
+        ]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fully-covered", "partially-covered", "missing", "covered-by-external-tool", "not-applicable", "unknown"],
+      "properties": {
+        "fully-covered": { "type": "integer", "minimum": 0 },
+        "partially-covered": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 },
+        "covered-by-external-tool": { "type": "integer", "minimum": 0 },
+        "not-applicable": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "state": { "enum": ["fully-covered", "partially-covered", "missing", "covered-by-external-tool", "not-applicable", "unknown"] }
+  }
+}

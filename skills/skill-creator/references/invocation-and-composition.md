@@ -1,6 +1,6 @@
 # Invocation and composition
 
-How to classify a generated skill and wire it to other skills. The rules follow the analysis of the reference repository in `docs/reference-analysis/` of the Agent Skills Factory repository.
+How to classify a generated skill and wire it to other skills. The rules follow Agent Skills Factory's analysis of the public mattpocock/skills repository (commit `0cf239c`), adapted to the factory's two classification dimensions.
 
 ## Two dimensions
 

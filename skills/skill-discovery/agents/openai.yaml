@@ -1,0 +1,3 @@
+interface:
+  display_name: "Skill Discovery"
+  short_description: "Find which agent skills a project is missing, and which exist"

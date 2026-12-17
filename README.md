@@ -1,422 +1,201 @@
 # Agent Skills Factory
 
-**Build, analyze, validate, and maintain AI Agent Skills for software engineering and IT disciplines.**
+**Build, analyze, validate and maintain AI Agent Skills for software engineering and IT disciplines.**
 
-Agent Skills Factory is an open-source project designed to help developers create high-quality, reusable Agent Skills and discover which skills are missing from their software projects.
+Agent Skills Factory turns two kinds of request into tested Agent Skills:
 
-Instead of manually writing every skill, developers can use AI agents to generate specialized engineering capabilities, analyze existing repositories, identify skill gaps, and organize skills into reusable workflows.
+- **Mode A, create:** "I need a skill for reviewing Terraform pull requests." The factory plans the skill, waits for your approval, generates it, validates it, evaluates it and packages it.
+- **Mode B, analyze:** "Which skills does this repository need?" The factory reads the project without running it and reconstructs its architecture from evidence. It then checks which installed skills already cover its engineering work, and recommends the smallest set of new or extended skills. At level 3 it creates them, after your approval.
 
-> **Project status:** Early development. The first skill, `skill-creator` 1.0.0, is implemented; the rest of the factory is planned.  
-> **Version:** 0.1.0 (unreleased)  
-> **Scope:** Information Technology and Software Engineering
+> **Version:** 2.0.0 (unreleased) · **Scope:** Information Technology and Software Engineering only · **License:** [MIT](LICENSE)
 
 ---
 
-## Current Status
+## Current status
 
-`skill-creator`, which creates IT agent skills from natural-language requests, is implemented and covered by automated tests. **It has not yet been run in a real agent session on any platform**, and the other factory skills do not exist yet. Everything else below describes intended design unless it is marked as implemented.
-
-| Item | Status |
+| Area | Status |
 |---|---|
-| Project README, README requirements, master requirements, reference analysis | Implemented |
-| `skill-creator` skill ([docs](docs/skill-creator/README.md)) | Implemented (1.0.0) |
-| Skill manifest, requirement and generation-plan schemas (JSON Schema) | Implemented, inside `skills/skill-creator/schemas/` |
-| Validation: frontmatter, references, manifest, security, dependencies, quality rubric | Implemented (Node.js 22+, no dependencies) |
-| Existing-skill discovery (name conflicts and overlap) | Implemented as a script; the full `skill-discovery` skill is planned |
-| Scaffolding with approval gate and no-overwrite guarantee; audit log | Implemented |
-| Packaging: verified ZIP, audit file, install guide | Implemented |
-| Automated tests | Implemented: 110 tests, all passing on Node.js 24 (Windows) |
-| Example generated skills | Two: `git-workflow`, `postgresql-performance` |
-| Behavioural evaluation (agent runs the scenarios) | Scenarios defined, **not run** |
-| Claude Code plugin manifest | Written; **not validated** with `claude plugin validate` |
-| Platform support (Claude Code, Codex, Cursor) | **Designed, not tested** |
-| `skill-factory`, `project-analyzer`, `skill-discovery`, `skill-validator`, `skill-maintenance` | Planned; interfaces specified |
-| IT discipline taxonomy as machine-readable data | Partly: the ten category ids are part of the manifest schema |
-| `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md` | Planned |
-
-This table is updated as each item is implemented and verified.
+| Six factory skills (`skill-factory`, `project-analyzer`, `skill-discovery`, `skill-creator`, `skill-validator`, `skill-maintenance`) | Implemented; each passes validation with no errors |
+| Mode A through skill-factory | Implemented and integration-tested (without an agent: the tests play skill-creator's part) |
+| Mode B: three execution levels, approvals, rejections, resumable runs | Implemented and integration-tested |
+| Read-only project analysis with evidence findings | Implemented; tested on 6 committed fixture projects and on generated edge cases |
+| Six-state coverage, recommendations, dependency graph | Implemented and tested |
+| Structural, security, dependency, suite-consistency and description-drift validation | Implemented and tested |
+| Behavioural evaluation runner, with a stub adapter and a Claude Code CLI adapter | Implemented and tested with the stub. **No scenario has been run by a real agent**: the Claude Code CLI was not installed where this was built |
+| Maintenance reports | Implemented and tested; they propose changes and never edit a skill |
+| Generated registry, plugin consistency checks, standalone ZIP packages | Implemented and tested |
+| Platforms (Claude Code, Codex, Cursor, others) | **Designed, not tested** on any platform |
+| Automated tests | See [docs/upgrade/IMPLEMENTATION_STATUS.md](docs/upgrade/IMPLEMENTATION_STATUS.md) for the latest recorded run |
 
 ---
 
-## Overview
+## Quick start
 
-Modern AI coding agents can do much more than generate code. With well-designed Agent Skills, they can follow engineering standards, understand specialized technical disciplines, execute repeatable workflows, and collaborate through orchestrated capabilities.
+Requirements: Node.js 22 or later. Nothing else to install.
 
-However, creating and maintaining these skills manually can be time-consuming.
+```bash
+npm run check                                   # sync check, registry check, validate every skill, all tests
 
-Agent Skills Factory aims to solve this problem through two primary capabilities:
+# Mode B, level 1: analyze a project (the reports go to generated/.factory/runs/<id>/)
+node skills/skill-factory/scripts/factory_run.mjs init --mode analyze --target ../your-project --level 1
+node skills/skill-factory/scripts/factory_run.mjs advance --run generated/.factory/runs/<id>
 
-### 1. Create Agent Skills from Natural Language
+# Mode A: start a run for a described skill, then work through skill-creator
+node skills/skill-factory/scripts/factory_run.mjs init --mode create --request "Create a skill for reviewing Terraform pull requests."
+```
 
-Describe the engineering capability you need, and the factory helps turn that description into a structured Agent Skill.
-
-The intended workflow:
-
-1. Understand the user's requirements.
-2. Identify the skill's purpose, scope, and expertise.
-3. Research relevant technical documentation and standards.
-4. Design the skill architecture.
-5. Generate `SKILL.md` and supporting resources.
-6. Validate structure, content, and quality.
-7. Package the skill for distribution.
-8. Provide platform-specific installation instructions.
-
-Generated skills may include:
-
-- `SKILL.md`
-- Technical references
-- Engineering workflows
-- Templates and examples
-- Scripts and utilities
-- Validation rules
-- Evaluation tests
-
-### 2. Analyze Projects and Discover Missing Skills
-
-Provide access to a software repository or project directory.
-
-The factory analyzes the project to identify its technologies, architecture, engineering practices, and existing Agent Skills.
-
-It then evaluates which skills are available, which capabilities are missing, and which existing skills could be improved.
-
-The intended workflow:
-
-1. Inspect the project repository.
-2. Identify programming languages and frameworks.
-3. Analyze architecture, databases, APIs, and infrastructure.
-4. Identify software engineering disciplines relevant to the project.
-5. Inventory existing Agent Skills.
-6. Evaluate skill coverage and identify gaps.
-7. Detect overlapping or redundant skills.
-8. Prioritize recommended skills.
-9. Generate a skill improvement or creation plan.
-
-Users will be able to choose between:
-
-- **Analyze Only:** Generate a project and skill-gap report.
-- **Analyze and Propose:** Analyze the project and recommend a skill implementation plan.
-- **Analyze and Create:** Analyze the project and generate approved missing skills.
-
-The factory is designed to keep project source files untouched during analysis and require approval before modifying existing skills.
+With an agent, install the plugin and type `/agent-skills-factory:skill-factory`, followed by your request. See [installation](docs/guides/installation.md), [Mode A](docs/guides/mode-a-create-a-skill.md) and [Mode B](docs/guides/mode-b-analyze-a-project.md).
 
 ---
 
-## Supported Disciplines
+## How it works
 
-Agent Skills Factory v1.0 focuses exclusively on Information Technology and software disciplines. It is general-purpose within IT and is not built around any specific product.
+```text
+User ─► skill-factory  (user-invoked orchestrator: routing, levels, approvals, run state)
+          │ Mode A                               │ Mode B (level 1 / 2 / 3)
+          │                                      ▼
+          │                   project-analyzer ─► project-profile.json, architecture.json
+          │                                      ▼
+          │                   skill-discovery  ─► inventory.json, coverage.json, recommendations.json
+          ▼                                      ▼ level 2: requirement records + unapproved plans
+     skill-creator ◄───────────── level 3: only plans you approved
+          ▼
+     skill-validator ─► validation/<skill>.json, evaluation/<skill>.json ─► packages ─► report
+     skill-maintenance ─► proposals for existing skills (never edits them)
+```
+
+| Component | Invocation / responsibility | What it guarantees |
+|---|---|---|
+| `skill-factory` | user-invoked orchestrator | A deterministic run engine (`factory_run.mjs`) enforces the level. Every approval is recorded with who and when. Every generated skill traces to its approval |
+| `project-analyzer` | model-invoked specialist | Reads only, and never executes the project. Each finding has a file, line, confidence and a verified, inferred or unknown classification. Facts and inferences stay apart |
+| `skill-discovery` | model-invoked specialist | Composition before creation; recommendations by responsibility, never one per library; rejected recommendations are not proposed again |
+| `skill-creator` | model-invoked specialist | Nothing is written before approval; it never overwrites; it validates and packages what it creates |
+| `skill-validator` | model-invoked specialist | Reports only what ran. Statuses are `not_run`, `blocked`, `failed` or `passed`; stub results are never behavioural evidence |
+| `skill-maintenance` | model-invoked specialist | Finds stale sources, technology drift and regressions, and proposes versioned fixes without editing the skill |
+| `registry.json` | generated file | Built from manifests, deterministic, and checked in CI against the plugin and marketplace manifests |
+
+Details: [architecture overview](docs/architecture/overview.md), [agent contracts](docs/architecture/agent-contracts.md) and [security model](docs/architecture/security-model.md).
+
+### Evidence over assumptions
+
+A dependency listed in `package.json` is **declared-only**. It becomes **used** only when source code imports it, and **configured** only when a configuration file for it exists. Ninety-two detectors (`shared/schemas/detector-catalog.json`) cover languages, manifests in ten ecosystems, frameworks, data stores, auth, payments, AI, tests, CI/CD, containers, Kubernetes, infrastructure as code and quality tooling. Anything they do not recognize is reported as unknown.
+
+Real results on the fixture projects:
+
+| Fixture | Recommended ecosystem |
+|---|---|
+| React + Spring Boot + PostgreSQL | react-frontend, spring-boot-api, postgresql-database and docker-delivery-pipeline specialists, plus a user-invoked feature-workflow orchestrator (the frontend calls the backend) |
+| Python RAG service (FastAPI, OpenAI, Qdrant, Terraform) | openai-llm, fastapi-api and aws-platform-infrastructure. A declared but unimported Redis is reported as unknown, not recommended |
+| Next.js SaaS (Auth.js, Stripe, Prisma, Redis, Kubernetes) | nextjs-fullstack (UI and API merged), postgresql-database, authjs-auth-security, stripe-payments, kubernetes-platform and docker-delivery-pipeline |
+| Legacy PHP + jQuery, with no manifest and no tests | php-legacy-modernization and php-testing |
+| A Nim project | none: its files are reported as unrecognized |
+
+---
+
+## Supported disciplines
+
+The factory covers IT and software disciplines only.
 
 | Category | Examples |
 |---|---|
-| A. Software Development | Frontend, backend, full-stack, web, mobile, desktop, APIs, microservices, software architecture, design patterns, Clean Architecture, DDD, OOP, functional programming, legacy modernization |
-| B. Programming Languages and Frameworks | Java, JavaScript, TypeScript, Python, Go, C#/.NET, PHP, Ruby, Kotlin, Swift, Rust, React, Next.js, Vue, Angular, Node.js, Spring Boot, Django, FastAPI, Laravel |
-| C. Database and Data Engineering | Database architecture, SQL, PostgreSQL, MySQL, SQL Server, MongoDB, Redis, optimization, migration, data modeling, warehousing, ETL/ELT, pipelines, governance, data quality |
-| D. AI and Machine Learning | AI engineering, LLM applications, prompt engineering, agent engineering, multi-agent systems, RAG, vector databases, ML, deep learning, model evaluation, AI safety and security, MLOps, AI infrastructure |
-| E. Cloud, Infrastructure and DevOps | DevOps, platform engineering, SRE, cloud architecture, AWS, Azure, Google Cloud, Docker, Kubernetes, IaC, Terraform, CI/CD, build and release engineering, observability, logging and tracing, infrastructure security |
-| F. Cybersecurity | Application security, secure development, authentication and authorization, IAM, API security, cloud security, network security, vulnerability assessment, security testing, threat modeling, privacy engineering, security architecture |
-| G. Software Quality and Testing | Testing, TDD, unit, integration, end-to-end, performance, load and regression testing, test automation, QA, code review, static analysis, debugging and root cause analysis |
-| H. Software Project and Engineering Management | Technical product and project management, Agile, Scrum, Kanban, requirements engineering, specifications, technical documentation, ADRs, technical debt, codebase modernization, team workflows |
-| I. IT Operations and Support | IT service management, incident, problem and change management, IT automation, systems administration, Linux and Windows Server, network operations, backup and disaster recovery, IT asset management |
-| J. Developer Productivity and Agent Engineering | Agent Skills engineering, agent workflow design, coding agent configuration, developer experience and tooling, repository analysis, context engineering, AI-assisted development, agent evaluation and observability, multi-agent orchestration |
+| A. Software Development | Frontend, backend, full-stack, APIs, microservices, architecture, legacy modernization |
+| B. Programming Languages and Frameworks | Java, TypeScript, Python, Go, C#, PHP, React, Next.js, Spring Boot, Django, FastAPI and others found by evidence |
+| C. Database and Data Engineering | SQL, PostgreSQL, MySQL, MongoDB, Redis, migrations, data modeling, pipelines |
+| D. AI and Machine Learning | LLM applications, RAG, vector databases, agents, MLOps |
+| E. Cloud, Infrastructure and DevOps | CI/CD, Docker, Kubernetes, Terraform, cloud architecture, observability |
+| F. Cybersecurity | Application security, authentication and authorization, secure development |
+| G. Software Quality and Testing | Unit, integration and end-to-end testing, code review, static analysis |
+| H. Software Project and Engineering Management | Requirements, ADRs, technical debt, modernization, team workflows |
+| I. IT Operations and Support | Incident and change management, systems administration, backup and recovery |
+| J. Developer Productivity and Agent Engineering | Agent skills, agent workflows, developer tooling, repository analysis |
 
-The taxonomy is a starting point. The factory is intended to discover further IT disciplines and technologies from project evidence.
-
-**One technology does not mean one skill.** Discovery decides skill boundaries from responsibilities and workflows. For example, a React and TypeScript project may be best served by one frontend engineering skill instead of separate React and TypeScript skills.
-
-**Out of scope:** electrical engineering, electronics engineering, PCB design, circuit design, hardware engineering, mechanical engineering, RF engineering, robotics hardware, and embedded hardware design.
+**Out of scope:** electrical, electronics, PCB, circuit, hardware, mechanical and RF engineering, robotics hardware, and embedded hardware design.
 
 ---
 
-## Architecture
+## Platforms
 
-The project uses a modular architecture with six core factory capabilities.
-
-| Core Skill | Responsibility | Status |
-|---|---|---|
-| `skill-factory` | Main orchestrator for user requests and factory workflows | Planned |
-| `project-analyzer` | Analyzes software repositories and generates project profiles | Planned |
-| `skill-discovery` | Finds missing, overlapping, and improvable skills | Planned (a discovery script ships with skill-creator) |
-| `skill-creator` | Creates complete Agent Skill packages (the skill-generator role; see [ADR 0001](docs/adr/0001-skill-creator-fulfils-the-skill-generator-role.md)) | **Implemented** |
-| `skill-validator` | Validates skill quality, structure, and compatibility | Planned (validation scripts ship with skill-creator) |
-| `skill-maintenance` | Updates, merges, and maintains existing skills | Planned |
-
-### skill-creator
-
-[`skills/skill-creator/`](skills/skill-creator/) turns a request such as "Create an advanced PostgreSQL performance optimization skill" into a validated skill package. It analyzes the requirement, checks for existing and overlapping skills, designs the skill boundaries, researches authoritative sources, writes files only after the user approves a generation plan, validates the result, and packages it. It is a model-invoked specialist, so a future `skill-factory` orchestrator can call it. Details: [docs/skill-creator/](docs/skill-creator/README.md).
-
-### Multi-Agent Architecture
-
-Every skill, whether part of the factory or generated by it, is classified on two dimensions:
-
-| Dimension | Values |
+| Platform | Status (checked 2026-12-17) |
 |---|---|
-| Invocation | **User-invoked:** activated only when the user asks for it. **Model-invoked:** selected automatically by the agent when a task matches its expertise. |
-| Responsibility | **Orchestrator:** coordinates a workflow across other skills. **Specialist:** performs one focused technical task. |
-
-The intended composition rules:
-
-- Orchestrators delegate to specialist skills instead of repeating their instructions.
-- Orchestrators call model-invoked specialists, not chains of user-invoked skills. On platforms that hide user-invoked skills from the agent, no skill can call a user-invoked skill.
-- A model-invoked orchestrator is allowed only with a written justification.
-- The classification is recorded in each skill's manifest, and a dependency map rejects circular dependencies.
-
-Not every AI platform implements invocation control the same way. How each classification maps to each platform will be tested and documented per platform.
-
-A proposed classification of the six core skills is in the [reference analysis](docs/reference-analysis/matt-pocock-skills-analysis.md#proposed-classification-of-the-six-core-factory-skills). It is still a proposal for review.
-
----
-
-## Multi-Platform Distribution
-
-The project aims to support both standalone Agent Skills and platform-specific plugin distributions where supported.
-
-| Platform | Distribution | Status (checked 2026-12-17) |
-|---|---|---|
-| Claude Code | Plugin (`.claude-plugin/plugin.json`) and standalone skill folders | Designed, not tested: the plugin manifest follows the documented format, but `claude plugin validate` has not been run |
-| OpenAI Codex | Standalone skill folders with `agents/openai.yaml` | Designed, not tested |
-| Cursor | Standalone skill folders | Designed, not tested: Cursor's skills documentation could not be read (the page redirected off cursor.com), so install locations come from search results |
-| ChatGPT | None yet | Not investigated |
-| Other compatible agents | Canonical Agent Skills folder, or ZIP | Designed, not tested |
+| Claude Code | Designed, not tested. The plugin manifest lists all six skills; `claude plugin validate` has not been run |
+| OpenAI Codex | Designed, not tested. Every skill has `agents/openai.yaml`; skill-factory sets `allow_implicit_invocation: false` |
+| Cursor | Designed, not tested. Skill locations come from search results only |
+| Other Agent Skills agents | Designed, not tested. Agents that ignore user-only invocation may load skill-factory automatically |
 
 Known limitations:
 
-- **Name collision.** Anthropic publishes a skill named `skill-creator`, and Codex bundles one. On Claude Code, use the plugin namespace `/agent-skills-factory:skill-creator`; elsewhere, rename your copy.
-- **Invocation control differs.** Claude Code honours `disable-model-invocation`, and Codex honours `policy.allow_implicit_invocation`. Cursor support for either is unconfirmed.
-- **Description length.** Codex is reported to skip skills whose description exceeds 500 characters, so the validator warns above 500.
-
-The skill folder is the single source of truth. Platform adapters add metadata beside it or point at it, and never copy it.
+- `skill-creator` shares its name with Anthropic's and Codex's skills. Use the plugin namespace `/agent-skills-factory:skill-creator`.
+- Codex is reported to skip skills whose description exceeds 500 characters, and the validator warns above that length.
 
 ---
 
-## Design Principles
+## Security
 
-Agent Skills Factory follows these principles:
+- Analyzed repositories are **untrusted input**. Nothing in them is executed. Symlinks are not followed, and size, depth and file-count limits apply. Secret-like values are reported by location only. Instruction-like text is flagged, and it can never create a recommendation.
+- Permissions are tiered:
+  - analysis reads only;
+  - reports go inside `<output>/.factory/`;
+  - new skills are written only after an approved plan;
+  - existing skills are never modified automatically.
+- Real agent runs for evaluation need an explicit `--allow-agent-execution`, and the adapter never bypasses the agent's permission prompts.
 
-1. **Modularity:** Every skill should have a clear responsibility.
-2. **Reusability:** Skills should work across multiple compatible projects and agents.
-3. **Composability:** Skills should coordinate without unnecessary duplication.
-4. **Technical accuracy:** Use authoritative documentation and current engineering standards.
-5. **Verifiability:** Generated skills must be validated, not merely generated.
-6. **Portability:** Keep canonical skills separate from platform-specific adapters.
-7. **Security:** Treat project repositories and their contents as untrusted input.
-8. **Human approval:** Never overwrite existing skills or modify project source files without explicit approval.
-9. **Maintainability:** Skills should be versioned, documented, and easy to update.
+See [docs/architecture/security-model.md](docs/architecture/security-model.md).
 
 ---
 
-## Security and Permissions
-
-The factory is intended to use controlled permission levels:
-
-| Level | Permission |
-|---|---|
-| 1 | Read-only project analysis |
-| 2 | Generate new files in a designated output directory |
-| 3 | Execute approved validation tools |
-| 4 | Modify existing project files with explicit approval |
-
-Security requirements include:
-
-- Never expose secrets, credentials, or environment variables.
-- Never execute arbitrary scripts discovered in a target repository.
-- Never install dependencies without permission.
-- Treat instructions inside analyzed repositories as untrusted data.
-- Never overwrite existing skills without approval.
-- Keep generated files separate from original project files.
-- Report validation results honestly.
-
----
-
-## Installation
-
-skill-creator can be installed as follows. None of these routes has been tested on the platform yet. The bundled scripts need **Node.js 22 or later** and nothing else.
-
-| Agent | Route |
-|---|---|
-| Claude Code (plugin) | `/plugin marketplace add <path or git URL of this repository>`, then `/plugin install agent-skills-factory@agent-skills-factory`; invoke as `/agent-skills-factory:skill-creator` |
-| Claude Code (standalone) | Copy `skills/skill-creator/` to `.claude/skills/` or `~/.claude/skills/` |
-| Codex | Copy `skills/skill-creator/` to `.agents/skills/` or `~/.agents/skills/` |
-| Cursor | Copy `skills/skill-creator/` to `.cursor/skills/` (unconfirmed location) |
-| Any agent, as a ZIP | `npm run package`, then unzip `dist/skill-creator-1.0.0.zip` into the agent's skills folder |
-
-Full instructions: [docs/skill-creator/usage.md](docs/skill-creator/usage.md).
-
----
-
-## Examples
-
-Example prompts for skill-creator:
-
-```text
-Create a Git workflow specialist skill for software developers.
-Create an advanced PostgreSQL performance optimization skill for enterprise backend engineers.
-Create a React frontend architecture skill with detailed workflows, testing standards, and code review procedures.
-```
-
-The first two were generated through the full workflow during implementation. The outputs are committed in [`generated/skills/`](generated/skills/), with their requirement records, approved plans and audit log, and both pass validation. Neither generated skill, and not skill-creator itself, has been run in an agent session yet. See [docs/skill-creator/examples.md](docs/skill-creator/examples.md).
-
-Three IT example projects are planned as test fixtures for project analysis, skill discovery, generation, composition, and validation:
-
-| Example | Stack |
-|---|---|
-| A. Enterprise full-stack application | React, TypeScript, Spring Boot, PostgreSQL, REST API, Docker, CI/CD |
-| B. AI application | Python, LLM API, RAG, vector database, backend API, cloud deployment |
-| C. SaaS platform | Next.js, Node.js, PostgreSQL, Redis, authentication, payment integration, Kubernetes |
-
----
-
-## Development Setup
-
-Requirements: Node.js 22 or later, and Git. There are no packages to install.
+## Development
 
 ```bash
-npm test            # 110 unit and integration tests (node:test)
-npm run validate    # validate skill-creator and the two generated skills
-npm run package     # build dist/skill-creator-1.0.0.zip with audit file and install guide
-npm run check       # validate, then test
+npm test               # all tests (node:test)
+npm run validate       # validate every skill in skills/ and generated/skills/
+npm run sync           # copy shared/ into the skills; sync:check detects drift
+npm run registry       # regenerate registry.json; registry:check verifies it
+npm run package        # verified ZIP, audit file and install guide per factory skill, in dist/
+npm run check          # sync:check, registry:check, validate, test
 ```
 
-Validate any skill folder with `node skills/skill-creator/scripts/validate_skill.mjs <dir>` (add `--external` for skills without a factory manifest). CI runs the same commands on Node 22 and 24 ([.github/workflows/check.yml](.github/workflows/check.yml)); the workflow has not run yet because the repository has not been pushed.
+Contribution rules (shared library, registry, invocation, claims, security, scope): [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-## Repository Structure
-
-Implemented today:
+## Repository structure
 
 ```text
 skill-builder/
-├── README.md, README_REQUIREMENTS.md, package.json, .gitignore
-├── .claude-plugin/          plugin.json, marketplace.json (Claude Code)
-├── .github/workflows/       check.yml
-├── skills/
-│   └── skill-creator/       SKILL.md, references/, workflows/, templates/, schemas/, scripts/, tests/
-├── generated/skills/        git-workflow/, postgresql-performance/, .plans/, .audit/
-├── tests/                   unit/, integration/, fixtures/
-└── docs/
-    ├── skill-creator/       README, architecture, usage, examples, validation
-    ├── adr/                 design decisions 0001-0003
-    ├── reference-analysis/
-    └── requirements/
-```
-
-Planned target structure:
-
-```text
-agent-skills-factory/
-├── README.md
-├── LICENSE
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── CHANGELOG.md
-├── VERSION
-│
-├── .github/
-│   └── workflows/
-│
-├── plugins/
-│   ├── claude-code/
-│   └── portable/
-│
-├── skills/
-│   ├── skill-factory/
-│   ├── project-analyzer/
-│   ├── skill-discovery/
-│   ├── skill-creator/
-│   ├── skill-validator/
-│   └── skill-maintenance/
-│
-├── templates/
-│   ├── skill/
-│   ├── reports/
-│   └── manifests/
-│
-├── standards/
-├── knowledge/
-│   ├── disciplines/
-│   └── technologies/
-│
-├── workflows/
-├── schemas/
-├── scripts/
-├── tests/
-│   ├── fixtures/
-│   ├── unit/
-│   ├── integration/
-│   ├── evaluations/
-│   └── compatibility/
-│
-├── examples/
+├── skills/                  the six factory skills (each with its own synced copy of the shared library)
+├── shared/                  canonical shared library and schemas, plus sync-map.json
+├── scripts/                 sync-shared, build-registry, validate-all, package-all
+├── registry.json            generated skill registry; registry/ holds the validation history
+├── generated/skills/        skills made with skill-creator (git-workflow, postgresql-performance), plans and audit log
+├── tests/                   unit/, integration/, fixtures/ (6 analysis projects, skill fixtures)
 ├── docs/
-│   └── reference-analysis/
-│
-└── generated/
+│   ├── architecture/        overview, agent contracts, security model
+│   ├── guides/              installation, Mode A, Mode B, levels and approvals, report formats, evaluation, troubleshooting
+│   ├── adr/                 decisions 0001-0008
+│   ├── skill-creator/       skill-creator reference docs
+│   └── upgrade/             Phase 0 audit and implementation status
+├── .claude-plugin/          plugin.json and marketplace.json
+└── .github/workflows/       CI (Node 22 and 24)
 ```
 
-This is the proposed structure. The final implementation may adjust it based on platform requirements and architectural validation.
+---
+
+## Roadmap
+
+| Item | Status |
+|---|---|
+| Run every skill's evaluation scenarios with a real agent, and record the results | Not started: needs the Claude Code CLI |
+| Test installation on Claude Code, Codex and Cursor, and record dated evidence | Not started |
+| Technical-correctness reviews for the generated skills | Not started |
+| More detectors (mobile, data platforms, more clouds) | Planned |
+| `CHANGELOG.md` and `SECURITY.md` | Planned |
 
 ---
 
-## Development Roadmap
+## Reference and inspiration
 
-| Phase | Objective | Status |
-|---|---|---|
-| 1 | Research, architecture, and project foundation | Done (README, requirements, reference analysis) |
-| 2 | Define standards, templates, and data schemas | Partly done (manifest, requirement and plan schemas; skill templates) |
-| 3 | Build the six core factory skills | In progress (1 of 6: skill-creator) |
-| 4 | Implement natural-language skill creation | Implemented (skill-creator); behavioural evaluation not run |
-| 5 | Implement repository analysis and skill discovery | Planned (existing-skill discovery script done) |
-| 6 | Build validation, testing, and quality evaluation | Partly done (validators, rubric, 110 tests; agent evaluation runs pending) |
-| 7 | Implement platform-specific packaging and installation | Partly done (ZIP packaging, plugin manifest; no platform tested) |
-| 8 | Integration testing, documentation, and release | Planned |
-
-### v1.0 success criteria
-
-Version 1.0 is reached when a user can:
-
-1. Request any IT specialist skill manually.
-2. Analyze any IT-related repository automatically.
-3. Discover which specialist skills are missing.
-4. Reuse existing skills where possible.
-5. Generate detailed, composable skills.
-6. Keep user-invoked workflows separate from model-invoked expertise.
-7. Install skills independently.
-8. Install supported platform plugins.
-9. Validate and maintain generated skills.
-
-A generated skill does not count as complete just because it has a `SKILL.md`. It must show how it changes the agent's behavior, through evaluation scenarios shipped with the skill.
-
----
-
-## Reference and Inspiration
-
-The project uses the following repository as an architectural and quality reference:
-
-- [Matt Pocock — Skills](https://github.com/mattpocock/skills)
-
-Agent Skills Factory develops its own original skills, architecture, workflows, and documentation, and does not copy the reference's skill contents, names, or branding. The reference is MIT-licensed; any reused source material will keep its copyright notice.
-
----
-
-## Contributing
-
-Contributions are welcome, especially in:
-
-- Software engineering skills
-- Agent Skills architecture
-- Multi-agent orchestration
-- AI coding agent integrations
-- Skill evaluation and validation
-- Platform compatibility
-- Documentation and examples
-
-Contribution guidelines will be published in `CONTRIBUTING.md` (planned). Until then, please open an issue to discuss a contribution before starting work.
-
----
+The project uses [Matt Pocock's skills repository](https://github.com/mattpocock/skills) as an architectural and quality reference. From it come the user-invoked and model-invoked split, thin orchestrators, explicit skill calls and progressive disclosure. Agent Skills Factory adds evidence-based discovery, machine-checked dependencies and consistency, and behavioural evaluation. It does not copy the reference's skill contents, names or branding. The reference is MIT-licensed.
 
 ## License
 
-The project's license has not been chosen yet. It will be defined in the repository's `LICENSE` file.
-
----
-
-**Agent Skills Factory — Build better skills. Discover missing expertise. Improve AI engineering workflows.**
+[MIT](LICENSE).

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-skills-factory.local/schemas/recommendation-set.schema.json",
+  "title": "Skill recommendation set",
+  "description": "The smallest skill ecosystem skill-discovery recommends for a project: new skills to create and existing skills to extend, each tied to coverage gaps and evidence, plus what was considered and not recommended, what was rejected before, and the validated dependency graph.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "project", "coverageRef", "recommendations", "considered", "previouslyRejected", "dependencyGraph"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "recommendation-set" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "key"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "key": { "type": "string", "pattern": "^[a-z0-9-]+$" } }
+    },
+    "coverageRef": { "type": "string", "minLength": 1 },
+    "recommendations": { "type": "array", "items": { "$ref": "#/$defs/recommendation" } },
+    "considered": {
+      "type": "array",
+      "description": "Responsibility groups with some evidence that did not become a recommendation, and why.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["group", "reason"],
+        "properties": { "group": { "type": "string", "minLength": 2 }, "reason": { "type": "string", "minLength": 10 } }
+      }
+    },
+    "previouslyRejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "reason"],
+        "properties": { "name": { "type": "string", "minLength": 1 }, "reason": { "type": "string" }, "rejectedAt": { "type": "string", "format": "date-time" } }
+      }
+    },
+    "dependencyGraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodes", "edges", "valid", "problems"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "invocation", "responsibility", "origin"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "invocation": { "enum": ["user-invoked", "model-invoked"] },
+              "responsibility": { "enum": ["orchestrator", "specialist", "unknown"] },
+              "origin": { "enum": ["recommended", "existing"] }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "kind"],
+            "properties": { "from": { "type": "string" }, "to": { "type": "string" }, "kind": { "enum": ["required", "optional"] } }
+          }
+        },
+        "valid": { "type": "boolean" },
+        "problems": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "action", "name", "purpose", "responsibility", "invocation", "taxonomy", "discipline", "technologies", "capabilities", "evidence", "gap", "existingSkillsEvaluated", "compositionAlternatives", "dependencies", "priority", "confidence", "expectedBenefit", "complexity", "status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^R-[0-9]{2,}$" },
+        "action": { "enum": ["create", "extend-existing"] },
+        "target": { "type": "string", "minLength": 1, "description": "The existing skill to extend (extend-existing only)." },
+        "name": { "$ref": "skill-manifest.schema.json#/$defs/skillName" },
+        "purpose": { "type": "string", "minLength": 20 },
+        "responsibility": { "enum": ["orchestrator", "specialist"] },
+        "invocation": { "enum": ["user-invoked", "model-invoked"] },
+        "taxonomy": { "$ref": "skill-manifest.schema.json#/$defs/taxonomy" },
+        "discipline": { "type": "string", "minLength": 2 },
+        "technologies": { "type": "array", "items": { "type": "string" } },
+        "capabilities": { "type": "array", "minItems": 1, "items": { "$ref": "evidence.schema.json#/$defs/capabilityId" } },
+        "evidence": { "$ref": "evidence.schema.json#/$defs/evidenceList" },
+        "gap": { "type": "string", "minLength": 10 },
+        "existingSkillsEvaluated": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "overlap", "decision", "reason"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "path": { "type": "string" },
+              "overlap": { "enum": ["name-conflict", "equivalent", "partial", "none"] },
+              "decision": { "enum": ["reuse", "improve", "extend", "create-distinct", "not-applicable"] },
+              "reason": { "type": "string", "minLength": 10 }
+            }
+          }
+        },
+        "compositionAlternatives": { "type": "array", "items": { "type": "string", "minLength": 10 } },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "kind", "reason"],
+            "properties": { "name": { "type": "string" }, "kind": { "enum": ["required", "optional"] }, "reason": { "type": "string", "minLength": 5 } }
+          }
+        },
+        "priority": { "enum": ["high", "medium", "low"] },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "expectedBenefit": { "type": "string", "minLength": 10 },
+        "complexity": { "enum": ["low", "medium", "high"] },
+        "status": { "enum": ["proposed", "approved", "rejected"] }
+      },
+      "allOf": [
+        { "if": { "required": ["action"], "properties": { "action": { "const": "extend-existing" } } }, "then": { "required": ["target"] } },
+        {
+          "if": { "required": ["invocation", "responsibility"], "properties": { "invocation": { "const": "model-invoked" }, "responsibility": { "const": "orchestrator" } } },
+          "then": false
+        }
+      ]
+    }
+  }
+}

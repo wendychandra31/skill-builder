@@ -1,6 +1,6 @@
 {
   "name": "agent-skills-factory",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Build, analyze, validate, and maintain AI Agent Skills for software engineering and IT disciplines.",
   "engines": {
@@ -8,8 +8,13 @@
   },
   "scripts": {
     "test": "node --test \"tests/**/*.test.mjs\"",
-    "validate": "node skills/skill-creator/scripts/validate_skill.mjs skills/skill-creator && node skills/skill-creator/scripts/validate_skill.mjs generated/skills/git-workflow && node skills/skill-creator/scripts/validate_skill.mjs generated/skills/postgresql-performance",
-    "package": "node skills/skill-creator/scripts/package_skill.mjs skills/skill-creator --out dist",
-    "check": "npm run validate && npm test"
+    "validate": "node scripts/validate-all.mjs",
+    "validate:record": "node scripts/validate-all.mjs --record --history && node scripts/build-registry.mjs",
+    "package": "node scripts/package-all.mjs",
+    "sync": "node scripts/sync-shared.mjs",
+    "sync:check": "node scripts/sync-shared.mjs --check",
+    "registry": "node scripts/build-registry.mjs",
+    "registry:check": "node scripts/build-registry.mjs --check",
+    "check": "npm run sync:check && npm run registry:check && npm run validate && npm test"
   }
 }

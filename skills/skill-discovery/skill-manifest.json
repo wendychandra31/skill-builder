@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "name": "skill-discovery",
+  "version": "1.0.0",
+  "description": "Inventory installed agent skills and decide which skills a project needs: map the project's evidenced capabilities to six coverage states, reuse or extend skills that already cover a responsibility, and recommend the smallest skill ecosystem with a validated dependency graph. Also checks one requested skill for name conflicts and overlap. Use when the user or skill-factory asks which skills a project is missing, whether a skill already exists, or which installed skills overlap.",
+  "category": {
+    "taxonomy": "developer-productivity-and-agent-engineering",
+    "discipline": "Agent Skills Engineering",
+    "technologies": []
+  },
+  "classification": {
+    "invocation": "model-invoked",
+    "responsibility": "specialist",
+    "justification": "Model-invoked so that skill-factory and skill-creator can call it. It is a specialist: it produces coverage and recommendation reports and never writes skills."
+  },
+  "expertise": {
+    "level": "senior",
+    "summary": "Turns project evidence and installed skills into a coverage map and the smallest set of skills worth creating or extending.",
+    "targetUsers": [
+      "tech leads",
+      "platform and developer-experience engineers",
+      "skill-factory",
+      "skill-creator"
+    ],
+    "activationConditions": [
+      "The user asks which skills a project is missing",
+      "skill-factory reaches the inventory, coverage and recommendation stages",
+      "skill-creator needs an overlap check for a requested skill"
+    ]
+  },
+  "dependencies": [
+    {
+      "name": "project-analyzer",
+      "kind": "optional",
+      "reason": "Produces the project profile and architecture report that discovery reads",
+      "fallback": "Ask for an existing project-profile.json; without one, run only the inventory and single-skill overlap checks"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "agent-skills-generic",
+      "status": "designed-not-tested",
+      "notes": "Frontmatter passes this repository's Agent Skills checks; no agent has loaded the skill yet."
+    },
+    {
+      "platform": "claude-code",
+      "status": "designed-not-tested",
+      "notes": "Listed in the agent-skills-factory plugin manifest; not loaded in Claude Code."
+    },
+    {
+      "platform": "codex",
+      "status": "designed-not-tested",
+      "notes": "agents/openai.yaml follows the documented keys; not loaded in Codex."
+    },
+    {
+      "platform": "cursor",
+      "status": "designed-not-tested",
+      "notes": "Cursor's skill locations come from search results only."
+    }
+  ],
+  "context": {
+    "required": [
+      {
+        "name": "Output directory",
+        "description": "Where inventory.json, coverage.json and recommendations.json are written, outside the analyzed project",
+        "whenMissing": "Ask for one; write nothing until it is given"
+      }
+    ],
+    "optional": [
+      {
+        "name": "Project profile",
+        "description": "project-profile.json and architecture.json from project-analyzer",
+        "whenMissing": "Call project-analyzer, or limit the work to inventory and overlap checks"
+      },
+      {
+        "name": "Rejected list",
+        "description": "Recommendations the user rejected before for this project",
+        "whenMissing": "Assume nothing was rejected and say so"
+      },
+      {
+        "name": "Node.js 22 or later",
+        "description": "Runs the bundled scripts",
+        "whenMissing": "Apply the rules in references/coverage-and-recommendation-rules.md by hand and label results as manual"
+      }
+    ]
+  },
+  "research": {
+    "required": false,
+    "sources": []
+  },
+  "validation": {
+    "status": "passed-with-warnings",
+    "lastRun": "2026-12-17T06:27:46Z",
+    "validatorVersion": "skill-validator / shared-lib 1.0.0",
+    "verdict": "needs-review"
+  },
+  "evaluation": {
+    "status": "defined",
+    "scenarios": 4
+  },
+  "generation": {
+    "generator": "hand-written",
+    "generatorVersion": "2.0.0",
+    "createdAt": "2026-12-17T00:00:00Z",
+    "sourceRequest": "Agent Skills Factory 2.0 upgrade, Phase 4"
+  }
+}

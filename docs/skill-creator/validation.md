@@ -36,7 +36,7 @@ Dependencies (cycles, missing required skills, calls to user-invoked skills, dup
 | `generated/skills/git-workflow` | PASSED, no warnings | needs-review | 100/100 |
 | `generated/skills/postgresql-performance` | PASSED, no warnings | needs-review | 100/100 |
 
-Test suite: `npm test` runs 110 tests (96 unit, 14 integration) covering the parser, schema validator, every check, discovery, scaffolding refusals, packaging (including a system `unzip -t` integrity check), and the six acceptance tests. All pass on Node.js 24.21.0 (Windows). The GitHub Actions workflow in `.github/workflows/check.yml` runs the same commands on Node 22 and 24, but it has not run yet because the repository has not been pushed.
+Test suite: at skill-creator 1.0.0, `npm test` ran 110 tests (96 unit, 14 integration) covering the parser, schema validator, every check, discovery, scaffolding refusals, packaging (including a system `unzip -t` integrity check), and the six acceptance tests. Those tests are still part of the suite. The current totals are recorded in [docs/upgrade/IMPLEMENTATION_STATUS.md](../upgrade/IMPLEMENTATION_STATUS.md). Since 2.0 the validator also checks evaluation-suite consistency and description drift. The GitHub Actions workflow in `.github/workflows/check.yml` runs the same commands on Node 22 and 24.
 
 **Robustness on skills the factory did not write.** The validator was run read-only with `--external` on the 23 third-party skills installed in the developer's `~/.claude/skills`. There were no crashes, and 8 passed. The rest failed on:
 

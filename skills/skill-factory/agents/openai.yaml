@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skill Factory"
+  short_description: "Create a skill, or find and create the skills a project needs"
+policy:
+  allow_implicit_invocation: false

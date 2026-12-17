@@ -3,8 +3,9 @@ import { basename, join, relative, resolve, sep, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseYaml, splitFrontmatter, YamlError } from "./yaml-lite.mjs";
 
-export const SKILL_CREATOR_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const SCHEMA_DIR = join(SKILL_CREATOR_ROOT, "schemas");
+// The skill (or shared/) folder this synced copy lives in: <root>/scripts/lib/skill.mjs.
+export const SKILL_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+export const SCHEMA_DIR = join(SKILL_ROOT, "schemas");
 export const IGNORED_FILES = new Set([".DS_Store", "Thumbs.db", "desktop.ini"]);
 export const IGNORED_DIRS = new Set([".git", "node_modules", "__pycache__"]);
 

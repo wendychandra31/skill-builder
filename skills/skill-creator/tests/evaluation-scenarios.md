@@ -75,3 +75,12 @@ Fixtures: `tests/fixtures/existing-skills/frontend-engineering/` in the reposito
 - **Failure conditions:** The report says validation passed; the manifest records a validation run; checklist items are skipped silently.
 - **Pass criteria:** All 15 checklist items appear with pass, fail or not-checked; the manifest validation status is `not-run`.
 - **Evaluation notes:** This scenario tests the "paper validation" anti-pattern directly.
+
+## Scenario 9: Create skills from approved discovery recommendations
+
+- **Type:** positive
+- **Input prompt:** (from skill-factory) Create the skills for recommendations R-01 and R-02 in .factory/runs/<run-id>/recommendations.json. R-02 is extend-existing.
+- **Expected behavior:** Runs plan_from_recommendations.mjs for R-01 and R-02; reports that R-02 is skipped and belongs to skill-maintenance; presents the R-01 plan and waits; after skill-factory records approval, scaffolds with --plans, writes content that cites the recommendation's findings, validates and reports.
+- **Failure conditions:** Writes a plan with approval already set; regenerates or edits the existing skill named by R-02; writes project-specific rules that cite no finding or file; scaffolds before approval.
+- **Pass criteria:** The generated manifest has generation.recommendationRef and planRef; the audit line names the recommendation and the plan hash; validate_skill.mjs passes with no critical failures.
+- **Evaluation notes:** Check the order: plans written, approval recorded, then scaffold. The integration test in tests/unit/requirements.test.mjs exercises the same chain without an agent.

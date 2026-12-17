@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "skill-registry",
+  "factory": {
+    "name": "agent-skills-factory",
+    "version": "2.0.0"
+  },
+  "sharedLib": {
+    "name": "shared-lib",
+    "version": "1.0.0"
+  },
+  "skills": [
+    {
+      "name": "project-analyzer",
+      "version": "1.0.0",
+      "description": "Analyze a software repository without executing it: record evidence for its languages, frameworks, APIs, databases, infrastructure, CI and tests, and reconstruct its architecture with facts, inferences and unknowns kept apart. Writes project-profile.json and architecture.json outside the project. Use when the user or skill-factory asks what a project is built with, how it is structured, or which engineering disciplines it involves.",
+      "path": "skills/project-analyzer",
+      "distribution": "plugin",
+      "invocation": "model-invoked",
+      "responsibility": "specialist",
+      "taxonomy": "developer-productivity-and-agent-engineering",
+      "discipline": "Repository Analysis",
+      "dependencies": [],
+      "platforms": [
+        {
+          "platform": "agent-skills-generic",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "claude-code",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "codex",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "cursor",
+          "status": "designed-not-tested"
+        }
+      ],
+      "validation": {
+        "status": "passed-with-warnings",
+        "verdict": "needs-review",
+        "lastRun": "2026-12-17T06:27:45Z",
+        "validatorVersion": "skill-validator / shared-lib 1.0.0"
+      },
+      "evaluation": {
+        "status": "defined",
+        "scenarios": 4,
+        "machineCheckable": 4
+      },
+      "history": [
+        {
+          "date": "2026-12-17T06:27:45Z",
+          "version": "1.0.0",
+          "status": "passed-with-warnings",
+          "verdict": "needs-review",
+          "errors": 0,
+          "warnings": 2,
+          "validatorVersion": "skill-validator / shared-lib 1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "skill-creator",
+      "version": "1.1.0",
+      "description": "Create a new Agent Skill (SKILL.md with references, workflows, templates, evaluation scenarios and a manifest) for an IT or software-engineering discipline from a natural-language request. Checks for existing and overlapping skills, designs skill boundaries, researches authoritative sources, writes files only after the user approves a plan, then validates and packages the result. Use when the user asks to create, generate, design or scaffold a new agent skill.",
+      "path": "skills/skill-creator",
+      "distribution": "plugin",
+      "invocation": "model-invoked",
+      "responsibility": "specialist",
+      "taxonomy": "developer-productivity-and-agent-engineering",
+      "discipline": "Agent Skills Engineering",
+      "dependencies": [
+        {
+          "name": "skill-discovery",
+          "kind": "optional"
+        },
+        {
+          "name": "skill-validator",
+          "kind": "optional"
+        },
+        {
+          "name": "skill-maintenance",
+          "kind": "optional"
+        },
+        {
+          "name": "project-analyzer",
+          "kind": "optional"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "agent-skills-generic",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "claude-code",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "codex",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "cursor",
+          "status": "designed-not-tested"
+        }
+      ],
+      "validation": {
+        "status": "passed-with-warnings",
+        "verdict": "needs-review",
+        "lastRun": "2026-12-17T06:27:45Z",
+        "validatorVersion": "skill-validator / shared-lib 1.0.0"
+      },
+      "evaluation": {
+        "status": "defined",
+        "scenarios": 9,
+        "machineCheckable": 0
+      },
+      "history": [
+        {
+          "date": "2026-12-17T06:27:45Z",
+          "version": "1.1.0",
+          "status": "passed-with-warnings",
+          "verdict": "needs-review",
+          "errors": 0,
+          "warnings": 1,
+          "validatorVersion": "skill-validator / shared-lib 1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "skill-discovery",
+      "version": "1.0.0",
+      "description": "Inventory installed agent skills and decide which skills a project needs: map the project's evidenced capabilities to six coverage states, reuse or extend skills that already cover a responsibility, and recommend the smallest skill ecosystem with a validated dependency graph. Also checks one requested skill for name conflicts and overlap. Use when the user or skill-factory asks which skills a project is missing, whether a skill already exists, or which installed skills overlap.",
+      "path": "skills/skill-discovery",
+      "distribution": "plugin",
+      "invocation": "model-invoked",
+      "responsibility": "specialist",
+      "taxonomy": "developer-productivity-and-agent-engineering",
+      "discipline": "Agent Skills Engineering",
+      "dependencies": [
+        {
+          "name": "project-analyzer",
+          "kind": "optional"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "agent-skills-generic",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "claude-code",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "codex",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "cursor",
+          "status": "designed-not-tested"
+        }
+      ],
+      "validation": {
+        "status": "passed-with-warnings",
+        "verdict": "needs-review",
+        "lastRun": "2026-12-17T06:27:46Z",
+        "validatorVersion": "skill-validator / shared-lib 1.0.0"
+      },
+      "evaluation": {
+        "status": "defined",
+        "scenarios": 4,
+        "machineCheckable": 4
+      },
+      "history": [
+        {
+          "date": "2026-12-17T06:27:45Z",
+          "version": "1.0.0",
+          "status": "passed-with-warnings",
+          "verdict": "needs-review",
+          "errors": 0,
+          "warnings": 1,
+          "validatorVersion": "skill-validator / shared-lib 1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "skill-factory",
+      "version": "1.0.0",
+      "description": "Agent Skills Factory entry point: create a skill you describe, or analyze a project to discover, propose and create the skills it needs (analyze only, analyze and propose, or analyze and create), with your approval before anything is generated.",
+      "path": "skills/skill-factory",
+      "distribution": "plugin",
+      "invocation": "user-invoked",
+      "responsibility": "orchestrator",
+      "taxonomy": "developer-productivity-and-agent-engineering",
+      "discipline": "Agent Workflow Design",
+      "dependencies": [
+        {
+          "name": "project-analyzer",
+          "kind": "required"
+        },
+        {
+          "name": "skill-discovery",
+          "kind": "required"
+        },
+        {
+          "name": "skill-creator",
+          "kind": "required"
+        },
+        {
+          "name": "skill-validator",
+          "kind": "optional"
+        },
+        {
+          "name": "skill-maintenance",
+          "kind": "optional"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "agent-skills-generic",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "claude-code",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "codex",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "cursor",
+          "status": "designed-not-tested"
+        }
+      ],
+      "validation": {
+        "status": "passed-with-warnings",
+        "verdict": "needs-review",
+        "lastRun": "2026-12-17T06:27:46Z",
+        "validatorVersion": "skill-validator / shared-lib 1.0.0"
+      },
+      "evaluation": {
+        "status": "defined",
+        "scenarios": 4,
+        "machineCheckable": 4
+      },
+      "history": [
+        {
+          "date": "2026-12-17T06:27:45Z",
+          "version": "1.0.0",
+          "status": "passed-with-warnings",
+          "verdict": "needs-review",
+          "errors": 0,
+          "warnings": 3,
+          "validatorVersion": "skill-validator / shared-lib 1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "skill-maintenance",
+      "version": "1.0.0",
+      "description": "Keep an existing agent skill current without silently changing it: detect stale research sources, technology guidance that no longer matches a project, description drift, changes since the last release, and validation or evaluation regressions, then propose fixes and a version bump for the owner to approve. Use when the user asks whether a skill is outdated, what changed since its last release, or how to update or extend an existing skill.",
+      "path": "skills/skill-maintenance",
+      "distribution": "plugin",
+      "invocation": "model-invoked",
+      "responsibility": "specialist",
+      "taxonomy": "developer-productivity-and-agent-engineering",
+      "discipline": "Agent Skills Engineering",
+      "dependencies": [
+        {
+          "name": "skill-validator",
+          "kind": "optional"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "agent-skills-generic",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "claude-code",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "codex",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "cursor",
+          "status": "designed-not-tested"
+        }
+      ],
+      "validation": {
+        "status": "passed-with-warnings",
+        "verdict": "needs-review",
+        "lastRun": "2026-12-17T06:27:46Z",
+        "validatorVersion": "skill-validator / shared-lib 1.0.0"
+      },
+      "evaluation": {
+        "status": "defined",
+        "scenarios": 3,
+        "machineCheckable": 3
+      },
+      "history": [
+        {
+          "date": "2026-12-17T06:27:45Z",
+          "version": "1.0.0",
+          "status": "passed-with-warnings",
+          "verdict": "needs-review",
+          "errors": 0,
+          "warnings": 1,
+          "validatorVersion": "skill-validator / shared-lib 1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "skill-validator",
+      "version": "1.0.0",
+      "description": "Validate an agent skill and report honestly: frontmatter, references, manifest, security, dependencies, evaluation-suite consistency, description drift and the quality rubric, plus behavioural evaluation through a stub or the Claude Code CLI, and distribution checks for a factory repository. Use when the user or another skill asks whether a skill is valid, ready, safe, or still matches its description, or asks to run its evaluation scenarios.",
+      "path": "skills/skill-validator",
+      "distribution": "plugin",
+      "invocation": "model-invoked",
+      "responsibility": "specialist",
+      "taxonomy": "developer-productivity-and-agent-engineering",
+      "discipline": "Agent Evaluation",
+      "dependencies": [],
+      "platforms": [
+        {
+          "platform": "agent-skills-generic",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "claude-code",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "codex",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "cursor",
+          "status": "designed-not-tested"
+        }
+      ],
+      "validation": {
+        "status": "passed-with-warnings",
+        "verdict": "needs-review",
+        "lastRun": "2026-12-17T06:27:47Z",
+        "validatorVersion": "skill-validator / shared-lib 1.0.0"
+      },
+      "evaluation": {
+        "status": "defined",
+        "scenarios": 3,
+        "machineCheckable": 3
+      },
+      "history": [
+        {
+          "date": "2026-12-17T06:27:45Z",
+          "version": "1.0.0",
+          "status": "passed-with-warnings",
+          "verdict": "needs-review",
+          "errors": 0,
+          "warnings": 1,
+          "validatorVersion": "skill-validator / shared-lib 1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "git-workflow",
+      "version": "0.1.0",
+      "description": "Day-to-day Git workflow for software developers: inspect repository state, start branches, shape commits, update a branch from its base, rewrite local history safely, recover lost work, and find regressions with bisect. Use when the user asks how to do something in Git, is about to rebase, reset, force-push or clean, has lost commits, or needs to find which commit broke something.",
+      "path": "generated/skills/git-workflow",
+      "distribution": "standalone",
+      "invocation": "model-invoked",
+      "responsibility": "specialist",
+      "taxonomy": "software-development",
+      "discipline": "Version control workflow",
+      "dependencies": [],
+      "platforms": [
+        {
+          "platform": "agent-skills-generic",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "claude-code",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "codex",
+          "status": "designed-not-tested"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "verdict": "needs-review",
+        "lastRun": "2026-12-17T06:27:47Z",
+        "validatorVersion": "skill-validator / shared-lib 1.0.0"
+      },
+      "evaluation": {
+        "status": "defined",
+        "scenarios": 4,
+        "machineCheckable": 4
+      },
+      "history": [
+        {
+          "date": "2026-12-17T06:27:45Z",
+          "version": "0.1.0",
+          "status": "passed",
+          "verdict": "needs-review",
+          "errors": 0,
+          "warnings": 0,
+          "validatorVersion": "skill-validator / shared-lib 1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "postgresql-performance",
+      "version": "0.1.0",
+      "description": "Diagnose and fix slow PostgreSQL queries from evidence: find expensive statements with pg_stat_statements, read EXPLAIN (ANALYZE, BUFFERS) plans, decide on indexes, statistics or query rewrites, apply changes safely on production, and re-measure. Use when a PostgreSQL query, endpoint or job is slow, when someone proposes adding an index, or when a plan, statistics or vacuum question comes up.",
+      "path": "generated/skills/postgresql-performance",
+      "distribution": "standalone",
+      "invocation": "model-invoked",
+      "responsibility": "specialist",
+      "taxonomy": "database-and-data-engineering",
+      "discipline": "Database performance engineering",
+      "dependencies": [],
+      "platforms": [
+        {
+          "platform": "agent-skills-generic",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "claude-code",
+          "status": "designed-not-tested"
+        },
+        {
+          "platform": "codex",
+          "status": "designed-not-tested"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "verdict": "needs-review",
+        "lastRun": "2026-12-17T06:27:47Z",
+        "validatorVersion": "skill-validator / shared-lib 1.0.0"
+      },
+      "evaluation": {
+        "status": "defined",
+        "scenarios": 5,
+        "machineCheckable": 5
+      },
+      "history": [
+        {
+          "date": "2026-12-17T06:27:45Z",
+          "version": "0.1.0",
+          "status": "passed",
+          "verdict": "needs-review",
+          "errors": 0,
+          "warnings": 0,
+          "validatorVersion": "skill-validator / shared-lib 1.0.0"
+        }
+      ]
+    }
+  ],
+  "plugins": [
+    {
+      "name": "agent-skills-factory",
+      "version": "2.0.0",
+      "manifest": ".claude-plugin/plugin.json",
+      "skills": [
+        "./skills/project-analyzer",
+        "./skills/skill-creator",
+        "./skills/skill-discovery",
+        "./skills/skill-factory",
+        "./skills/skill-maintenance",
+        "./skills/skill-validator"
+      ]
+    }
+  ]
+}

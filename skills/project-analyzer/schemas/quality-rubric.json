@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "description": "Weights, thresholds and checks used by check_skill_quality.mjs. Copy this file, edit it, and pass it with --rubric to change the scoring. Weights must sum to 100.",
+  "thresholds": { "ready": 90, "acceptable": 80, "needsImprovement": 70 },
+  "dimensions": [
+    {
+      "id": "technical-correctness",
+      "label": "Technical correctness",
+      "weight": 25,
+      "mode": "review",
+      "checks": ["research-sources-recorded"],
+      "reviewGuidance": "A reviewer (human or a separate agent session) checks every technical claim against the recorded sources and scores 0-100. Scripts cannot judge correctness."
+    },
+    {
+      "id": "completeness",
+      "label": "Completeness",
+      "weight": 20,
+      "mode": "automated",
+      "checks": ["purpose-stated", "inputs-outputs-stated", "completion-criteria-present", "manifest-valid", "context-declared", "no-orphan-files", "no-placeholders"]
+    },
+    {
+      "id": "practical-workflow",
+      "label": "Practical workflow",
+      "weight": 20,
+      "mode": "automated",
+      "checks": ["numbered-workflow", "decision-rules-present", "anti-patterns-named", "gated-steps", "low-filler", "within-size-budget", "no-duplicate-instructions"]
+    },
+    {
+      "id": "verification-and-evaluation",
+      "label": "Verification and evaluation",
+      "weight": 15,
+      "mode": "automated",
+      "checks": ["evaluation-file-present", "enough-scenarios", "scenario-fields-complete", "negative-scenario-present", "verification-section-present", "evaluation-claims-supported"]
+    },
+    {
+      "id": "security",
+      "label": "Security",
+      "weight": 10,
+      "mode": "automated",
+      "checks": ["no-secrets", "no-unguarded-dangerous-commands", "security-section-when-needed", "untrusted-input-stated", "scripts-avoid-secrets-and-network"]
+    },
+    {
+      "id": "portability",
+      "label": "Portability",
+      "weight": 10,
+      "mode": "automated",
+      "checks": ["frontmatter-valid", "invocation-metadata-consistent", "platform-claims-supported", "codex-description-length"]
+    }
+  ],
+  "criticalFailures": [
+    "frontmatter-invalid",
+    "manifest-invalid",
+    "broken-reference",
+    "unresolved-placeholder",
+    "unsafe-execution-instruction",
+    "secret-detected",
+    "missing-security-guardrails",
+    "unsupported-platform-claim",
+    "unsupported-evaluation-claim",
+    "dependency-cycle",
+    "dependency-on-user-invoked-skill",
+    "missing-required-dependency",
+    "invocation-metadata-inconsistent",
+    "missing-research-sources"
+  ],
+  "minimumScenarios": 3,
+  "fillerPhrases": [
+    "be thorough",
+    "make sure to",
+    "it is important to",
+    "as an ai",
+    "use best practices",
+    "follow best practices",
+    "high-quality code",
+    "be careful",
+    "think step by step",
+    "you are an expert"
+  ],
+  "maxFillerOccurrences": 2
+}

@@ -1,0 +1,6 @@
+{
+  "name": "marketplace",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "devDependencies": { "eslint": "^9.0.0" }
+}

@@ -20,9 +20,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - name: Shared library copies in sync
+        run: npm run sync:check
+      - name: Registry and plugin metadata consistent
+        run: npm run registry:check
       - name: Validate skills
         run: npm run validate
       - name: Unit and integration tests
         run: npm test
-      - name: Package skill-creator
+      - name: Package every factory skill
         run: npm run package

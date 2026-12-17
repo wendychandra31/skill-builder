@@ -5,11 +5,11 @@
 ```mermaid
 flowchart LR
   user([User]) -->|request| creator[skill-creator\nmodel-invoked specialist]
-  factory[skill-factory\nuser-invoked orchestrator\nplanned] -.->|delegates creation| creator
-  creator -.->|optional| discovery[skill-discovery\nplanned]
-  creator -.->|optional| validator[skill-validator\nplanned]
-  creator -.->|optional| maintenance[skill-maintenance\nplanned]
-  creator -.->|optional| analyzer[project-analyzer\nplanned]
+  factory[skill-factory\nuser-invoked orchestrator] -.->|delegates creation| creator
+  creator -.->|optional| discovery[skill-discovery]
+  creator -.->|optional| validator[skill-validator]
+  creator -.->|optional| maintenance[skill-maintenance]
+  creator -.->|optional| analyzer[project-analyzer]
   creator --> scripts[(Bundled scripts\nNode.js, no dependencies)]
   creator --> out[/generated/skills/name/]
 ```

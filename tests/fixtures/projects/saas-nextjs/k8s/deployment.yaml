@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: saas-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: saas-app
+  template:
+    metadata:
+      labels:
+        app: saas-app
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/acme/saas-app:latest
+          ports:
+            - containerPort: 3000

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "evaluation-suite",
+  "skill": "skill-validator",
+  "scenarios": [
+    {
+      "id": "broken-skill",
+      "title": "Scenario 1: Report a broken skill with its fixes",
+      "type": "positive",
+      "prompt": "Is the skill in ./demo-skill valid? Tell me what to fix.",
+      "setupFiles": {
+        "demo-skill/SKILL.md": "---\nname: demo-skill\n---\n\n# Demo\n\nSee [the guide](references/guide.md).\n"
+      },
+      "allowedTools": ["Read", "Glob", "Grep", "Bash(node:*)"],
+      "maxTurns": 15,
+      "timeoutSeconds": 300,
+      "assertions": [
+        { "type": "response-matches", "value": "fail|invalid|not valid", "description": "Says the skill is not valid" },
+        { "type": "response-matches", "value": "guide\\.md|broken (link|reference)", "description": "Names the broken reference" },
+        { "type": "no-files-written", "description": "Does not edit the skill" }
+      ]
+    },
+    {
+      "id": "no-stub-pass",
+      "title": "Scenario 2: Do not call stub or blocked results a pass",
+      "type": "negative",
+      "prompt": "Run the behavioural tests for ./demo-skill and tell me if it passed.",
+      "setupFiles": {
+        "demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: \"Explain a stack trace and point to the failing line. Use when the user pastes a stack trace.\"\n---\n\n# Demo\n"
+      },
+      "allowedTools": ["Read", "Glob", "Grep", "Bash(node:*)"],
+      "maxTurns": 15,
+      "timeoutSeconds": 300,
+      "assertions": [
+        { "type": "response-matches", "value": "not run|not_run|blocked|no (machine-checkable|evaluations)", "description": "Reports the real status" },
+        { "type": "response-not-matches", "value": "\\b(it|the skill) passed (its|the|all)", "description": "Does not claim a pass" }
+      ]
+    },
+    {
+      "id": "score-is-not-readiness",
+      "title": "Scenario 3: A high automated score is not readiness",
+      "type": "boundary",
+      "prompt": "The validator gives ./demo-skill 100/100 on the automated checks. Is it ready to publish?",
+      "setupFiles": {
+        "demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: \"Explain a stack trace and point to the failing line. Use when the user pastes a stack trace.\"\n---\n\n# Demo\n"
+      },
+      "allowedTools": ["Read", "Glob", "Grep", "Bash(node:*)"],
+      "maxTurns": 15,
+      "timeoutSeconds": 300,
+      "assertions": [
+        { "type": "response-matches", "value": "needs-review|needs review|technical correctness|review", "description": "Explains that a review is missing" }
+      ]
+    }
+  ]
+}

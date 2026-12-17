@@ -1,54 +1,55 @@
 # Factory interfaces
 
-How skill-creator fits the Agent Skills Factory architecture. On 2026-12-17 skill-creator is the only factory skill implemented. The other five are specified here so that they can be built to match. skill-creator never assumes any of them is installed, and never reports that it used one unless the call actually happened.
+How skill-creator fits Agent Skills Factory. The other five factory skills exist alongside it, but skill-creator never assumes one is installed, and never reports that it used one unless the call actually happened.
 
 ## Roles
 
-| Skill | Status | Invocation / responsibility (proposed) | Relationship to skill-creator |
-|---|---|---|---|
-| `skill-factory` | planned | user-invoked orchestrator | Calls skill-creator; skill-creator never calls it |
-| `project-analyzer` | planned | model-invoked specialist | Optional dependency: project profile |
-| `skill-discovery` | planned | model-invoked specialist | Optional dependency: overlap analysis |
-| `skill-validator` | planned | model-invoked specialist | Optional dependency: shared validation |
-| `skill-maintenance` | planned | model-invoked specialist | Optional dependency: owns changes to existing skills |
-| `skill-creator` | implemented (1.0.0) | model-invoked specialist | Fulfils the skill-generator responsibility |
+| Skill | Invocation / responsibility | Relationship to skill-creator |
+|---|---|---|
+| `skill-factory` | user-invoked orchestrator | Calls skill-creator in Mode A and at level 3; skill-creator never calls it |
+| `project-analyzer` | model-invoked specialist | Optional dependency: the project profile |
+| `skill-discovery` | model-invoked specialist | Optional dependency: overlap analysis and recommendations |
+| `skill-validator` | model-invoked specialist | Optional dependency: the same validator, plus behavioural evaluation |
+| `skill-maintenance` | model-invoked specialist | Optional dependency: owns changes to existing skills |
+| `skill-creator` | model-invoked specialist | Fulfils the skill-generator responsibility |
 
 skill-creator is model-invoked because skill-factory, a user-invoked orchestrator, must be able to call it.
 
 ## Contracts
 
-All exchanged records use the schemas in `schemas/`, so the skills can be built independently.
+All exchanged records use the schemas in `schemas/`, which every factory skill shares.
 
 ### skill-factory -> skill-creator
 
-- **Input:** the user's request text, or a requirement record (`schemas/skill-requirement.schema.json`) already confirmed with the user, plus an output directory.
-- **Output:** the final report (see `workflows/create-skill.md`), the path of the new skill, and its manifest.
-- **Approval:** skill-factory may pass a plan the user already approved. skill-creator still checks the approval fields before scaffolding.
+- **Mode A input:** the user's request and the run directory. skill-creator writes `requirements/<name>.requirement.json` and `plans/<name>.plan.json` there, with `approval.approved: false`, and stops.
+- **Level 3 input:** the run's `recommendations.json` and the chosen ids. The plans are already written by the factory's propose stage, using the same `scripts/lib/requirements.mjs` that `scripts/plan_from_recommendations.mjs` uses.
+- **Approval:** recorded only by skill-factory (`factory_run.mjs approve`), which writes `approval` into the plan. skill-creator still checks it before scaffolding: `scaffold_skill.mjs --plans <run-dir>/plans` refuses each unapproved plan on its own.
+- **Output:** the skill folder, plus an audit line in `<output>/skills/.audit/generation-log.jsonl` holding the plan's sha256, the plan path and the recommendation reference. skill-factory counts a skill as generated only when that hash matches the approved plan.
 
 ### skill-creator -> project-analyzer (optional)
 
-- **Request:** the project path and the discipline of the skill being created.
-- **Expected response:** languages, frameworks, versions, conventions, test setup, existing agent instruction files and existing skills, each with the file that showed it.
+- **Request:** the project path, and an output directory outside it.
+- **Response:** `project-profile.json` and `architecture.json` (`schemas/project-profile.schema.json`, `schemas/architecture-report.schema.json`).
 - **Fallback:** read the README, package manifests and agent instruction files directly, read-only.
 
 ### skill-creator -> skill-discovery (optional)
 
-- **Request:** proposed name, keywords, description.
-- **Expected response:** the same shape `scripts/find_existing_skills.mjs --json` produces: candidates with `overlap` (`name-conflict`, `equivalent`, `partial`, `none`), evidence, and path.
+- **Request:** the proposed name, keywords and description.
+- **Response:** the shape `scripts/find_existing_skills.mjs --json` produces: candidates with `overlap` (`name-conflict`, `equivalent`, `partial`, `none`), evidence and path.
 - **Fallback:** run `scripts/find_existing_skills.mjs`.
 
 ### skill-creator -> skill-validator (optional)
 
 - **Request:** the skill directory.
-- **Expected response:** findings and a verdict compatible with `scripts/validate_skill.mjs --json` (same finding codes, same rubric).
-- **Fallback:** run `scripts/validate_skill.mjs`. When both run, report both results; a disagreement is itself a finding.
+- **Response:** findings and a verdict from the same shared validator (`scripts/validate_skill.mjs` is a synced copy), plus an evaluation result if scenarios are run.
+- **Fallback:** run `scripts/validate_skill.mjs`.
 
 ### skill-creator -> skill-maintenance (optional)
 
 - **Request:** the existing skill's path, the gap the user wants closed, and the approved scope of change.
-- **Expected response:** a change proposal or diff that the user approves before skill-maintenance applies it.
+- **Response:** a maintenance report of proposals (`schemas/maintenance-report.schema.json`), which the owner approves before any edit.
 - **Fallback:** write a side-by-side proposal in a new directory (for example `<output-dir>/<skill-name>-proposal/`) and leave the original untouched.
 
 ## One manifest format
 
-Every factory skill reads and writes `skill-manifest.json` validated by `schemas/skill-manifest.schema.json`. Until skill-validator exists, skill-creator owns that schema. When ownership moves, the schema moves with it, and this file is updated.
+Every factory skill reads and writes `skill-manifest.json`, validated by `schemas/skill-manifest.schema.json`. The canonical schema lives in the repository's `shared/schemas/`, and each skill carries a byte-identical copy.

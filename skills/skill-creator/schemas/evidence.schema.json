@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-skills-factory.local/schemas/evidence.schema.json",
+  "title": "Evidence finding",
+  "description": "One observation about a project, with where it came from and how sure it is. Verified findings point at a file (or are scan statistics); inferred findings explain the reasoning; unknown findings say what could not be determined. Other schemas refer to findings by id.",
+  "$ref": "#/$defs/finding",
+  "$defs": {
+    "findingId": { "type": "string", "pattern": "^F-[0-9]{4,}$" },
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "classification": { "enum": ["verified", "inferred", "unknown"] },
+    "capabilityId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "relativePath": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?![A-Za-z]:)(?!.*(^|/)\\.\\.(/|$)).+$" },
+    "evidenceList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/findingId" }, "uniqueItems": true },
+    "lineRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 1 },
+        "end": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "description", "source", "confidence", "classification", "explanation"],
+      "properties": {
+        "id": { "$ref": "#/$defs/findingId" },
+        "category": {
+          "enum": ["scan", "structure", "language", "manifest", "dependency", "framework", "entry-point", "api", "database", "infrastructure", "container", "ci-cd", "testing", "documentation", "security", "integration", "ai", "quality-tooling", "existing-skill", "absence", "untrusted-content"]
+        },
+        "description": { "type": "string", "minLength": 5 },
+        "source": { "enum": ["source-code", "configuration", "package-manifest", "directory-structure", "documentation", "skill-file", "scan-statistics", "agent"] },
+        "file": { "$ref": "#/$defs/relativePath" },
+        "lines": { "$ref": "#/$defs/lineRange" },
+        "detector": { "type": "string", "minLength": 1 },
+        "technology": { "type": "string", "minLength": 1 },
+        "capabilities": { "type": "array", "items": { "$ref": "#/$defs/capabilityId" }, "uniqueItems": true },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "classification": { "$ref": "#/$defs/classification" },
+        "explanation": { "type": "string", "minLength": 10 },
+        "snippet": { "type": "string", "maxLength": 200 }
+      },
+      "if": {
+        "required": ["classification", "source"],
+        "properties": { "classification": { "const": "verified" }, "source": { "not": { "const": "scan-statistics" } } }
+      },
+      "then": { "required": ["file"] }
+    }
+  }
+}

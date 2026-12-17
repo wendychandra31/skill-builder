@@ -1,0 +1,677 @@
+{
+  "version": "1.0.0",
+  "description": "Engineering capabilities the factory can evidence in a project, grouped into responsibilities. A recommended skill covers one responsibility group, never one technology. Detectors in detector-catalog.json provide the evidence; keywords are used only to read what existing skills cover. Taxonomy ids are the ten IT categories of the scope requirements; no category outside IT is added. namingKinds orders the technology kinds used to name a recommended skill after the project's primary technology for that responsibility.",
+  "groups": {
+    "frontend-engineering": {
+      "name": "Frontend engineering",
+      "suffix": "frontend-engineering",
+      "taxonomy": "software-development",
+      "discipline": "Frontend Engineering",
+      "purpose": "Build and change the project's user interface: components, state, data fetching, styling and accessibility, following the conventions already in the codebase.",
+      "activation": "the user adds or changes UI components, client-side state, data fetching, routing or styling",
+      "workflows": [
+        "add or change a UI component following the project's component conventions",
+        "wire client-side data fetching to the project's API",
+        "manage client state and side effects",
+        "review a UI change for accessibility and rendering cost"
+      ],
+      "inputs": [
+        "the UI change requested",
+        "the affected component files"
+      ],
+      "outputs": [
+        "component changes that follow the project's patterns",
+        "a short review of rendering, accessibility and state risks"
+      ],
+      "securitySensitive": false,
+      "namingKinds": [
+        "framework",
+        "library"
+      ]
+    },
+    "backend-api-engineering": {
+      "name": "Backend and API engineering",
+      "suffix": "api-engineering",
+      "taxonomy": "software-development",
+      "discipline": "Backend Engineering",
+      "purpose": "Design, implement and change the project's server-side endpoints and services: routing, validation, error handling and contracts, in the framework the project already uses.",
+      "activation": "the user adds or changes an endpoint, request validation, error handling, a service layer or an API contract",
+      "workflows": [
+        "add an endpoint with validation, error handling and tests",
+        "change an API contract without breaking existing clients",
+        "trace a request from route to data access",
+        "review a backend change for error handling and input validation"
+      ],
+      "inputs": [
+        "the endpoint or behaviour to change",
+        "the route, controller or handler files involved"
+      ],
+      "outputs": [
+        "endpoint and service changes with tests",
+        "contract and compatibility notes for API consumers"
+      ],
+      "securitySensitive": false,
+      "namingKinds": [
+        "framework",
+        "api-spec",
+        "message-broker",
+        "library"
+      ]
+    },
+    "database-engineering": {
+      "name": "Database engineering",
+      "suffix": "database-engineering",
+      "taxonomy": "database-and-data-engineering",
+      "discipline": "Database Engineering",
+      "purpose": "Design and change the project's data layer: schema, migrations, queries, indexes and caching, so that changes are reversible and measured.",
+      "activation": "the user changes a schema, writes a migration, tunes a query, adds an index or changes caching",
+      "workflows": [
+        "write a reversible schema migration",
+        "review a query and its plan before changing it",
+        "decide whether an index is justified",
+        "change cache keys and invalidation safely"
+      ],
+      "inputs": [
+        "the data change or query problem",
+        "the schema, migration and data-access files involved"
+      ],
+      "outputs": [
+        "migration and query changes with a rollback path",
+        "the measurement used to justify a performance change"
+      ],
+      "securitySensitive": false,
+      "namingKinds": [
+        "database",
+        "cache",
+        "library"
+      ]
+    },
+    "application-security": {
+      "name": "Application security: authentication and authorization",
+      "suffix": "auth-security",
+      "taxonomy": "cybersecurity",
+      "discipline": "Authentication and Authorization",
+      "purpose": "Keep the project's authentication, session and authorization logic correct: who can sign in, how sessions and tokens are handled, and who may do what.",
+      "activation": "the user changes sign-in, sessions, tokens, roles, permissions or any access check",
+      "workflows": [
+        "add an access check to a new endpoint or page",
+        "change session or token handling without weakening it",
+        "review a change for broken access control",
+        "handle secrets used by authentication through configuration, never code"
+      ],
+      "inputs": [
+        "the access-related change",
+        "the authentication configuration and guarded routes"
+      ],
+      "outputs": [
+        "access-control changes with negative tests",
+        "a list of routes whose protection changed"
+      ],
+      "securitySensitive": true,
+      "namingKinds": [
+        "auth",
+        "library"
+      ]
+    },
+    "payments-integration": {
+      "name": "Payments integration",
+      "suffix": "payments-integration",
+      "taxonomy": "software-development",
+      "discipline": "API Development: payment provider integration",
+      "purpose": "Change the project's payment flows safely: checkout, webhooks, idempotency, signature verification and reconciliation with the payment provider the project uses.",
+      "activation": "the user changes checkout, payment webhooks, refunds, subscriptions or any call to the payment provider",
+      "workflows": [
+        "add or change a checkout flow",
+        "verify webhook signatures and make handlers idempotent",
+        "handle provider errors and retries without double charging",
+        "test payment flows against the provider's test mode"
+      ],
+      "inputs": [
+        "the payment change requested",
+        "the provider client and webhook handler files"
+      ],
+      "outputs": [
+        "payment flow changes with tests in the provider's test mode",
+        "the idempotency and failure handling for each changed call"
+      ],
+      "securitySensitive": true,
+      "namingKinds": [
+        "payments"
+      ]
+    },
+    "ai-engineering": {
+      "name": "AI and LLM application engineering",
+      "suffix": "llm-engineering",
+      "taxonomy": "ai-and-machine-learning",
+      "discipline": "LLM Application Development",
+      "purpose": "Build and change the project's LLM features: prompts, model calls, retrieval, embeddings and vector search, with evaluation and cost control.",
+      "activation": "the user changes prompts, model calls, retrieval, embeddings, chunking or vector search",
+      "workflows": [
+        "change a prompt and check it against recorded examples",
+        "change retrieval (chunking, embeddings, top-k) and measure answer quality",
+        "handle model errors, timeouts and rate limits",
+        "keep secrets and user data out of prompts and logs"
+      ],
+      "inputs": [
+        "the AI feature change",
+        "the model client, prompt and retrieval files"
+      ],
+      "outputs": [
+        "changes with an evaluation set or comparison",
+        "cost and latency notes for changed model calls"
+      ],
+      "securitySensitive": false,
+      "namingKinds": [
+        "ai",
+        "database",
+        "library"
+      ]
+    },
+    "delivery-pipeline": {
+      "name": "Build, CI and container delivery",
+      "suffix": "delivery-pipeline",
+      "taxonomy": "cloud-infrastructure-and-devops",
+      "discipline": "CI/CD",
+      "purpose": "Change how the project is built, tested and packaged: CI workflows, container images and compose files, keeping builds reproducible and fast.",
+      "activation": "the user changes CI workflows, Dockerfiles, compose files or build steps",
+      "workflows": [
+        "add or change a CI job",
+        "change a Dockerfile while keeping images small and non-root",
+        "diagnose a failing pipeline from its logs",
+        "keep secrets out of images and workflow files"
+      ],
+      "inputs": [
+        "the pipeline or image change",
+        "the workflow, Dockerfile and compose files"
+      ],
+      "outputs": [
+        "pipeline and image changes",
+        "the effect on build time and image size"
+      ],
+      "securitySensitive": false,
+      "namingKinds": [
+        "container",
+        "ci-cd"
+      ]
+    },
+    "cloud-infrastructure": {
+      "name": "Cloud infrastructure and orchestration",
+      "suffix": "platform-infrastructure",
+      "taxonomy": "cloud-infrastructure-and-devops",
+      "discipline": "Infrastructure as Code",
+      "purpose": "Change the project's runtime infrastructure: Kubernetes manifests, Helm charts and infrastructure-as-code, with reviewed plans before anything is applied.",
+      "activation": "the user changes Kubernetes manifests, Helm values, Terraform or other infrastructure code",
+      "workflows": [
+        "change a deployment's resources, probes or rollout settings",
+        "review an infrastructure plan before it is applied",
+        "add configuration and secrets through the platform's secret store",
+        "roll back a failed rollout"
+      ],
+      "inputs": [
+        "the infrastructure change",
+        "the manifests or infrastructure code involved"
+      ],
+      "outputs": [
+        "infrastructure changes with the reviewed plan or diff",
+        "a rollback step for each change"
+      ],
+      "securitySensitive": true,
+      "namingKinds": [
+        "cloud",
+        "orchestration",
+        "infrastructure"
+      ]
+    },
+    "quality-engineering": {
+      "name": "Testing and quality engineering",
+      "suffix": "testing",
+      "taxonomy": "software-quality-and-testing",
+      "discipline": "Software Testing",
+      "purpose": "Write and maintain the project's automated tests at the right level: unit, integration and end-to-end, in the test frameworks the project uses, or introduce them where none exist.",
+      "activation": "the user adds a feature or fixes a bug that needs tests, or asks to improve test coverage or reliability",
+      "workflows": [
+        "add a failing test before a bug fix",
+        "choose the test level for a change",
+        "stabilise a flaky test",
+        "add tests to code that has none, starting at its seams"
+      ],
+      "inputs": [
+        "the behaviour to test",
+        "the code under test and existing tests"
+      ],
+      "outputs": [
+        "tests that fail before and pass after the change",
+        "the test command and its result"
+      ],
+      "securitySensitive": false,
+      "namingKinds": [
+        "test-framework"
+      ]
+    },
+    "reliability-observability": {
+      "name": "Observability",
+      "suffix": "observability",
+      "taxonomy": "cloud-infrastructure-and-devops",
+      "discipline": "Monitoring and Observability",
+      "purpose": "Keep the project's telemetry useful: traces, metrics, error reporting and structured logs that answer operational questions without leaking data.",
+      "activation": "the user adds instrumentation, changes metrics or traces, or investigates production behaviour",
+      "workflows": [
+        "instrument a new code path with traces and metrics",
+        "add error reporting with useful context and no secrets",
+        "turn an incident question into a metric or log query"
+      ],
+      "inputs": [
+        "the code path or question",
+        "the telemetry setup files"
+      ],
+      "outputs": [
+        "instrumentation changes",
+        "the queries or dashboards that use them"
+      ],
+      "securitySensitive": false,
+      "namingKinds": [
+        "library"
+      ]
+    },
+    "legacy-modernization": {
+      "name": "Legacy codebase modernization",
+      "suffix": "legacy-modernization",
+      "taxonomy": "engineering-management",
+      "discipline": "Codebase Modernization",
+      "purpose": "Change legacy code safely: characterise current behaviour first, then replace deprecated APIs and patterns in small, reversible steps.",
+      "activation": "the user changes code built on deprecated libraries or APIs, or plans a migration away from them",
+      "workflows": [
+        "write characterization tests before changing legacy behaviour",
+        "replace a deprecated API one call site at a time",
+        "plan a migration in reversible steps"
+      ],
+      "inputs": [
+        "the legacy area to change",
+        "the files using deprecated APIs"
+      ],
+      "outputs": [
+        "characterization tests and small migration steps",
+        "a list of remaining deprecated usages"
+      ],
+      "securitySensitive": false,
+      "namingKinds": [
+        "library",
+        "framework"
+      ]
+    },
+    "engineering-tooling": {
+      "name": "Engineering tooling",
+      "suffix": "tooling",
+      "taxonomy": "developer-productivity-and-agent-engineering",
+      "discipline": "Developer Tooling",
+      "purpose": "Linters, formatters and dependency update bots. These are covered by tools, not skills.",
+      "activation": "never: tooling capabilities are reported, not recommended",
+      "workflows": [
+        "run the configured tool"
+      ],
+      "inputs": [
+        "tool configuration"
+      ],
+      "outputs": [
+        "tool results"
+      ],
+      "securitySensitive": false,
+      "recommendable": false,
+      "namingKinds": [
+        "quality-tool"
+      ]
+    }
+  },
+  "capabilities": [
+    {
+      "id": "frontend-ui",
+      "name": "Frontend user interface",
+      "group": "frontend-engineering",
+      "keywords": [
+        "frontend",
+        "ui",
+        "react",
+        "vue",
+        "angular",
+        "svelte",
+        "next.js",
+        "nextjs",
+        "component",
+        "components",
+        "css"
+      ]
+    },
+    {
+      "id": "rest-api",
+      "name": "HTTP / REST API",
+      "group": "backend-api-engineering",
+      "keywords": [
+        "backend",
+        "api",
+        "rest",
+        "endpoint",
+        "endpoints",
+        "express",
+        "fastify",
+        "nestjs",
+        "spring",
+        "fastapi",
+        "flask",
+        "django",
+        "controller",
+        "route",
+        "routes"
+      ]
+    },
+    {
+      "id": "graphql-api",
+      "name": "GraphQL API",
+      "group": "backend-api-engineering",
+      "keywords": [
+        "graphql",
+        "apollo",
+        "resolver",
+        "resolvers",
+        "schema"
+      ]
+    },
+    {
+      "id": "api-contracts",
+      "name": "API contracts (OpenAPI)",
+      "group": "backend-api-engineering",
+      "keywords": [
+        "openapi",
+        "swagger",
+        "api contract",
+        "contract"
+      ]
+    },
+    {
+      "id": "messaging",
+      "name": "Message brokers and queues",
+      "group": "backend-api-engineering",
+      "keywords": [
+        "kafka",
+        "rabbitmq",
+        "queue",
+        "messaging",
+        "broker",
+        "pubsub"
+      ]
+    },
+    {
+      "id": "relational-database",
+      "name": "Relational database access",
+      "group": "database-engineering",
+      "keywords": [
+        "database",
+        "sql",
+        "postgresql",
+        "postgres",
+        "mysql",
+        "sqlite",
+        "jpa",
+        "hibernate",
+        "prisma",
+        "orm",
+        "query",
+        "queries",
+        "index"
+      ]
+    },
+    {
+      "id": "database-migrations",
+      "name": "Schema migrations",
+      "group": "database-engineering",
+      "keywords": [
+        "migration",
+        "migrations",
+        "flyway",
+        "liquibase",
+        "alembic",
+        "schema change"
+      ]
+    },
+    {
+      "id": "nosql-database",
+      "name": "Document database access",
+      "group": "database-engineering",
+      "keywords": [
+        "mongodb",
+        "mongo",
+        "mongoose",
+        "document database",
+        "nosql"
+      ]
+    },
+    {
+      "id": "caching",
+      "name": "Caching (Redis and similar)",
+      "group": "database-engineering",
+      "keywords": [
+        "redis",
+        "cache",
+        "caching",
+        "memcached"
+      ]
+    },
+    {
+      "id": "authentication-authorization",
+      "name": "Authentication and authorization",
+      "group": "application-security",
+      "keywords": [
+        "authentication",
+        "authorization",
+        "auth",
+        "oauth",
+        "jwt",
+        "session",
+        "sessions",
+        "rbac",
+        "access control",
+        "login",
+        "spring security"
+      ]
+    },
+    {
+      "id": "payment-processing",
+      "name": "Payment processing",
+      "group": "payments-integration",
+      "keywords": [
+        "payment",
+        "payments",
+        "stripe",
+        "checkout",
+        "billing",
+        "webhook",
+        "subscription",
+        "paypal"
+      ]
+    },
+    {
+      "id": "llm-integration",
+      "name": "LLM model calls and prompts",
+      "group": "ai-engineering",
+      "keywords": [
+        "llm",
+        "openai",
+        "anthropic",
+        "claude",
+        "gpt",
+        "prompt",
+        "prompts",
+        "langchain",
+        "model"
+      ]
+    },
+    {
+      "id": "rag-retrieval",
+      "name": "Retrieval-augmented generation",
+      "group": "ai-engineering",
+      "keywords": [
+        "rag",
+        "retrieval",
+        "embedding",
+        "embeddings",
+        "chunking",
+        "llamaindex"
+      ]
+    },
+    {
+      "id": "vector-search",
+      "name": "Vector database search",
+      "group": "ai-engineering",
+      "keywords": [
+        "vector",
+        "qdrant",
+        "pinecone",
+        "chroma",
+        "weaviate",
+        "pgvector",
+        "milvus",
+        "faiss"
+      ]
+    },
+    {
+      "id": "ci-pipeline",
+      "name": "Continuous integration pipeline",
+      "group": "delivery-pipeline",
+      "keywords": [
+        "ci",
+        "ci/cd",
+        "pipeline",
+        "github actions",
+        "workflow",
+        "jenkins",
+        "gitlab"
+      ]
+    },
+    {
+      "id": "containerization",
+      "name": "Container images",
+      "group": "delivery-pipeline",
+      "keywords": [
+        "docker",
+        "dockerfile",
+        "container",
+        "containers",
+        "image",
+        "compose"
+      ]
+    },
+    {
+      "id": "container-orchestration",
+      "name": "Container orchestration (Kubernetes)",
+      "group": "cloud-infrastructure",
+      "keywords": [
+        "kubernetes",
+        "k8s",
+        "helm",
+        "kustomize",
+        "deployment",
+        "kubectl"
+      ]
+    },
+    {
+      "id": "infrastructure-as-code",
+      "name": "Infrastructure as code",
+      "group": "cloud-infrastructure",
+      "keywords": [
+        "terraform",
+        "pulumi",
+        "cloudformation",
+        "bicep",
+        "infrastructure as code",
+        "iac",
+        "aws",
+        "azure",
+        "gcp"
+      ]
+    },
+    {
+      "id": "automated-testing",
+      "name": "Automated unit and integration tests",
+      "group": "quality-engineering",
+      "keywords": [
+        "test",
+        "tests",
+        "testing",
+        "unit test",
+        "jest",
+        "vitest",
+        "junit",
+        "pytest",
+        "mocha",
+        "tdd"
+      ],
+      "absence": {
+        "rule": "source-without-tests",
+        "explanation": "The project has source files but no test files or test framework were found."
+      }
+    },
+    {
+      "id": "end-to-end-testing",
+      "name": "End-to-end tests",
+      "group": "quality-engineering",
+      "keywords": [
+        "e2e",
+        "end-to-end",
+        "playwright",
+        "cypress",
+        "selenium"
+      ]
+    },
+    {
+      "id": "observability",
+      "name": "Telemetry: traces, metrics, error reporting",
+      "group": "reliability-observability",
+      "keywords": [
+        "observability",
+        "opentelemetry",
+        "tracing",
+        "metrics",
+        "prometheus",
+        "monitoring",
+        "sentry",
+        "micrometer"
+      ]
+    },
+    {
+      "id": "legacy-modernization",
+      "name": "Deprecated libraries and APIs in use",
+      "group": "legacy-modernization",
+      "keywords": [
+        "legacy",
+        "modernization",
+        "migration",
+        "deprecated",
+        "jquery",
+        "angularjs"
+      ]
+    },
+    {
+      "id": "code-quality-tooling",
+      "name": "Linters and formatters",
+      "group": "engineering-tooling",
+      "keywords": [
+        "lint",
+        "linter",
+        "eslint",
+        "prettier",
+        "formatter"
+      ],
+      "toolOnly": true
+    },
+    {
+      "id": "dependency-update-automation",
+      "name": "Automated dependency updates",
+      "group": "engineering-tooling",
+      "keywords": [
+        "dependabot",
+        "renovate",
+        "dependency updates"
+      ],
+      "toolOnly": true
+    }
+  ]
+}

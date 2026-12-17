@@ -128,7 +128,8 @@ export function validate(schema, value, root = schema, path = "$", registry = un
   if (schema.not && recurse(schema.not, value, path).length === 0) push("matches a disallowed shape (not)");
   if (schema.if) {
     const branch = recurse(schema.if, value, path).length === 0 ? schema.then : schema.else;
-    if (branch) errors.push(...recurse(branch, value, path));
+    // A branch may be the boolean schema false ("never valid"), so test for presence, not truthiness.
+    if (branch !== undefined) errors.push(...recurse(branch, value, path));
   }
   return errors;
 }

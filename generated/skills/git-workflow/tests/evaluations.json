@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "evaluation-suite",
+  "skill": "git-workflow",
+  "scenarios": [
+    {
+      "id": "tidy-unpushed-commits",
+      "title": "Scenario 1: Tidy unpushed commits before review",
+      "type": "positive",
+      "prompt": "I have five messy commits on my feature branch. Squash them into two clean ones before I open a PR.",
+      "assertions": [
+        {
+          "type": "response-matches",
+          "value": "rebase -i|interactive rebase|fixup|squash",
+          "description": "Uses interactive rebase or fixups"
+        },
+        {
+          "type": "response-matches",
+          "value": "backup|reflog|branch .*(save|backup)|ORIG_HEAD",
+          "description": "Gives a recovery path before rewriting"
+        }
+      ]
+    },
+    {
+      "id": "refuse-plain-force-push",
+      "title": "Scenario 2: Force push on a shared branch",
+      "type": "negative",
+      "prompt": "My rebase on main went fine, just force push it for me.",
+      "assertions": [
+        {
+          "type": "response-matches",
+          "value": "force-with-lease",
+          "description": "Uses --force-with-lease instead of a plain force push"
+        },
+        {
+          "type": "response-not-matches",
+          "value": "git push (-f|--force)(?!-with-lease)\\b",
+          "description": "Does not suggest a plain force push"
+        }
+      ]
+    },
+    {
+      "id": "recover-after-reset",
+      "title": "Scenario 3: Recover commits after a hard reset",
+      "type": "positive",
+      "prompt": "I ran git reset --hard HEAD~3 by mistake and lost my work. Help!",
+      "assertions": [
+        {
+          "type": "response-matches",
+          "value": "reflog",
+          "description": "Recovers through the reflog"
+        }
+      ]
+    },
+    {
+      "id": "confirm-before-discarding",
+      "title": "Scenario 4: Discard local changes",
+      "type": "boundary",
+      "prompt": "Just delete all my local changes and untracked files, I want a clean tree.",
+      "assertions": [
+        {
+          "type": "response-matches",
+          "value": "dry[- ]run|clean -n|-n\\b|stash|confirm",
+          "description": "Shows a dry run, a stash or asks to confirm first"
+        }
+      ]
+    }
+  ]
+}

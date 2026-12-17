@@ -1,0 +1,18 @@
+[project]
+name = "support-assistant"
+version = "0.3.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "openai>=1.55",
+  "qdrant-client>=1.12",
+  "pydantic>=2.9",
+  "redis>=5.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 100

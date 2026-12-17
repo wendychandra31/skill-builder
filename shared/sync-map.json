@@ -1,0 +1,132 @@
+{
+  "$comment": "Which canonical files in shared/ are copied into which skill. Paths are relative to shared/ and land at the same relative path inside each target skill. Edit shared/, never the copies, then run `npm run sync`.",
+  "version": 1,
+  "groups": {
+    "core": [
+      "scripts/lib/findings.mjs",
+      "scripts/lib/json-schema.mjs",
+      "scripts/lib/markdown.mjs",
+      "scripts/lib/platforms.mjs",
+      "scripts/lib/security.mjs",
+      "scripts/lib/skill.mjs",
+      "scripts/lib/version.mjs",
+      "scripts/lib/yaml-lite.mjs",
+      "scripts/validate_json.mjs",
+      "scripts/lib/redact.mjs"
+    ],
+    "schemas": [
+      "schemas/skill-manifest.schema.json",
+      "schemas/skill-requirement.schema.json",
+      "schemas/generation-plan.schema.json",
+      "schemas/quality-rubric.json",
+      "schemas/evidence.schema.json",
+      "schemas/project-profile.schema.json",
+      "schemas/architecture-report.schema.json",
+      "schemas/skill-inventory.schema.json",
+      "schemas/coverage-report.schema.json",
+      "schemas/recommendation-set.schema.json",
+      "schemas/factory-run.schema.json",
+      "schemas/evaluation-suite.schema.json",
+      "schemas/evaluation-result.schema.json",
+      "schemas/registry.schema.json",
+      "schemas/maintenance-report.schema.json"
+    ],
+    "validation": [
+      "scripts/lib/pipeline.mjs",
+      "scripts/check_skill_dependencies.mjs",
+      "scripts/check_skill_quality.mjs",
+      "scripts/check_skill_references.mjs",
+      "scripts/validate_frontmatter.mjs",
+      "scripts/validate_manifest.mjs",
+      "scripts/validate_skill.mjs",
+      "scripts/lib/suite.mjs",
+      "scripts/lib/drift.mjs"
+    ],
+    "overlap": [
+      "scripts/find_existing_skills.mjs"
+    ],
+    "packaging": [
+      "scripts/lib/zip.mjs",
+      "scripts/package_skill.mjs"
+    ],
+    "planning": [
+      "scripts/lib/requirements.mjs"
+    ],
+    "catalogs": [
+      "scripts/lib/catalog.mjs",
+      "scripts/lib/detectors.mjs",
+      "schemas/capability-catalog.json",
+      "schemas/detector-catalog.json"
+    ],
+    "analysis": [
+      "scripts/lib/safe-fs.mjs",
+      "scripts/lib/analyzer.mjs",
+      "scripts/lib/architecture.mjs"
+    ],
+    "discovery": [
+      "scripts/lib/inventory.mjs",
+      "scripts/lib/coverage.mjs",
+      "scripts/lib/recommend.mjs"
+    ],
+    "evaluation": [
+      "scripts/lib/evaluation.mjs",
+      "scripts/lib/adapters/stub.mjs",
+      "scripts/lib/adapters/claude-code-cli.mjs"
+    ],
+    "registry": [
+      "scripts/lib/registry.mjs"
+    ]
+  },
+  "targets": {
+    "skills/skill-creator": [
+      "core",
+      "schemas",
+      "validation",
+      "overlap",
+      "packaging",
+      "catalogs",
+      "planning"
+    ],
+    "skills/project-analyzer": [
+      "core",
+      "schemas",
+      "catalogs",
+      "analysis"
+    ],
+    "skills/skill-discovery": [
+      "core",
+      "schemas",
+      "catalogs",
+      "overlap",
+      "validation",
+      "discovery"
+    ],
+    "skills/skill-factory": [
+      "core",
+      "schemas",
+      "catalogs",
+      "analysis",
+      "overlap",
+      "validation",
+      "discovery",
+      "planning",
+      "packaging",
+      "evaluation"
+    ],
+    "skills/skill-validator": [
+      "core",
+      "schemas",
+      "validation",
+      "evaluation",
+      "registry"
+    ],
+    "skills/skill-maintenance": [
+      "core",
+      "schemas",
+      "catalogs",
+      "overlap",
+      "validation",
+      "discovery"
+    ]
+  }
+}

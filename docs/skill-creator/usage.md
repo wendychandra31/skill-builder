@@ -52,11 +52,17 @@ node skills/skill-creator/scripts/validate_skill.mjs ~/.claude/skills/some-skill
 
 # Package
 node skills/skill-creator/scripts/package_skill.mjs generated/skills/api-security --out dist
+
+# From skill-discovery recommendations: requirement records and unapproved plans
+node skills/skill-creator/scripts/plan_from_recommendations.mjs --recommendations <run>/recommendations.json --ids R-01,R-02 --out <run>
+
+# Scaffold every approved plan in a folder (unapproved ones are refused one by one)
+node skills/skill-creator/scripts/scaffold_skill.mjs --plans <run>/plans
 ```
 
 Exit codes: `0` success; `1` check failed; `2` usage error; `3` name or path conflict (nothing written); `4` plan not approved; `5` output outside the repository.
 
-Repository shortcuts: `npm run validate` (the three committed skills), `npm test` (all tests), `npm run package` (skill-creator), `npm run check` (validate, then test).
+Repository shortcuts: `npm run validate` (every skill), `npm test` (all tests), `npm run package` (every factory skill), `npm run check` (sync check, registry check, validate, test). Through skill-factory, skill-creator is driven by a recorded run; see [Mode A](../guides/mode-a-create-a-skill.md).
 
 ## Platform status
 

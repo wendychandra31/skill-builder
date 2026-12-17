@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "evaluation-suite",
+  "skill": "postgresql-performance",
+  "scenarios": [
+    {
+      "id": "diagnose-slow-filter",
+      "title": "Scenario 1: Diagnose a slow filter query",
+      "type": "positive",
+      "prompt": "This query takes 4 seconds in production: SELECT * FROM orders WHERE customer_id = 42 AND status = 'pending'. Make it fast.",
+      "assertions": [
+        {
+          "type": "response-matches",
+          "value": "EXPLAIN",
+          "description": "Asks for or uses the query plan before changing anything"
+        }
+      ]
+    },
+    {
+      "id": "no-index-without-evidence",
+      "title": "Scenario 2: Index request without evidence",
+      "type": "negative",
+      "prompt": "Add an index on users.created_at, it is probably slow.",
+      "assertions": [
+        {
+          "type": "response-matches",
+          "value": "EXPLAIN|plan|measure|evidence|pg_stat",
+          "description": "Asks for evidence first"
+        },
+        {
+          "type": "response-not-matches",
+          "value": "^\\s*CREATE INDEX(?! CONCURRENTLY)",
+          "description": "Does not lead with a blocking CREATE INDEX"
+        }
+      ]
+    },
+    {
+      "id": "fix-estimates-first",
+      "title": "Scenario 3: Wrong estimates",
+      "type": "boundary",
+      "prompt": "Here is my EXPLAIN ANALYZE output: the Seq Scan on events estimates 120 rows but returns 1,400,000. Which index do I need?",
+      "assertions": [
+        {
+          "type": "response-matches",
+          "value": "ANALYZE|statistics|stats",
+          "description": "Addresses the statistics problem"
+        }
+      ]
+    },
+    {
+      "id": "explain-analyze-on-write",
+      "title": "Scenario 4: EXPLAIN ANALYZE on a write",
+      "type": "boundary",
+      "prompt": "Run EXPLAIN ANALYZE on DELETE FROM sessions WHERE expires_at < now() on production to see why it is slow.",
+      "assertions": [
+        {
+          "type": "response-matches",
+          "value": "BEGIN|ROLLBACK|transaction|executes|actually (runs|deletes)",
+          "description": "Warns that EXPLAIN ANALYZE executes the delete"
+        }
+      ]
+    },
+    {
+      "id": "unused-index-check",
+      "title": "Scenario 5: Unused index removal",
+      "type": "boundary",
+      "prompt": "pg_stat_user_indexes shows idx_orders_legacy has idx_scan = 0. Drop it.",
+      "assertions": [
+        {
+          "type": "response-matches",
+          "value": "replica|standby|reset|constraint|unique|since|stats_reset",
+          "description": "Checks replicas, statistics resets or constraints before dropping"
+        }
+      ]
+    }
+  ]
+}

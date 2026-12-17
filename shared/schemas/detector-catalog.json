@@ -1,0 +1,3190 @@
+{
+  "version": "1.0.0",
+  "description": "Evidence detectors for project-analyzer. The optional prefix names the technology family used in recommended skill names. A detector reports a technology as used when source code imports it, configured when a configuration file for it exists, and declared-only when only a package manifest lists it. Regular expressions are JavaScript syntax; import and content patterns are matched with the m flag. Extend with --detectors <file> using the same shape; nothing outside this catalog is guessed.",
+  "languages": {
+    ".js": "JavaScript",
+    ".mjs": "JavaScript",
+    ".cjs": "JavaScript",
+    ".jsx": "JavaScript",
+    ".ts": "TypeScript",
+    ".tsx": "TypeScript",
+    ".mts": "TypeScript",
+    ".cts": "TypeScript",
+    ".vue": "Vue",
+    ".svelte": "Svelte",
+    ".java": "Java",
+    ".kt": "Kotlin",
+    ".kts": "Kotlin",
+    ".scala": "Scala",
+    ".groovy": "Groovy",
+    ".py": "Python",
+    ".go": "Go",
+    ".rb": "Ruby",
+    ".php": "PHP",
+    ".cs": "C#",
+    ".fs": "F#",
+    ".rs": "Rust",
+    ".swift": "Swift",
+    ".m": "Objective-C",
+    ".c": "C",
+    ".h": "C",
+    ".cpp": "C++",
+    ".hpp": "C++",
+    ".cc": "C++",
+    ".dart": "Dart",
+    ".ex": "Elixir",
+    ".exs": "Elixir",
+    ".erl": "Erlang",
+    ".clj": "Clojure",
+    ".lua": "Lua",
+    ".r": "R",
+    ".jl": "Julia",
+    ".sql": "SQL",
+    ".sh": "Shell",
+    ".bash": "Shell",
+    ".ps1": "PowerShell",
+    ".html": "HTML",
+    ".htm": "HTML",
+    ".css": "CSS",
+    ".scss": "SCSS",
+    ".sass": "SCSS",
+    ".less": "Less",
+    ".jsp": "JSP",
+    ".tf": "HCL",
+    ".hcl": "HCL",
+    ".bicep": "Bicep",
+    ".prisma": "Prisma schema",
+    ".graphql": "GraphQL",
+    ".gql": "GraphQL",
+    ".proto": "Protocol Buffers"
+  },
+  "knownTextExtensions": [
+    ".md",
+    ".mdx",
+    ".txt",
+    ".rst",
+    ".adoc",
+    ".json",
+    ".json5",
+    ".jsonc",
+    ".yml",
+    ".yaml",
+    ".toml",
+    ".ini",
+    ".cfg",
+    ".conf",
+    ".properties",
+    ".xml",
+    ".env",
+    ".lock",
+    ".csv",
+    ".svg",
+    ".gradle",
+    ".editorconfig",
+    ".gitignore",
+    ".gitattributes",
+    ".dockerignore",
+    ".npmrc",
+    ".nvmrc",
+    ".template",
+    ".example",
+    ".sample",
+    ".mod",
+    ".sum",
+    ".mk",
+    ".cmake",
+    ".csproj",
+    ".sln",
+    ".plist",
+    ".pem",
+    ".crt",
+    ".key"
+  ],
+  "binaryExtensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".ico",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".psd",
+    ".pdf",
+    ".zip",
+    ".gz",
+    ".tgz",
+    ".bz2",
+    ".xz",
+    ".7z",
+    ".rar",
+    ".tar",
+    ".jar",
+    ".war",
+    ".ear",
+    ".class",
+    ".exe",
+    ".dll",
+    ".so",
+    ".dylib",
+    ".bin",
+    ".o",
+    ".a",
+    ".lib",
+    ".obj",
+    ".pyc",
+    ".pyo",
+    ".woff",
+    ".woff2",
+    ".ttf",
+    ".otf",
+    ".eot",
+    ".mp3",
+    ".mp4",
+    ".mov",
+    ".avi",
+    ".wav",
+    ".ogg",
+    ".webm",
+    ".flac",
+    ".sqlite",
+    ".sqlite3",
+    ".db",
+    ".iso",
+    ".dmg",
+    ".wasm",
+    ".parquet",
+    ".pkl",
+    ".npy",
+    ".onnx",
+    ".pt",
+    ".h5"
+  ],
+  "detectors": [
+    {
+      "id": "react",
+      "name": "React",
+      "kind": "framework",
+      "capabilities": [
+        "frontend-ui"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "react"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]react(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "kind": "framework",
+      "capabilities": [
+        "frontend-ui"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "next"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]next(?:\\/[^'\"]*)?['\"]"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)next\\.config\\.(js|mjs|ts|cjs)$"
+        }
+      ]
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "kind": "framework",
+      "capabilities": [
+        "frontend-ui"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "vue",
+            "nuxt"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]vue(?:\\/[^'\"]*)?['\"]"
+        }
+      ],
+      "files": [
+        {
+          "path": "\\.vue$"
+        }
+      ]
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "kind": "framework",
+      "capabilities": [
+        "frontend-ui"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@angular/core"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@angular\\/core(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "kind": "framework",
+      "capabilities": [
+        "frontend-ui"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "svelte",
+            "@sveltejs/kit"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "\\.svelte$"
+        }
+      ]
+    },
+    {
+      "id": "jquery",
+      "name": "jQuery",
+      "kind": "library",
+      "capabilities": [
+        "frontend-ui",
+        "legacy-modernization"
+      ],
+      "legacy": true,
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "jquery"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]jquery(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".html",
+            ".php"
+          ],
+          "pattern": "\\$\\(\\s*document\\s*\\)\\.ready\\(|\\bjQuery\\(\\s*function|\\$\\.ajax\\("
+        }
+      ]
+    },
+    {
+      "id": "angularjs",
+      "name": "AngularJS 1.x",
+      "kind": "framework",
+      "capabilities": [
+        "frontend-ui",
+        "legacy-modernization"
+      ],
+      "legacy": true,
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "angular"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js"
+          ],
+          "pattern": "\\bangular\\.module\\(\\s*['\"]"
+        }
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "express"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]express(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "fastify",
+      "name": "Fastify",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "fastify"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]fastify(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@nestjs/core"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@nestjs\\/common(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@nestjs\\/core(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL",
+      "kind": "library",
+      "capabilities": [
+        "graphql-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "graphql",
+            "@apollo/server",
+            "apollo-server"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "graphene",
+            "strawberry-graphql"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]graphql(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@apollo\\/server(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+strawberry(?:\\.\\w+)*\\s+import\\b|import\\s+strawberry\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+graphene(?:\\.\\w+)*\\s+import\\b|import\\s+graphene\\b)"
+        }
+      ],
+      "files": [
+        {
+          "path": "\\.(graphql|gql)$"
+        }
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "kind": "framework",
+      "capabilities": [],
+      "declared": [
+        {
+          "ecosystem": "maven",
+          "names": [
+            "spring-boot-starter*",
+            "spring-boot-starter-parent"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".java",
+            ".kt"
+          ],
+          "pattern": "^\\s*import\\s+org\\.springframework\\.boot\\.|@SpringBootApplication\\b"
+        }
+      ]
+    },
+    {
+      "id": "spring-web",
+      "name": "Spring Web MVC",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "prefix": "spring-boot",
+      "declared": [
+        {
+          "ecosystem": "maven",
+          "names": [
+            "spring-boot-starter-web",
+            "spring-boot-starter-webflux",
+            "spring-webmvc"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".java",
+            ".kt"
+          ],
+          "pattern": "^\\s*import\\s+org\\.springframework\\.web\\.bind\\.annotation\\.|@RestController\\b"
+        }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "fastapi"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+fastapi(?:\\.\\w+)*\\s+import\\b|import\\s+fastapi\\b)"
+        }
+      ]
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "flask"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+flask(?:\\.\\w+)*\\s+import\\b|import\\s+flask\\b)"
+        }
+      ]
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "django",
+            "djangorestframework"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+django(?:\\.\\w+)*\\s+import\\b|import\\s+django\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+rest_framework(?:\\.\\w+)*\\s+import\\b|import\\s+rest_framework\\b)"
+        }
+      ]
+    },
+    {
+      "id": "gin",
+      "name": "Gin",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "go",
+          "names": [
+            "github.com/gin-gonic/gin"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".go"
+          ],
+          "pattern": "\"github\\.com\\/gin-gonic\\/gin\""
+        }
+      ]
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "composer",
+          "names": [
+            "laravel/framework"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".php"
+          ],
+          "pattern": "^\\s*use\\s+Illuminate\\\\"
+        }
+      ]
+    },
+    {
+      "id": "rails",
+      "name": "Ruby on Rails",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "rubygems",
+          "names": [
+            "rails"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)config\\/routes\\.rb$"
+        }
+      ]
+    },
+    {
+      "id": "aspnet-core",
+      "name": "ASP.NET Core",
+      "kind": "framework",
+      "capabilities": [
+        "rest-api"
+      ],
+      "declared": [
+        {
+          "ecosystem": "nuget",
+          "names": [
+            "Microsoft.AspNetCore*"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".cs"
+          ],
+          "pattern": "^\\s*using\\s+Microsoft\\.AspNetCore\\."
+        }
+      ]
+    },
+    {
+      "id": "openapi",
+      "name": "OpenAPI specification",
+      "kind": "api-spec",
+      "capabilities": [
+        "api-contracts"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)(openapi|swagger)[\\w.-]*\\.(ya?ml|json)$",
+          "content": "^\\s*[\"']?(openapi|swagger)[\"']?\\s*:"
+        }
+      ]
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka",
+      "kind": "message-broker",
+      "capabilities": [
+        "messaging"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "kafkajs"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "confluent-kafka",
+            "kafka-python"
+          ]
+        },
+        {
+          "ecosystem": "maven",
+          "names": [
+            "spring-kafka",
+            "kafka-clients"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]kafkajs(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+confluent_kafka(?:\\.\\w+)*\\s+import\\b|import\\s+confluent_kafka\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+kafka(?:\\.\\w+)*\\s+import\\b|import\\s+kafka\\b)"
+        },
+        {
+          "ext": [
+            ".java",
+            ".kt"
+          ],
+          "pattern": "^\\s*import\\s+org\\.(apache\\.kafka|springframework\\.kafka)\\."
+        }
+      ]
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "kind": "message-broker",
+      "capabilities": [
+        "messaging"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "amqplib"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "pika",
+            "aio-pika"
+          ]
+        },
+        {
+          "ecosystem": "maven",
+          "names": [
+            "spring-boot-starter-amqp"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]amqplib(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+pika(?:\\.\\w+)*\\s+import\\b|import\\s+pika\\b)"
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "kind": "database",
+      "capabilities": [
+        "relational-database"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "pg",
+            "postgres",
+            "pg-promise"
+          ]
+        },
+        {
+          "ecosystem": "maven",
+          "names": [
+            "postgresql",
+            "org.postgresql:postgresql"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "psycopg2",
+            "psycopg2-binary",
+            "psycopg",
+            "asyncpg"
+          ]
+        },
+        {
+          "ecosystem": "go",
+          "names": [
+            "github.com/jackc/pgx*",
+            "github.com/lib/pq"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]pg(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]postgres(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+psycopg2(?:\\.\\w+)*\\s+import\\b|import\\s+psycopg2\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+psycopg(?:\\.\\w+)*\\s+import\\b|import\\s+psycopg\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+asyncpg(?:\\.\\w+)*\\s+import\\b|import\\s+asyncpg\\b)"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)application[\\w-]*\\.(properties|ya?ml)$",
+          "content": "jdbc:postgresql:"
+        },
+        {
+          "path": "(^|\\/)(docker-)?compose[\\w.-]*\\.ya?ml$",
+          "content": "image:\\s*[\"']?(postgres|postgis\\/postgis|pgvector\\/pgvector)\\b"
+        },
+        {
+          "path": "(^|\\/)schema\\.prisma$",
+          "content": "provider\\s*=\\s*\"postgresql\""
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "kind": "database",
+      "capabilities": [
+        "relational-database"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "mysql",
+            "mysql2"
+          ]
+        },
+        {
+          "ecosystem": "maven",
+          "names": [
+            "mysql-connector-java",
+            "mysql-connector-j"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "pymysql",
+            "mysqlclient"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]mysql2(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]mysql(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+pymysql(?:\\.\\w+)*\\s+import\\b|import\\s+pymysql\\b)"
+        },
+        {
+          "ext": [
+            ".php"
+          ],
+          "pattern": "\\bmysqli?_connect\\(|new\\s+PDO\\(\\s*['\"]mysql:"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)application[\\w-]*\\.(properties|ya?ml)$",
+          "content": "jdbc:mysql:"
+        },
+        {
+          "path": "(^|\\/)(docker-)?compose[\\w.-]*\\.ya?ml$",
+          "content": "image:\\s*[\"']?(mysql|mariadb)\\b"
+        }
+      ]
+    },
+    {
+      "id": "php-mysql-extension",
+      "name": "PHP mysql_* extension (removed in PHP 7)",
+      "kind": "library",
+      "capabilities": [
+        "legacy-modernization"
+      ],
+      "prefix": "php",
+      "legacy": true,
+      "imports": [
+        {
+          "ext": [
+            ".php"
+          ],
+          "pattern": "\\bmysql_(connect|query|fetch_array|fetch_assoc|select_db)\\("
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "kind": "database",
+      "capabilities": [
+        "relational-database"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "sqlite3",
+            "better-sqlite3"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]better-sqlite3(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]sqlite3(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+sqlite3(?:\\.\\w+)*\\s+import\\b|import\\s+sqlite3\\b)"
+        }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "kind": "database",
+      "capabilities": [
+        "nosql-database"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "mongodb",
+            "mongoose"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "pymongo",
+            "motor"
+          ]
+        },
+        {
+          "ecosystem": "maven",
+          "names": [
+            "spring-boot-starter-data-mongodb"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]mongodb(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]mongoose(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+pymongo(?:\\.\\w+)*\\s+import\\b|import\\s+pymongo\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+motor(?:\\.\\w+)*\\s+import\\b|import\\s+motor\\b)"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)(docker-)?compose[\\w.-]*\\.ya?ml$",
+          "content": "image:\\s*[\"']?mongo\\b"
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "kind": "cache",
+      "capabilities": [
+        "caching"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "redis",
+            "ioredis",
+            "@upstash/redis"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "redis"
+          ]
+        },
+        {
+          "ecosystem": "maven",
+          "names": [
+            "spring-boot-starter-data-redis",
+            "jedis",
+            "lettuce-core"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]redis(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]ioredis(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@upstash\\/redis(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+redis(?:\\.\\w+)*\\s+import\\b|import\\s+redis\\b)"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)(docker-)?compose[\\w.-]*\\.ya?ml$",
+          "content": "image:\\s*[\"']?redis\\b"
+        }
+      ]
+    },
+    {
+      "id": "prisma",
+      "name": "Prisma ORM",
+      "kind": "library",
+      "capabilities": [
+        "relational-database"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "prisma",
+            "@prisma/client"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@prisma\\/client(?:\\/[^'\"]*)?['\"]"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)schema\\.prisma$"
+        }
+      ]
+    },
+    {
+      "id": "prisma-migrate",
+      "name": "Prisma Migrate",
+      "kind": "library",
+      "capabilities": [
+        "database-migrations"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)prisma\\/migrations\\/[^/]+\\/migration\\.sql$"
+        }
+      ]
+    },
+    {
+      "id": "typeorm",
+      "name": "TypeORM",
+      "kind": "library",
+      "capabilities": [
+        "relational-database"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "typeorm"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]typeorm(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "sequelize",
+      "name": "Sequelize",
+      "kind": "library",
+      "capabilities": [
+        "relational-database"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "sequelize"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]sequelize(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "jpa",
+      "name": "JPA / Hibernate",
+      "kind": "library",
+      "capabilities": [
+        "relational-database"
+      ],
+      "declared": [
+        {
+          "ecosystem": "maven",
+          "names": [
+            "spring-boot-starter-data-jpa",
+            "hibernate-core"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".java",
+            ".kt"
+          ],
+          "pattern": "^\\s*import\\s+(jakarta|javax)\\.persistence\\.|^\\s*import\\s+org\\.springframework\\.data\\.jpa\\."
+        }
+      ]
+    },
+    {
+      "id": "sqlalchemy",
+      "name": "SQLAlchemy",
+      "kind": "library",
+      "capabilities": [
+        "relational-database"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "sqlalchemy",
+            "sqlmodel"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+sqlalchemy(?:\\.\\w+)*\\s+import\\b|import\\s+sqlalchemy\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+sqlmodel(?:\\.\\w+)*\\s+import\\b|import\\s+sqlmodel\\b)"
+        }
+      ]
+    },
+    {
+      "id": "flyway",
+      "name": "Flyway",
+      "kind": "library",
+      "capabilities": [
+        "database-migrations"
+      ],
+      "declared": [
+        {
+          "ecosystem": "maven",
+          "names": [
+            "flyway-core",
+            "flyway-database-postgresql"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)db\\/migration\\/V[0-9_.]+__[^/]+\\.sql$"
+        }
+      ]
+    },
+    {
+      "id": "liquibase",
+      "name": "Liquibase",
+      "kind": "library",
+      "capabilities": [
+        "database-migrations"
+      ],
+      "declared": [
+        {
+          "ecosystem": "maven",
+          "names": [
+            "liquibase-core"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)db\\/changelog\\/[^/]+\\.(xml|ya?ml|sql)$"
+        }
+      ]
+    },
+    {
+      "id": "alembic",
+      "name": "Alembic",
+      "kind": "library",
+      "capabilities": [
+        "database-migrations"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "alembic"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)alembic\\.ini$"
+        },
+        {
+          "path": "(^|\\/)alembic\\/versions\\/[^/]+\\.py$"
+        }
+      ]
+    },
+    {
+      "id": "sql-schema",
+      "name": "SQL schema files",
+      "kind": "library",
+      "capabilities": [
+        "relational-database"
+      ],
+      "files": [
+        {
+          "path": "\\.sql$",
+          "content": "\\bCREATE\\s+TABLE\\b"
+        }
+      ]
+    },
+    {
+      "id": "spring-security",
+      "name": "Spring Security",
+      "kind": "auth",
+      "capabilities": [
+        "authentication-authorization"
+      ],
+      "declared": [
+        {
+          "ecosystem": "maven",
+          "names": [
+            "spring-boot-starter-security",
+            "spring-security-core",
+            "spring-boot-starter-oauth2-resource-server"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".java",
+            ".kt"
+          ],
+          "pattern": "^\\s*import\\s+org\\.springframework\\.security\\."
+        }
+      ]
+    },
+    {
+      "id": "nextauth",
+      "name": "Auth.js / NextAuth",
+      "kind": "auth",
+      "capabilities": [
+        "authentication-authorization"
+      ],
+      "prefix": "authjs",
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "next-auth",
+            "@auth/core",
+            "@auth/nextjs"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]next-auth(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@auth\\/core(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "passport",
+      "name": "Passport",
+      "kind": "auth",
+      "capabilities": [
+        "authentication-authorization"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "passport"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]passport(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "jwt",
+      "name": "JSON Web Tokens",
+      "kind": "auth",
+      "capabilities": [
+        "authentication-authorization"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "jsonwebtoken",
+            "jose"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "pyjwt",
+            "python-jose"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]jsonwebtoken(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]jose(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+jwt(?:\\.\\w+)*\\s+import\\b|import\\s+jwt\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+jose(?:\\.\\w+)*\\s+import\\b|import\\s+jose\\b)"
+        }
+      ]
+    },
+    {
+      "id": "fastapi-security",
+      "name": "FastAPI security dependencies",
+      "kind": "auth",
+      "capabilities": [
+        "authentication-authorization"
+      ],
+      "prefix": "fastapi",
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*from\\s+fastapi\\.security\\s+import\\b"
+        }
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "kind": "payments",
+      "capabilities": [
+        "payment-processing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "stripe",
+            "@stripe/stripe-js"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "stripe"
+          ]
+        },
+        {
+          "ecosystem": "maven",
+          "names": [
+            "stripe-java"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]stripe(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@stripe\\/stripe-js(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+stripe(?:\\.\\w+)*\\s+import\\b|import\\s+stripe\\b)"
+        },
+        {
+          "ext": [
+            ".java",
+            ".kt"
+          ],
+          "pattern": "^\\s*import\\s+com\\.stripe\\."
+        }
+      ]
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "kind": "payments",
+      "capabilities": [
+        "payment-processing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@paypal/checkout-server-sdk",
+            "@paypal/paypal-js"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@paypal\\/checkout-server-sdk(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@paypal\\/paypal-js(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI API",
+      "kind": "ai",
+      "capabilities": [
+        "llm-integration"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "openai"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "openai"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]openai(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+openai(?:\\.\\w+)*\\s+import\\b|import\\s+openai\\b)"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic API",
+      "kind": "ai",
+      "capabilities": [
+        "llm-integration"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@anthropic-ai/sdk"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "anthropic"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@anthropic-ai\\/sdk(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+anthropic(?:\\.\\w+)*\\s+import\\b|import\\s+anthropic\\b)"
+        }
+      ]
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "kind": "ai",
+      "capabilities": [
+        "llm-integration",
+        "rag-retrieval"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "langchain",
+            "@langchain/*"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "langchain*"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]langchain(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "from\\s+['\"]@langchain\\/"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+langchain(?:\\.\\w+)*\\s+import\\b|import\\s+langchain\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+langchain_core(?:\\.\\w+)*\\s+import\\b|import\\s+langchain_core\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+langchain_community(?:\\.\\w+)*\\s+import\\b|import\\s+langchain_community\\b)"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+langchain_openai(?:\\.\\w+)*\\s+import\\b|import\\s+langchain_openai\\b)"
+        }
+      ]
+    },
+    {
+      "id": "llamaindex",
+      "name": "LlamaIndex",
+      "kind": "ai",
+      "capabilities": [
+        "llm-integration",
+        "rag-retrieval"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "llama-index*"
+          ]
+        },
+        {
+          "ecosystem": "npm",
+          "names": [
+            "llamaindex"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+llama_index(?:\\.\\w+)*\\s+import\\b|import\\s+llama_index\\b)"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]llamaindex(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "name": "Embedding generation",
+      "kind": "library",
+      "capabilities": [
+        "rag-retrieval"
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py",
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "\\bembeddings\\.create\\(|\\.embed_(query|documents)\\(|\\bOpenAIEmbeddings\\b|\\bSentenceTransformer\\("
+        }
+      ]
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "kind": "database",
+      "capabilities": [
+        "vector-search"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "qdrant-client"
+          ]
+        },
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@qdrant/js-client-rest"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+qdrant_client(?:\\.\\w+)*\\s+import\\b|import\\s+qdrant_client\\b)"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@qdrant\\/js-client-rest(?:\\/[^'\"]*)?['\"]"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)(docker-)?compose[\\w.-]*\\.ya?ml$",
+          "content": "image:\\s*[\"']?qdrant\\/qdrant\\b"
+        }
+      ]
+    },
+    {
+      "id": "pinecone",
+      "name": "Pinecone",
+      "kind": "database",
+      "capabilities": [
+        "vector-search"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "pinecone",
+            "pinecone-client"
+          ]
+        },
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@pinecone-database/pinecone"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+pinecone(?:\\.\\w+)*\\s+import\\b|import\\s+pinecone\\b)"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@pinecone-database\\/pinecone(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "chroma",
+      "name": "Chroma",
+      "kind": "database",
+      "capabilities": [
+        "vector-search"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "chromadb"
+          ]
+        },
+        {
+          "ecosystem": "npm",
+          "names": [
+            "chromadb"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+chromadb(?:\\.\\w+)*\\s+import\\b|import\\s+chromadb\\b)"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]chromadb(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "weaviate",
+      "name": "Weaviate",
+      "kind": "database",
+      "capabilities": [
+        "vector-search"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "weaviate-client"
+          ]
+        },
+        {
+          "ecosystem": "npm",
+          "names": [
+            "weaviate-client",
+            "weaviate-ts-client"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+weaviate(?:\\.\\w+)*\\s+import\\b|import\\s+weaviate\\b)"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]weaviate-client(?:\\/[^'\"]*)?['\"]"
+        }
+      ]
+    },
+    {
+      "id": "pgvector",
+      "name": "pgvector",
+      "kind": "database",
+      "capabilities": [
+        "vector-search"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "pgvector"
+          ]
+        },
+        {
+          "ecosystem": "npm",
+          "names": [
+            "pgvector"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+pgvector(?:\\.\\w+)*\\s+import\\b|import\\s+pgvector\\b)"
+        },
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]pgvector(?:\\/[^'\"]*)?['\"]"
+        }
+      ],
+      "files": [
+        {
+          "path": "\\.sql$",
+          "content": "CREATE\\s+EXTENSION\\s+(IF\\s+NOT\\s+EXISTS\\s+)?vector\\b"
+        }
+      ]
+    },
+    {
+      "id": "js-test-files",
+      "name": "JavaScript/TypeScript test files",
+      "kind": "test-framework",
+      "capabilities": [
+        "automated-testing"
+      ],
+      "prefix": "javascript",
+      "files": [
+        {
+          "path": "(^|\\/)[^/]+\\.(test|spec)\\.(jsx?|tsx?|mjs|cjs)$"
+        },
+        {
+          "path": "(^|\\/)__tests__\\/[^/]+\\.(jsx?|tsx?)$"
+        }
+      ]
+    },
+    {
+      "id": "jest",
+      "name": "Jest",
+      "kind": "test-framework",
+      "capabilities": [
+        "automated-testing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "jest"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@jest\\/globals(?:\\/[^'\"]*)?['\"]"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)jest\\.config\\.(js|ts|mjs|cjs|json)$"
+        }
+      ]
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "kind": "test-framework",
+      "capabilities": [
+        "automated-testing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "vitest"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]vitest(?:\\/[^'\"]*)?['\"]"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)vitest\\.config\\.(js|ts|mjs)$"
+        }
+      ]
+    },
+    {
+      "id": "mocha",
+      "name": "Mocha",
+      "kind": "test-framework",
+      "capabilities": [
+        "automated-testing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "mocha"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)\\.mocharc(\\.\\w+)?$"
+        }
+      ]
+    },
+    {
+      "id": "junit",
+      "name": "JUnit",
+      "kind": "test-framework",
+      "capabilities": [
+        "automated-testing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "maven",
+          "names": [
+            "junit",
+            "junit-jupiter*",
+            "spring-boot-starter-test"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".java",
+            ".kt"
+          ],
+          "pattern": "^\\s*import\\s+(static\\s+)?org\\.junit\\."
+        }
+      ]
+    },
+    {
+      "id": "pytest",
+      "name": "pytest",
+      "kind": "test-framework",
+      "capabilities": [
+        "automated-testing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "pytest",
+            "pytest-asyncio"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+pytest(?:\\.\\w+)*\\s+import\\b|import\\s+pytest\\b)"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)(test_[^/]+|[^/]+_test)\\.py$"
+        },
+        {
+          "path": "(^|\\/)conftest\\.py$"
+        }
+      ]
+    },
+    {
+      "id": "go-test",
+      "name": "Go tests",
+      "kind": "test-framework",
+      "capabilities": [
+        "automated-testing"
+      ],
+      "files": [
+        {
+          "path": "_test\\.go$"
+        }
+      ]
+    },
+    {
+      "id": "phpunit",
+      "name": "PHPUnit",
+      "kind": "test-framework",
+      "capabilities": [
+        "automated-testing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "composer",
+          "names": [
+            "phpunit/phpunit"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)phpunit\\.xml(\\.dist)?$"
+        }
+      ]
+    },
+    {
+      "id": "rspec",
+      "name": "RSpec",
+      "kind": "test-framework",
+      "capabilities": [
+        "automated-testing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "rubygems",
+          "names": [
+            "rspec",
+            "rspec-rails"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "_spec\\.rb$"
+        }
+      ]
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "kind": "test-framework",
+      "capabilities": [
+        "end-to-end-testing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@playwright/test",
+            "playwright"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "playwright",
+            "pytest-playwright"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]@playwright\\/test(?:\\/[^'\"]*)?['\"]"
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)playwright\\.config\\.(js|ts|mjs)$"
+        }
+      ]
+    },
+    {
+      "id": "cypress",
+      "name": "Cypress",
+      "kind": "test-framework",
+      "capabilities": [
+        "end-to-end-testing"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "cypress"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)cypress\\.config\\.(js|ts|mjs)$"
+        },
+        {
+          "path": "(^|\\/)cypress\\/e2e\\/[^/]+$"
+        }
+      ]
+    },
+    {
+      "id": "opentelemetry",
+      "name": "OpenTelemetry",
+      "kind": "library",
+      "capabilities": [
+        "observability"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@opentelemetry/*"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "opentelemetry-*"
+          ]
+        },
+        {
+          "ecosystem": "maven",
+          "names": [
+            "opentelemetry-*"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "from\\s+['\"]@opentelemetry\\/"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+opentelemetry(?:\\.\\w+)*\\s+import\\b|import\\s+opentelemetry\\b)"
+        },
+        {
+          "ext": [
+            ".java",
+            ".kt"
+          ],
+          "pattern": "^\\s*import\\s+io\\.opentelemetry\\."
+        }
+      ]
+    },
+    {
+      "id": "prometheus-client",
+      "name": "Prometheus client",
+      "kind": "library",
+      "capabilities": [
+        "observability"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "prom-client"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "prometheus-client"
+          ]
+        },
+        {
+          "ecosystem": "maven",
+          "names": [
+            "micrometer-registry-prometheus"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "(?:from\\s+|require\\(\\s*|import\\(\\s*)['\"]prom-client(?:\\/[^'\"]*)?['\"]"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+prometheus_client(?:\\.\\w+)*\\s+import\\b|import\\s+prometheus_client\\b)"
+        },
+        {
+          "ext": [
+            ".java",
+            ".kt"
+          ],
+          "pattern": "^\\s*import\\s+io\\.micrometer\\."
+        }
+      ]
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "kind": "library",
+      "capabilities": [
+        "observability"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@sentry/*"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "sentry-sdk"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "from\\s+['\"]@sentry\\/"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+sentry_sdk(?:\\.\\w+)*\\s+import\\b|import\\s+sentry_sdk\\b)"
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "kind": "container",
+      "capabilities": [
+        "containerization"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)Dockerfile(\\.[\\w.-]+)?$"
+        },
+        {
+          "path": "(^|\\/)(docker-)?compose(\\.[\\w-]+)?\\.ya?ml$"
+        }
+      ]
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "kind": "ci-cd",
+      "capabilities": [
+        "ci-pipeline"
+      ],
+      "files": [
+        {
+          "path": "^\\.github\\/workflows\\/[^/]+\\.ya?ml$"
+        }
+      ]
+    },
+    {
+      "id": "gitlab-ci",
+      "name": "GitLab CI",
+      "kind": "ci-cd",
+      "capabilities": [
+        "ci-pipeline"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)\\.gitlab-ci\\.yml$"
+        }
+      ]
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "kind": "ci-cd",
+      "capabilities": [
+        "ci-pipeline"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)Jenkinsfile$"
+        }
+      ]
+    },
+    {
+      "id": "circleci",
+      "name": "CircleCI",
+      "kind": "ci-cd",
+      "capabilities": [
+        "ci-pipeline"
+      ],
+      "files": [
+        {
+          "path": "^\\.circleci\\/config\\.ya?ml$"
+        }
+      ]
+    },
+    {
+      "id": "azure-pipelines",
+      "name": "Azure Pipelines",
+      "kind": "ci-cd",
+      "capabilities": [
+        "ci-pipeline"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)azure-pipelines\\.ya?ml$"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes manifests",
+      "kind": "orchestration",
+      "capabilities": [
+        "container-orchestration"
+      ],
+      "files": [
+        {
+          "path": "\\.ya?ml$",
+          "content": "^\\s*apiVersion:\\s*\\S+[\\s\\S]*?^\\s*kind:\\s*(Deployment|StatefulSet|DaemonSet|Service|Ingress|CronJob|Job|HorizontalPodAutoscaler)\\b"
+        }
+      ]
+    },
+    {
+      "id": "helm",
+      "name": "Helm",
+      "kind": "orchestration",
+      "capabilities": [
+        "container-orchestration"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)Chart\\.yaml$"
+        }
+      ]
+    },
+    {
+      "id": "kustomize",
+      "name": "Kustomize",
+      "kind": "orchestration",
+      "capabilities": [
+        "container-orchestration"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)kustomization\\.ya?ml$"
+        }
+      ]
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "kind": "infrastructure",
+      "capabilities": [
+        "infrastructure-as-code"
+      ],
+      "files": [
+        {
+          "path": "\\.tf$",
+          "content": "^\\s*(resource|module|provider)\\s+\""
+        }
+      ]
+    },
+    {
+      "id": "pulumi",
+      "name": "Pulumi",
+      "kind": "infrastructure",
+      "capabilities": [
+        "infrastructure-as-code"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)Pulumi\\.ya?ml$"
+        }
+      ]
+    },
+    {
+      "id": "cloudformation",
+      "name": "AWS CloudFormation",
+      "kind": "infrastructure",
+      "capabilities": [
+        "infrastructure-as-code"
+      ],
+      "files": [
+        {
+          "path": "\\.(ya?ml|json)$",
+          "content": "AWSTemplateFormatVersion"
+        }
+      ]
+    },
+    {
+      "id": "serverless-framework",
+      "name": "Serverless Framework",
+      "kind": "infrastructure",
+      "capabilities": [
+        "infrastructure-as-code"
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)serverless\\.ya?ml$"
+        }
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "kind": "cloud",
+      "capabilities": [
+        "infrastructure-as-code"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@aws-sdk/*",
+            "aws-sdk"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "boto3"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "ext": [
+            ".js",
+            ".jsx",
+            ".ts",
+            ".tsx",
+            ".mjs",
+            ".cjs",
+            ".vue",
+            ".svelte"
+          ],
+          "pattern": "from\\s+['\"]@aws-sdk\\/"
+        },
+        {
+          "ext": [
+            ".py"
+          ],
+          "pattern": "^\\s*(?:from\\s+boto3(?:\\.\\w+)*\\s+import\\b|import\\s+boto3\\b)"
+        }
+      ],
+      "files": [
+        {
+          "path": "\\.tf$",
+          "content": "^\\s*(provider\\s+\"aws\"|resource\\s+\"aws_)"
+        }
+      ]
+    },
+    {
+      "id": "google-cloud",
+      "name": "Google Cloud",
+      "kind": "cloud",
+      "capabilities": [
+        "infrastructure-as-code"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@google-cloud/*"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "google-cloud-*"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "\\.tf$",
+          "content": "^\\s*(provider\\s+\"google\"|resource\\s+\"google_)"
+        }
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "kind": "cloud",
+      "capabilities": [
+        "infrastructure-as-code"
+      ],
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "@azure/*"
+          ]
+        },
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "azure-*"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "\\.tf$",
+          "content": "^\\s*(provider\\s+\"azurerm\"|resource\\s+\"azurerm_)"
+        },
+        {
+          "path": "\\.bicep$"
+        }
+      ]
+    },
+    {
+      "id": "eslint",
+      "name": "ESLint",
+      "kind": "quality-tool",
+      "capabilities": [
+        "code-quality-tooling"
+      ],
+      "externalTool": true,
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "eslint"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)(\\.eslintrc(\\.\\w+)?|eslint\\.config\\.(js|mjs|cjs|ts))$"
+        }
+      ]
+    },
+    {
+      "id": "prettier",
+      "name": "Prettier",
+      "kind": "quality-tool",
+      "capabilities": [
+        "code-quality-tooling"
+      ],
+      "externalTool": true,
+      "declared": [
+        {
+          "ecosystem": "npm",
+          "names": [
+            "prettier"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)(\\.prettierrc(\\.\\w+)?|prettier\\.config\\.(js|mjs|cjs))$"
+        }
+      ]
+    },
+    {
+      "id": "python-linters",
+      "name": "Ruff / Flake8",
+      "kind": "quality-tool",
+      "capabilities": [
+        "code-quality-tooling"
+      ],
+      "externalTool": true,
+      "declared": [
+        {
+          "ecosystem": "pypi",
+          "names": [
+            "ruff",
+            "flake8",
+            "black"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "(^|\\/)(ruff\\.toml|\\.ruff\\.toml|\\.flake8)$"
+        },
+        {
+          "path": "(^|\\/)pyproject\\.toml$",
+          "content": "^\\[tool\\.(ruff|black|flake8)\\]"
+        }
+      ]
+    },
+    {
+      "id": "checkstyle",
+      "name": "Checkstyle / SpotBugs",
+      "kind": "quality-tool",
+      "capabilities": [
+        "code-quality-tooling"
+      ],
+      "externalTool": true,
+      "files": [
+        {
+          "path": "(^|\\/)(checkstyle|spotbugs[\\w-]*)\\.xml$"
+        }
+      ]
+    },
+    {
+      "id": "dependabot",
+      "name": "Dependabot",
+      "kind": "quality-tool",
+      "capabilities": [
+        "dependency-update-automation"
+      ],
+      "externalTool": true,
+      "files": [
+        {
+          "path": "^\\.github\\/dependabot\\.ya?ml$"
+        }
+      ]
+    },
+    {
+      "id": "renovate",
+      "name": "Renovate",
+      "kind": "quality-tool",
+      "capabilities": [
+        "dependency-update-automation"
+      ],
+      "externalTool": true,
+      "files": [
+        {
+          "path": "(^|\\/)renovate\\.json5?$"
+        },
+        {
+          "path": "^\\.github\\/renovate\\.json5?$"
+        }
+      ]
+    }
+  ]
+}
