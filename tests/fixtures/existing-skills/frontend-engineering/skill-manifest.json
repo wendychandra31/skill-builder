@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "name": "frontend-engineering",
+  "version": "1.2.0",
+  "description": "Frontend engineering for React and TypeScript applications: component architecture, state management, typing of props and API data, accessibility, and frontend testing. Use when building, reviewing or restructuring React components or TypeScript frontend code.",
+  "category": {
+    "taxonomy": "software-development",
+    "discipline": "Frontend engineering",
+    "technologies": ["react", "typescript", "frontend"]
+  },
+  "classification": { "invocation": "model-invoked", "responsibility": "specialist" },
+  "expertise": {
+    "level": "senior",
+    "summary": "React and TypeScript frontend architecture, typing and testing.",
+    "activationConditions": ["Building, reviewing or restructuring React components or TypeScript frontend code"]
+  },
+  "dependencies": [],
+  "platforms": [{ "platform": "agent-skills-generic", "status": "designed-not-tested" }],
+  "context": { "required": [], "optional": [] },
+  "validation": { "status": "not-run" },
+  "evaluation": { "status": "defined", "scenarios": 3 },
+  "generation": { "generator": "test-fixture", "generatorVersion": "1.0.0", "createdAt": "2026-12-17T00:00:00Z" }
+}

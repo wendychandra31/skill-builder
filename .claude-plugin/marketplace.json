@@ -1,0 +1,15 @@
+{
+  "name": "agent-skills-factory",
+  "owner": {
+    "name": "Agent Skills Factory contributors"
+  },
+  "description": "Marketplace for installing Agent Skills Factory directly from this repository.",
+  "plugins": [
+    {
+      "name": "agent-skills-factory",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Create, validate and package IT and software-engineering agent skills."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "agent-skills-factory",
+  "version": "0.1.0",
+  "description": "Agent Skills Factory: create, validate and package IT and software-engineering agent skills. Ships skill-creator.",
+  "author": {
+    "name": "Agent Skills Factory contributors"
+  },
+  "keywords": ["agent-skills", "skill-creator", "skills", "validation"],
+  "skills": ["./skills/skill-creator"]
+}

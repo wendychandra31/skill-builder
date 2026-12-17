@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.0",
+  "name": "skill-creator",
+  "version": "1.0.0",
+  "description": "Create a new Agent Skill (SKILL.md with references, workflows, templates, evaluation scenarios and a manifest) for an IT or software-engineering discipline from a natural-language request. Checks for existing and overlapping skills, designs skill boundaries, researches authoritative sources, writes files only after the user approves a plan, then validates and packages the result. Use when the user asks to create, generate, design or scaffold a new agent skill.",
+  "category": {
+    "taxonomy": "developer-productivity-and-agent-engineering",
+    "discipline": "Agent Skills Engineering",
+    "technologies": [
+      "agent skills",
+      "skill.md",
+      "claude code",
+      "codex",
+      "cursor"
+    ]
+  },
+  "classification": {
+    "invocation": "model-invoked",
+    "responsibility": "specialist",
+    "justification": "Model-invoked so that skill-factory, a user-invoked orchestrator, can call it: no skill can call a user-invoked skill. It stays a specialist because its one job is producing a skill package; the optional skills it uses replace its own built-in fallbacks rather than adding workflow steps."
+  },
+  "expertise": {
+    "level": "expert",
+    "summary": "Designs, writes, validates and packages operational Agent Skills for IT disciplines, following the factory's invocation, composition and quality rules.",
+    "targetUsers": [
+      "software engineers",
+      "platform and DevOps engineers",
+      "AI engineers maintaining agent skills"
+    ],
+    "activationConditions": [
+      "The user asks to create, generate, design or scaffold a new agent skill",
+      "skill-factory delegates the creation of an approved skill",
+      "A skill-gap report recommends a new skill and the user approves creating it"
+    ]
+  },
+  "dependencies": [
+    {
+      "name": "skill-discovery",
+      "kind": "optional",
+      "reason": "Richer overlap analysis across installed skills",
+      "fallback": "Run scripts/find_existing_skills.mjs"
+    },
+    {
+      "name": "skill-validator",
+      "kind": "optional",
+      "reason": "Shared validation service once it exists",
+      "fallback": "Run scripts/validate_skill.mjs"
+    },
+    {
+      "name": "skill-maintenance",
+      "kind": "optional",
+      "reason": "Owns changes to existing skills when the decision is improve or extend",
+      "fallback": "Write a side-by-side proposal in a new directory; never edit the existing skill"
+    },
+    {
+      "name": "project-analyzer",
+      "kind": "optional",
+      "reason": "Project profile that grounds project-specific skills",
+      "fallback": "Read the project's README, manifests and agent instruction files directly, read-only"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "agent-skills-generic",
+      "status": "designed-not-tested",
+      "notes": "Frontmatter passes this repository's checks of the agentskills.io specification rules (checked 2026-12-17). The official skills-ref validator was not run."
+    },
+    {
+      "platform": "claude-code",
+      "status": "designed-not-tested",
+      "notes": "Plugin manifest follows the documented plugin.json format; the claude CLI was not available to run claude plugin validate or load the skill. The name collides with Anthropic's own skill-creator; use /agent-skills-factory:skill-creator."
+    },
+    {
+      "platform": "codex",
+      "status": "designed-not-tested",
+      "notes": "agents/openai.yaml follows the documented interface keys. Codex bundles a system skill also named skill-creator, so invoke this one by its install path or rename the folder in your copy."
+    },
+    {
+      "platform": "cursor",
+      "status": "designed-not-tested",
+      "notes": "Cursor's skills documentation could not be read on 2026-12-17 (the page redirected off cursor.com). Discovery paths come from search-result summaries only."
+    }
+  ],
+  "context": {
+    "required": [
+      {
+        "name": "Output location",
+        "description": "A writable directory inside the repository for the new skill (default generated/skills/)",
+        "whenMissing": "Ask the user for a directory; write nothing until one is confirmed"
+      }
+    ],
+    "optional": [
+      {
+        "name": "Node.js 22 or later",
+        "description": "Runs the bundled validation, scaffolding and packaging scripts",
+        "whenMissing": "Follow the manual checklist in workflows/validate-generated-skill.md and report validation as manual"
+      },
+      {
+        "name": "Installed skills",
+        "description": "Skill directories to scan for conflicts and overlap",
+        "whenMissing": "Scan only the default locations and say which were scanned"
+      },
+      {
+        "name": "Project profile",
+        "description": "Output of project-analyzer, or the project's README and manifests, for project-specific skills",
+        "whenMissing": "Generate a project-neutral skill and list the project facts it could not use"
+      }
+    ]
+  },
+  "research": {
+    "required": true,
+    "sources": [
+      {
+        "title": "Agent Skills specification",
+        "url": "https://agentskills.io/specification",
+        "accessed": "2026-12-17",
+        "usedFor": "Frontmatter fields, name and description limits, layout, progressive disclosure"
+      },
+      {
+        "title": "Claude Code: Extend Claude with skills",
+        "url": "https://code.claude.com/docs/en/skills",
+        "accessed": "2026-12-17",
+        "usedFor": "Claude Code discovery paths, extension fields, invocation control, listing truncation"
+      },
+      {
+        "title": "Claude Code plugins reference",
+        "url": "https://code.claude.com/docs/en/plugins-reference",
+        "accessed": "2026-12-17",
+        "usedFor": "plugin.json skills field and namespacing"
+      },
+      {
+        "title": "OpenAI: Build skills (Codex)",
+        "url": "https://learn.chatgpt.com/docs/build-skills",
+        "accessed": "2026-12-17",
+        "usedFor": "Codex discovery paths, agents/openai.yaml keys, policy.allow_implicit_invocation"
+      },
+      {
+        "title": "mattpocock/skills at 0cf239c",
+        "url": "https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+        "accessed": "2026-12-17",
+        "usedFor": "Invocation and composition patterns, skill writing discipline (see docs/reference-analysis)"
+      }
+    ]
+  },
+  "validation": {
+    "status": "passed-with-warnings",
+    "lastRun": "2026-12-17T02:28:19Z",
+    "validatorVersion": "skill-creator 1.0.0",
+    "verdict": "needs-review"
+  },
+  "evaluation": {
+    "status": "defined",
+    "scenarios": 8
+  },
+  "generation": {
+    "generator": "hand-written",
+    "generatorVersion": "1.0.0",
+    "createdAt": "2026-12-17T00:00:00Z",
+    "sourceRequest": "MASTER EXECUTION PROMPT: BUILD SKILL-CREATOR V1.0"
+  }
+}

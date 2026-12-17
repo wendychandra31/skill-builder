@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "name": "dockerfile-review",
+  "version": "1.0.0",
+  "description": "Review a Dockerfile for image size, build cache use and runtime security, and propose concrete edits. Use when the user asks to review, shrink or harden a Dockerfile, or when a container image build is slow.",
+  "category": { "taxonomy": "cloud-infrastructure-and-devops", "discipline": "Container engineering", "technologies": ["docker"] },
+  "classification": { "invocation": "model-invoked", "responsibility": "specialist" },
+  "expertise": {
+    "level": "practitioner",
+    "summary": "Dockerfile review for size, cache order and non-root runtime.",
+    "activationConditions": ["The user asks to review or harden a Dockerfile"]
+  },
+  "dependencies": [],
+  "platforms": [{ "platform": "agent-skills-generic", "status": "designed-not-tested" }],
+  "context": { "required": [], "optional": [] },
+  "validation": { "status": "not-run" },
+  "evaluation": { "status": "defined", "scenarios": 3 },
+  "generation": { "generator": "test-fixture", "generatorVersion": "1.0.0", "createdAt": "2026-12-17T00:00:00Z" }
+}

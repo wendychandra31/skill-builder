@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0",
+  "name": "git-workflow",
+  "version": "0.1.0",
+  "description": "Day-to-day Git workflow for software developers: inspect repository state, start branches, shape commits, update a branch from its base, rewrite local history safely, recover lost work, and find regressions with bisect. Use when the user asks how to do something in Git, is about to rebase, reset, force-push or clean, has lost commits, or needs to find which commit broke something.",
+  "category": {
+    "taxonomy": "software-development",
+    "discipline": "Version control workflow",
+    "technologies": [
+      "git"
+    ]
+  },
+  "classification": {
+    "invocation": "model-invoked",
+    "responsibility": "specialist"
+  },
+  "expertise": {
+    "level": "practitioner",
+    "summary": "Safe everyday Git: inspect first, protect before rewriting or discarding, and recover through the reflog.",
+    "targetUsers": [
+      "software developers"
+    ],
+    "activationConditions": [
+      "The user asks how to do something in Git",
+      "The user is about to rebase, reset, clean or force-push",
+      "Commits seem lost after a reset, rebase or deleted branch",
+      "The user needs to find which commit introduced a bug"
+    ]
+  },
+  "dependencies": [],
+  "platforms": [
+    {
+      "platform": "agent-skills-generic",
+      "status": "designed-not-tested",
+      "notes": "Uses only specification frontmatter fields."
+    },
+    {
+      "platform": "claude-code",
+      "status": "designed-not-tested"
+    },
+    {
+      "platform": "codex",
+      "status": "designed-not-tested"
+    }
+  ],
+  "context": {
+    "required": [
+      {
+        "name": "Repository state",
+        "description": "git status, recent graph log and git branch -vv output",
+        "whenMissing": "Give the inspection commands and wait for their output"
+      }
+    ],
+    "optional": [
+      {
+        "name": "Repository conventions",
+        "description": "CONTRIBUTING.md and recent commit history for branch, commit and merge policy",
+        "whenMissing": "Use imperative-mood subjects and state that this is a default"
+      }
+    ]
+  },
+  "research": {
+    "required": true,
+    "sources": [
+      {
+        "title": "git-push manual (--force-with-lease)",
+        "url": "https://raw.githubusercontent.com/git/git/master/Documentation/git-push.adoc",
+        "accessed": "2026-12-17",
+        "usedFor": "Lease semantics: push fails unless the remote ref has the expected value"
+      },
+      {
+        "title": "git-rebase manual",
+        "url": "https://raw.githubusercontent.com/git/git/master/Documentation/git-rebase.adoc",
+        "accessed": "2026-12-17",
+        "usedFor": "Recovering from upstream rebase; risk of rebasing shared branches"
+      },
+      {
+        "title": "git-bisect manual",
+        "url": "https://raw.githubusercontent.com/git/git/master/Documentation/git-bisect.adoc",
+        "accessed": "2026-12-17",
+        "usedFor": "bisect run exit codes (0 good, 1-127 except 125 bad, 125 skip)"
+      },
+      {
+        "title": "git-revert manual",
+        "url": "https://raw.githubusercontent.com/git/git/master/Documentation/git-revert.adoc",
+        "accessed": "2026-12-17",
+        "usedFor": "Revert records new commits that reverse earlier ones"
+      },
+      {
+        "title": "git-reflog manual",
+        "url": "https://raw.githubusercontent.com/git/git/master/Documentation/git-reflog.adoc",
+        "accessed": "2026-12-17",
+        "usedFor": "Reflog records updates to branch tips and other references"
+      },
+      {
+        "title": "githooks manual",
+        "url": "https://raw.githubusercontent.com/git/git/master/Documentation/githooks.adoc",
+        "accessed": "2026-12-17",
+        "usedFor": "pre-commit can be bypassed with --no-verify"
+      },
+      {
+        "title": "Conventional Commits 1.0.0",
+        "url": "https://www.conventionalcommits.org/en/v1.0.0/",
+        "accessed": "2026-12-17",
+        "usedFor": "Message structure and breaking-change markers"
+      }
+    ]
+  },
+  "validation": {
+    "status": "passed",
+    "lastRun": "2026-12-17T02:28:20Z",
+    "validatorVersion": "skill-creator 1.0.0",
+    "verdict": "needs-review"
+  },
+  "evaluation": {
+    "status": "defined",
+    "scenarios": 4
+  },
+  "generation": {
+    "generator": "skill-creator",
+    "generatorVersion": "1.0.0",
+    "createdAt": "2026-12-17T02:04:06Z",
+    "sourceRequest": "Create a Git workflow specialist skill for software developers.",
+    "requirementRef": "generated/skills/.plans/git-workflow.requirement.json",
+    "planRef": "generated/skills/.plans/git-workflow.plan.json",
+    "approvedBy": "user (master execution prompt, acceptance test 1)"
+  }
+}

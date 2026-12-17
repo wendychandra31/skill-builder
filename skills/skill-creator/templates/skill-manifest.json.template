@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "name": "{{SKILL_NAME}}",
+  "version": "0.1.0",
+  "description": "{{DESCRIPTION}}",
+  "category": {
+    "taxonomy": "{{TAXONOMY}}",
+    "discipline": "{{DISCIPLINE}}",
+    "technologies": []
+  },
+  "classification": {
+    "invocation": "{{INVOCATION}}",
+    "responsibility": "{{RESPONSIBILITY}}"
+  },
+  "expertise": {
+    "level": "{{EXPERTISE_LEVEL}}",
+    "summary": "{{EXPERTISE_SUMMARY: one sentence on the expertise the skill adds}}",
+    "targetUsers": [],
+    "activationConditions": ["{{ACTIVATION_CONDITION: a situation in which the skill should be used}}"]
+  },
+  "dependencies": [],
+  "platforms": [
+    { "platform": "agent-skills-generic", "status": "designed-not-tested" }
+  ],
+  "context": {
+    "required": [],
+    "optional": []
+  },
+  "research": {
+    "required": false,
+    "sources": []
+  },
+  "validation": { "status": "not-run" },
+  "evaluation": { "status": "defined", "scenarios": 0 },
+  "generation": {
+    "generator": "skill-creator",
+    "generatorVersion": "{{GENERATOR_VERSION}}",
+    "createdAt": "{{CREATED_AT}}"
+  }
+}

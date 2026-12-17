@@ -1,0 +1,59 @@
+---
+name: {{SKILL_NAME}}
+description: {{DESCRIPTION_YAML}}
+{{INVOCATION_LINE}}
+metadata:
+  version: "{{VERSION}}"
+---
+
+# {{TITLE}}
+
+{{PURPOSE: one paragraph on the job this skill does, then the defining constraint, the single rule that makes the agent behave differently from its default, as a plain sentence}}
+
+## Scope
+
+{{SCOPE: what the skill covers, the expertise level it works at, and what it hands off or refuses, as a short list}}
+
+## Inputs
+
+{{INPUTS: what the agent needs from the user or the environment before starting; mark each required or optional}}
+
+## Outputs
+
+{{OUTPUTS: the artifacts or answers the skill produces, with their shape (for example a ranked findings list, a migration file, a report section)}}
+
+## Required context
+
+{{CONTEXT: project files or facts the skill reads first, and what it does when each is missing (degrade, ask, or stop)}}
+
+## Workflow
+
+{{WORKFLOW: numbered phases; each phase ends with "Done when ..." and a later phase does not start until the earlier one is done. Point to workflows/*.md for long phases.}}
+
+## Decision rules
+
+{{DECISION_RULES: a table of condition -> action with concrete thresholds or evidence; no rule without a condition}}
+
+## Anti-patterns
+
+{{ANTI_PATTERNS: named failure modes as bold list items, each with the tell that reveals it and the corrective action}}
+
+## Error handling
+
+{{ERROR_HANDLING: what to do when a command fails, data is missing, or the evidence is ambiguous; include when to stop and ask}}
+
+## Security
+
+{{SECURITY: guardrails specific to this skill: untrusted input, secrets and redaction, destructive operations that need confirmation, least privilege}}
+
+## Verification
+
+{{VERIFICATION: how the agent proves its output is correct before reporting (commands to run, evidence to show), and what it reports when it cannot verify}}
+
+## Completion criteria
+
+{{COMPLETION: a checklist that is checkable from the output or the trace}}
+
+## Supporting files
+
+{{SUPPORTING_FILES: one line per reference, workflow, template or script, saying when to read or run it; delete this section if the skill has none}}

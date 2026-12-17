@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.0",
+  "name": "postgresql-performance",
+  "version": "0.1.0",
+  "description": "Diagnose and fix slow PostgreSQL queries from evidence: find expensive statements with pg_stat_statements, read EXPLAIN (ANALYZE, BUFFERS) plans, decide on indexes, statistics or query rewrites, apply changes safely on production, and re-measure. Use when a PostgreSQL query, endpoint or job is slow, when someone proposes adding an index, or when a plan, statistics or vacuum question comes up.",
+  "category": {
+    "taxonomy": "database-and-data-engineering",
+    "discipline": "Database performance engineering",
+    "technologies": [
+      "postgresql",
+      "sql"
+    ]
+  },
+  "classification": {
+    "invocation": "model-invoked",
+    "responsibility": "specialist"
+  },
+  "expertise": {
+    "level": "expert",
+    "summary": "Evidence-driven PostgreSQL tuning: plan analysis, statistics, indexing with write-cost awareness, non-blocking production changes, and re-measurement.",
+    "targetUsers": [
+      "enterprise backend engineers",
+      "database reliability engineers"
+    ],
+    "activationConditions": [
+      "A PostgreSQL query, endpoint or job is slow",
+      "Someone proposes adding or dropping an index",
+      "A question about EXPLAIN output, planner statistics or autovacuum comes up"
+    ]
+  },
+  "dependencies": [],
+  "platforms": [
+    {
+      "platform": "agent-skills-generic",
+      "status": "designed-not-tested",
+      "notes": "Uses only specification frontmatter fields."
+    },
+    {
+      "platform": "claude-code",
+      "status": "designed-not-tested"
+    },
+    {
+      "platform": "codex",
+      "status": "designed-not-tested"
+    }
+  ],
+  "context": {
+    "required": [
+      {
+        "name": "Plan evidence",
+        "description": "EXPLAIN (ANALYZE, BUFFERS) output for the slow statement, or permission to collect it",
+        "whenMissing": "Give the commands to collect it; make no recommendation"
+      },
+      {
+        "name": "Server version",
+        "description": "Output of SELECT version()",
+        "whenMissing": "Ask; label version-dependent rules"
+      }
+    ],
+    "optional": [
+      {
+        "name": "pg_stat_statements",
+        "description": "Workload-level statement statistics",
+        "whenMissing": "Use slow-query timings from application logs"
+      },
+      {
+        "name": "Table statistics",
+        "description": "pg_stat_user_tables and pg_stat_user_indexes for size, write rate and index use",
+        "whenMissing": "Ask for table sizes and write rates"
+      }
+    ]
+  },
+  "research": {
+    "required": true,
+    "sources": [
+      {
+        "title": "PostgreSQL 19: Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html",
+        "accessed": "2026-12-17",
+        "version": "19",
+        "usedFor": "EXPLAIN ANALYZE executes the statement; rollback wrapper; ANALYZE enables BUFFERS"
+      },
+      {
+        "title": "PostgreSQL 19: CREATE INDEX",
+        "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+        "accessed": "2026-12-17",
+        "version": "19",
+        "usedFor": "CONCURRENTLY behaviour, transaction-block restriction, invalid index after failure"
+      },
+      {
+        "title": "PostgreSQL 19: Multicolumn Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+        "accessed": "2026-12-17",
+        "version": "19",
+        "usedFor": "Leading-column efficiency; use sparingly"
+      },
+      {
+        "title": "PostgreSQL 19: Partial Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-partial.html",
+        "accessed": "2026-12-17",
+        "version": "19",
+        "usedFor": "Index over a subset defined by a conditional expression"
+      },
+      {
+        "title": "PostgreSQL 19: pg_stat_statements",
+        "url": "https://www.postgresql.org/docs/current/pgstatstatements.html",
+        "accessed": "2026-12-17",
+        "version": "19",
+        "usedFor": "shared_preload_libraries requirement; calls, total_exec_time, mean_exec_time"
+      },
+      {
+        "title": "PostgreSQL 19: The Cumulative Statistics System",
+        "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+        "accessed": "2026-12-17",
+        "version": "19",
+        "usedFor": "pg_stat_user_indexes.idx_scan; pg_stat_user_tables seq_scan and n_dead_tup"
+      },
+      {
+        "title": "PostgreSQL 19: Routine Vacuuming",
+        "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+        "accessed": "2026-12-17",
+        "version": "19",
+        "usedFor": "Autovacuum ANALYZE triggers; no ANALYZE for partitioned parents"
+      },
+      {
+        "title": "PostgreSQL 19: Query Planning configuration",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-query.html",
+        "accessed": "2026-12-17",
+        "version": "19",
+        "usedFor": "random_page_cost default 4.0"
+      }
+    ]
+  },
+  "validation": {
+    "status": "passed",
+    "lastRun": "2026-12-17T02:28:20Z",
+    "validatorVersion": "skill-creator 1.0.0",
+    "verdict": "needs-review"
+  },
+  "evaluation": {
+    "status": "defined",
+    "scenarios": 5
+  },
+  "generation": {
+    "generator": "skill-creator",
+    "generatorVersion": "1.0.0",
+    "createdAt": "2026-12-17T02:12:36Z",
+    "sourceRequest": "Create an advanced PostgreSQL performance optimization skill for enterprise backend engineers.",
+    "requirementRef": "generated/skills/.plans/postgresql-performance.requirement.json",
+    "planRef": "generated/skills/.plans/postgresql-performance.plan.json",
+    "approvedBy": "user (master execution prompt, acceptance test 2)"
+  }
+}

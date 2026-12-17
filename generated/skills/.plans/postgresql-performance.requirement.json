@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "request": "Create an advanced PostgreSQL performance optimization skill for enterprise backend engineers.",
+  "skillName": "postgresql-performance",
+  "purpose": "Diagnose and fix slow PostgreSQL queries and workloads from evidence: find the expensive statements, read their plans, decide on indexes, statistics or query changes, apply changes safely on production systems, and prove the improvement by re-measuring.",
+  "expertise": { "discipline": "Database performance engineering", "taxonomy": "database-and-data-engineering", "level": "expert", "technologies": ["postgresql", "sql"], "versions": ["PostgreSQL 19 documentation (current on 2026-12-17)"] },
+  "targetUsers": ["enterprise backend engineers", "database reliability engineers"],
+  "platforms": ["agent-skills-generic", "claude-code", "codex"],
+  "classification": { "invocation": "model-invoked", "responsibility": "specialist", "rationale": "Slow-query work arises inside backend tasks; the agent should apply the diagnostic discipline whenever PostgreSQL performance comes up." },
+  "workflows": ["find the expensive statements", "read and interpret a query plan", "decide on an index", "fix statistics problems", "apply a change safely on production", "re-measure and report"],
+  "inputs": ["the slow query or endpoint", "EXPLAIN output or permission to run it", "pg_stat_statements and statistics views when available", "PostgreSQL version and table sizes"],
+  "outputs": ["ranked findings with plan evidence", "a change proposal with expected effect and write cost", "a before/after measurement"],
+  "standards": ["PostgreSQL official documentation"],
+  "qualityExpectations": ["no index without plan evidence", "every change re-measured", "version-specific behaviour labelled"],
+  "constraints": ["no data-changing statement executed on production without approval", "no blocking DDL on large tables without a plan"],
+  "exclusions": ["server hardware sizing", "replication and high-availability design", "other database engines"],
+  "assumptions": [
+    { "assumption": "The engineer can run EXPLAIN on a production-like environment", "confirmed": false, "materiallyAffectsResult": false }
+  ],
+  "openQuestions": [],
+  "scopeCheck": { "inItScope": true, "reason": "Database engineering is part of the IT taxonomy (category C)." }
+}

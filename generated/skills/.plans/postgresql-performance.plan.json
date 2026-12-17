@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0",
+  "skillName": "postgresql-performance",
+  "description": "Diagnose and fix slow PostgreSQL queries from evidence: find expensive statements with pg_stat_statements, read EXPLAIN (ANALYZE, BUFFERS) plans, decide on indexes, statistics or query rewrites, apply changes safely on production, and re-measure. Use when a PostgreSQL query, endpoint or job is slow, when someone proposes adding an index, or when a plan, statistics or vacuum question comes up.",
+  "outputDir": "generated/skills",
+  "requirementRef": "generated/skills/.plans/postgresql-performance.requirement.json",
+  "classification": { "invocation": "model-invoked", "responsibility": "specialist" },
+  "category": { "taxonomy": "database-and-data-engineering", "discipline": "Database performance engineering", "technologies": ["postgresql", "sql"] },
+  "expertiseLevel": "expert",
+  "existingSkills": [],
+  "architecture": {
+    "shape": "single-skill",
+    "rationale": "Diagnosis, indexing and statistics share one trigger (a slow PostgreSQL workload) and one output (evidence-backed changes). Plan reading, index decisions and diagnostic queries are each needed only in some runs, so they move to three reference files."
+  },
+  "files": [
+    { "path": "SKILL.md", "purpose": "Gated measure, diagnose, change, re-measure workflow with decision rules and production guardrails" },
+    { "path": "references/reading-query-plans.md", "purpose": "How to read EXPLAIN output and which plan signals map to which causes" },
+    { "path": "references/index-decisions.md", "purpose": "Index type, column order, partial indexes, write cost and safe creation" },
+    { "path": "references/diagnostic-queries.md", "purpose": "Read-only SQL against pg_stat_statements and the statistics views" },
+    { "path": "skill-manifest.json", "purpose": "Factory classification and the PostgreSQL documentation sources" },
+    { "path": "agents/openai.yaml", "purpose": "Codex display metadata" },
+    { "path": "tests/evaluation-scenarios.md", "purpose": "Behavioural scenarios including an evidence-free index request" }
+  ],
+  "platforms": ["agent-skills-generic", "claude-code", "codex"],
+  "research": {
+    "required": true,
+    "rationale": "Every rule about EXPLAIN, index creation, statistics and pg_stat_statements depends on documented PostgreSQL behaviour and must match the current documentation.",
+    "plannedSources": ["using-explain", "sql-createindex", "indexes-multicolumn", "indexes-partial", "pgstatstatements", "monitoring-stats", "routine-vacuuming", "runtime-config-query"]
+  },
+  "approval": {
+    "approved": true,
+    "approvedBy": "user (master execution prompt, acceptance test 2)",
+    "approvedAt": "2026-12-17T02:12:35Z",
+    "notes": "The user's prompt requested this skill as acceptance test 2; no interactive approval round was held."
+  }
+}

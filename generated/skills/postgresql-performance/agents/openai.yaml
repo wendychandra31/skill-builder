@@ -1,0 +1,3 @@
+interface:
+  display_name: "PostgreSQL Performance"
+  short_description: "Diagnose and fix slow PostgreSQL queries from evidence"

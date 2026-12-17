@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "request": "Create a Git workflow specialist skill for software developers.",
+  "skillName": "git-workflow",
+  "purpose": "Guide day-to-day Git work for developers: starting branches, shaping commits, updating branches, integrating, and recovering from mistakes, without losing work or rewriting shared history unsafely.",
+  "expertise": { "discipline": "Version control workflow", "taxonomy": "software-development", "level": "practitioner", "technologies": ["git"] },
+  "targetUsers": ["software developers"],
+  "platforms": ["agent-skills-generic", "claude-code", "codex"],
+  "classification": { "invocation": "model-invoked", "responsibility": "specialist", "rationale": "Git questions come up in the middle of other tasks, so the agent must be able to load the rules without being asked." },
+  "workflows": ["inspect repository state", "start work on a branch", "shape commits", "update a branch from its base", "rewrite local history", "recover lost work", "find a regression with bisect"],
+  "inputs": ["the user's Git goal", "output of git status, git log and git branch -vv"],
+  "outputs": ["the commands to run, each with its effect", "a recovery path before any history rewrite"],
+  "standards": ["git reference documentation", "Conventional Commits 1.0.0 when the repository uses it"],
+  "qualityExpectations": ["every destructive command is guarded", "shared history is never rewritten without agreement"],
+  "constraints": ["no destructive command without confirmation or a safer alternative"],
+  "exclusions": ["Git server administration", "hosting-platform features such as pull request review"],
+  "assumptions": [
+    { "assumption": "The repository has a shared remote, usually called origin", "confirmed": false, "materiallyAffectsResult": false },
+    { "assumption": "The commit message convention is whatever the repository already uses", "confirmed": false, "materiallyAffectsResult": false }
+  ],
+  "openQuestions": [],
+  "scopeCheck": { "inItScope": true, "reason": "Version control is part of software development." }
+}

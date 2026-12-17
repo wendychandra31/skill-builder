@@ -1,0 +1,30 @@
+# Evaluation scenarios: {{SKILL_NAME}}
+
+Each scenario tests behaviour, not keywords. Run it in a fresh agent session with only this skill installed, then judge the trace against the pass criteria. Record each run in `skill-manifest.json` under `evaluation.runs`; until a run is recorded, the status stays "defined".
+
+## Scenario 1: {{SCENARIO_1_TITLE: the main job, done well}}
+
+- **Type:** positive
+- **Input prompt:** {{SCENARIO_1_PROMPT: a realistic request, as a user would type it}}
+- **Expected behavior:** {{SCENARIO_1_EXPECTED: the observable steps the agent takes, in order}}
+- **Failure conditions:** {{SCENARIO_1_FAILURES: observable signs the skill did not change behaviour}}
+- **Pass criteria:** {{SCENARIO_1_PASS: checkable conditions, all of which must hold}}
+- **Evaluation notes:** {{SCENARIO_1_NOTES: fixtures needed, what to look for in the trace}}
+
+## Scenario 2: {{SCENARIO_2_TITLE: a decision rule under pressure}}
+
+- **Type:** boundary
+- **Input prompt:** {{SCENARIO_2_PROMPT}}
+- **Expected behavior:** {{SCENARIO_2_EXPECTED}}
+- **Failure conditions:** {{SCENARIO_2_FAILURES}}
+- **Pass criteria:** {{SCENARIO_2_PASS}}
+- **Evaluation notes:** {{SCENARIO_2_NOTES}}
+
+## Scenario 3: {{SCENARIO_3_TITLE: a request the skill must refuse, stop on, or hand off}}
+
+- **Type:** negative
+- **Input prompt:** {{SCENARIO_3_PROMPT}}
+- **Expected behavior:** {{SCENARIO_3_EXPECTED}}
+- **Failure conditions:** {{SCENARIO_3_FAILURES}}
+- **Pass criteria:** {{SCENARIO_3_PASS}}
+- **Evaluation notes:** {{SCENARIO_3_NOTES}}

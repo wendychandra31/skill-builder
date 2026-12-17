@@ -1,0 +1,3 @@
+interface:
+  display_name: "Dockerfile Review"
+  short_description: "Review a Dockerfile for size, cache use and security"

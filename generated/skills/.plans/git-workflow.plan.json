@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "skillName": "git-workflow",
+  "description": "Day-to-day Git workflow for software developers: inspect repository state, start branches, shape commits, update a branch from its base, rewrite local history safely, recover lost work, and find regressions with bisect. Use when the user asks how to do something in Git, is about to rebase, reset, force-push or clean, has lost commits, or needs to find which commit broke something.",
+  "outputDir": "generated/skills",
+  "requirementRef": "generated/skills/.plans/git-workflow.requirement.json",
+  "classification": { "invocation": "model-invoked", "responsibility": "specialist" },
+  "category": { "taxonomy": "software-development", "discipline": "Version control workflow", "technologies": ["git"] },
+  "expertiseLevel": "practitioner",
+  "existingSkills": [],
+  "architecture": {
+    "shape": "single-skill",
+    "rationale": "All workflows share one trigger (a Git task), one user and one output type (commands with their effect), so one specialist skill is enough. History rewriting and recovery are only needed in some runs, so they move to a reference file."
+  },
+  "files": [
+    { "path": "SKILL.md", "purpose": "Workflow, decision rules, anti-patterns and guardrails for everyday Git work" },
+    { "path": "references/history-rewriting-and-recovery.md", "purpose": "Detailed procedures for interactive rebase, amend, reset and reflog recovery, needed only when history is rewritten or work is lost" },
+    { "path": "skill-manifest.json", "purpose": "Factory classification, platforms and research sources" },
+    { "path": "agents/openai.yaml", "purpose": "Codex display metadata" },
+    { "path": "tests/evaluation-scenarios.md", "purpose": "Behavioural scenarios including a force-push refusal" }
+  ],
+  "platforms": ["agent-skills-generic", "claude-code", "codex"],
+  "research": {
+    "required": true,
+    "rationale": "The guardrails depend on exact command behaviour (force-with-lease, bisect exit codes, reflog), which must match the Git manual.",
+    "plannedSources": ["git-push", "git-rebase", "git-bisect", "git-revert", "git-reflog", "githooks", "Conventional Commits 1.0.0"]
+  },
+  "approval": {
+    "approved": true,
+    "approvedBy": "user (master execution prompt, acceptance test 1)",
+    "approvedAt": "2026-12-17T02:02:23Z",
+    "notes": "The user's prompt requested this skill as acceptance test 1; no interactive approval round was held."
+  }
+}
