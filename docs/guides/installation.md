@@ -58,6 +58,24 @@ node scripts/package-all.mjs --include-generated   # also the skills in generate
 
 Each archive holds one folder with the skill's own copy of the shared library, so it runs on its own. The `.audit.json` lists the sha256 of every file. Unzip it into the skills directory from the table above.
 
+## Shell syntax in the guides
+
+The guides use `$F` as shorthand for the run engine and `<run-dir>` for one run's own folder (`generated/.factory/runs/<run-id>`, not the `runs` folder). Set `F` once per shell session:
+
+```bash
+# bash, zsh, Git Bash
+F=skills/skill-factory/scripts/factory_run.mjs
+node $F status --run generated/.factory/runs/<run-id>
+```
+
+```powershell
+# Windows PowerShell
+$F = "skills/skill-factory/scripts/factory_run.mjs"
+node $F status --run generated/.factory/runs/<run-id>
+```
+
+In PowerShell an unset `$F` is empty, so `node $F advance ...` runs a script named `advance` and fails with `Cannot find module '...\advance'`. List your runs with `ls generated/.factory/runs`.
+
 ## After installing
 
 Check an installed skill with its own validator:

@@ -2,6 +2,7 @@
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| `Cannot find module '...\advance'` (or `\status`, `\approve`) | `$F` was never set in this shell, so Node ran the command word as a script | Set `F` first (see [Shell syntax](installation.md#shell-syntax-in-the-guides)), and pass one run's folder to `--run`, such as `generated/.factory/runs/<run-id>` |
 | `refusing to write inside the analyzed project` (exit 3) | The output directory is inside the target | Use an output directory outside the project, such as the factory's `generated/` |
 | `the output directory ... must be inside the repository root` (exit 5) | skill-creator may write only inside the factory workspace | Run from the factory root, or pass `--repo-root` |
 | `a level 1 run cannot approve generation` (exit 4) | Levels are fixed per run | Start a new level 3 run |
